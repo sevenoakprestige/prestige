@@ -8,7 +8,6 @@ import {
 
 export const playfair = Playfair({
   subsets: ["latin"],
-  weight: ["600", "700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -22,7 +21,6 @@ export const poppins = Poppins({
 
 export const redHatMono = Red_Hat_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
