@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "../globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import { fontVariables } from "@/lib/fonts";
 import Navbar from "@/components/Navbar";
 import CookieConsent from "@/components/CookieConsent";
 import JsonLd from "@/components/JsonLd";
@@ -10,9 +9,6 @@ import Footer from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { LangBanner } from "@/components/LangBanner";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-display" });
-
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.sevenoakprestige.com"),
     title: {
@@ -20,6 +16,20 @@ export const metadata: Metadata = {
         template: "%s | Seven Oak Prestige",
     },
     description: "Insights and guides on UK company formation, banking, and business management.",
+    openGraph: {
+        images: [
+            {
+                url: "/assets/logo/seven-oak-og.png",
+                width: 1200,
+                height: 630,
+                alt: "Seven Oak Prestige",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        images: ["/assets/logo/seven-oak-og.png"],
+    },
     alternates: {
         canonical: "https://www.sevenoakprestige.com/blog",
     },
@@ -43,21 +53,14 @@ export default async function BlogLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             {gtmId && <GoogleTagManager gtmId={gtmId} />}
-            <body className={`${jakarta.variable} ${outfit.variable} font-sans antialiased bg-background text-foreground overflow-x-hidden`} suppressHydrationWarning>
+            <body className={`${fontVariables} font-sans antialiased bg-background text-foreground overflow-x-hidden`} suppressHydrationWarning>
                 <TranslationProvider locale={preferredLocale} translations={t}>
-                    <ThemeProvider
-                        attribute="class"
-                        defaultTheme="dark"
-                        enableSystem
-                        disableTransitionOnChange
-                    >
-                        <Navbar />
-                        {children}
-                        <CookieConsent />
-                        <JsonLd />
-                        <WhatsAppFloat />
-                        <LangBanner />
-                    </ThemeProvider>
+                    <Navbar />
+                    {children}
+                    <CookieConsent />
+                    <JsonLd />
+                    <WhatsAppFloat />
+                    <LangBanner />
                 </TranslationProvider>
             </body>
         </html>

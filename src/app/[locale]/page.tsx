@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import HomeClient from './home-client';
+import { HOME_FAQS, FORMATION_PACKAGES, PLAN_ORDER } from '@/components/home/home-data';
 
 export async function generateMetadata({
     params,
@@ -11,25 +12,21 @@ export async function generateMetadata({
 
     const title = isFr
         ? "Création & Immatriculation de Société UK en Ligne | Seven Oak Prestige"
-        : "UK Company Formation & Registration Online | Seven Oak Prestige";
+        : "UK Company Formation & Accounting | Seven Oak Prestige";
 
     const description = isFr
         ? "Créez une société britannique (UK Ltd) en ligne à partir de 199 £, frais de dépôt Companies House inclus. Siège social, adresse de service du dirigeant, vérification d'identité et préparation bancaire, avec examen par un conseiller avant soumission."
-        : "Form a UK limited company online from £199, with the Companies House filing fee included. Registered office, director service address, identity verification and banking-readiness support, with adviser review before submission.";
+        : "Form your UK limited company online from £199, Companies House fee included, no VAT. For founders in the UK and abroad, with accounting, London addresses and banking help.";
 
-    const ogDescription = isFr
-        ? "Création et immatriculation de société au Royaume-Uni avec tarification fixe et claire, services d'adresse UK et accompagnement par un conseiller du premier examen au dépôt."
-        : "UK company formation and registration with fixed up-front pricing, UK address services and adviser support from first review to filing.";
+    const url = isFr
+        ? "https://www.sevenoakprestige.com/fr"
+        : "https://www.sevenoakprestige.com/";
 
     return {
-        title: {
-            absolute: title,
-        },
+        title: { absolute: title },
         description,
         alternates: {
-            canonical: isFr
-                ? "https://www.sevenoakprestige.com/fr"
-                : "https://www.sevenoakprestige.com/",
+            canonical: url,
             languages: {
                 en: "https://www.sevenoakprestige.com/",
                 fr: "https://www.sevenoakprestige.com/fr",
@@ -38,21 +35,55 @@ export async function generateMetadata({
         },
         openGraph: {
             title,
-            description: ogDescription,
+            description,
             type: "website",
-            url: isFr
-                ? "https://www.sevenoakprestige.com/fr"
-                : "https://www.sevenoakprestige.com/",
+            url,
             locale: isFr ? "fr_FR" : "en_GB",
+            images: [{ url: "/assets/logo/seven-oak-og.png", width: 1200, height: 630 }],
         },
         twitter: {
             card: "summary_large_image",
             title,
             description,
+            images: ["/assets/logo/seven-oak-og.png"],
         },
     };
 }
 
 export default function Page() {
-    return <HomeClient />;
+    const faqLd = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: HOME_FAQS.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+    };
+    const serviceLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'UK company formation',
+        provider: { '@type': 'Organization', name: 'Seven Oak Prestige Ltd' },
+        areaServed: 'Worldwide',
+        offers: PLAN_ORDER.map((id) => ({
+            '@type': 'Offer',
+            name: `${id} formation package`,
+            price: FORMATION_PACKAGES[id].price,
+            priceCurrency: 'GBP',
+        })),
+    };
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+            />
+            <HomeClient />
+        </>
+    );
 }

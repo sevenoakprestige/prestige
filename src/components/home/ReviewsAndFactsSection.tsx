@@ -1,0 +1,192 @@
+"use client";
+
+import * as React from "react";
+import {
+  ArrowUpRight,
+  Clock,
+  Globe2,
+  Landmark,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
+import {
+  Container,
+  Section,
+  SectionHeader,
+} from "@/components/ds";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { GoogleLogo } from "./GoogleLogo";
+import { CLIENT_REVIEWS, KEY_FACTS } from "./home-data";
+import { cn } from "@/lib/utils";
+
+const FACT_ICONS = [Clock, Landmark, Globe2, ShieldCheck] as const;
+
+export function KeyFactsStrip() {
+  return (
+    <section
+      aria-label="Key incorporation facts"
+      data-surface="forest"
+      className="border-b border-gold/25 bg-background text-foreground"
+    >
+      <Container>
+        <div className="grid grid-cols-2 divide-white/15 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x">
+          {KEY_FACTS.map((fact, idx) => {
+            const isGoogle = "href" in fact && Boolean(fact.href);
+            const Icon = FACT_ICONS[idx];
+
+            const inner = (
+              <div className="relative flex h-full flex-col justify-start gap-2 px-3 py-5 sm:px-5 lg:py-6">
+                <div className="flex h-8 items-center gap-2.5">
+                  {isGoogle ? (
+                    <GoogleLogo className="size-6 shrink-0" />
+                  ) : Icon ? (
+                    <Icon
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="size-6 shrink-0 text-gold"
+                    />
+                  ) : null}
+
+                  <span className="whitespace-nowrap font-mono text-title-lg font-semibold leading-none tabular-nums text-gold sm:text-[26px]">
+                    {fact.value}
+                  </span>
+                </div>
+
+                <span className="inline-flex items-center gap-1 font-body text-body-sm leading-snug text-ivory/85">
+                  <span>{fact.label}</span>
+                  {isGoogle && (
+                    <ArrowUpRight
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-gold transition-transform duration-state-change group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  )}
+                </span>
+              </div>
+            );
+
+            const borderClasses = cn(
+              "border-white/15",
+              idx >= 2 && "border-t sm:border-t-0",
+              idx % 2 === 1 && "border-l sm:border-l-0",
+              idx === 3 && "sm:border-t",
+              idx === 4 && "col-span-2 sm:col-span-2 sm:border-t lg:col-span-1 lg:border-t-0",
+              "lg:border-t-0"
+            );
+
+            if (isGoogle && fact.href) {
+              return (
+                <a
+                  key={fact.label}
+                  href={fact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    borderClasses,
+                    "group block h-full transition-colors duration-state-change hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  )}
+                >
+                  {inner}
+                </a>
+              );
+            }
+
+            return (
+              <div key={fact.label} className={borderClasses}>
+                {inner}
+              </div>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function ReviewsSection() {
+  return (
+    <Section id="reviews" surface="white">
+      <div className="flex flex-col gap-gutter-xl">
+        <SectionHeader
+          title="What clients think about Seven Oak Prestige"
+          description="Google reviews from entrepreneurs in the UK and abroad who trusted us with their UK company formation, registered office and onboarding, in their own words."
+          actions={
+            <Button variant="outline" size="sm" asChild>
+              <a
+                href="https://maps.app.goo.gl/fd2BkWa9PDvqbbW26"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <GoogleLogo className="size-4 shrink-0" />
+                <span>Read on Google Business Profile</span>
+                <ArrowUpRight strokeWidth={1.75} />
+              </a>
+            </Button>
+          }
+        />
+
+        <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2 lg:grid-cols-3">
+          {CLIENT_REVIEWS.map((review) => (
+            <Card
+              key={review.author}
+              variant="elevated"
+              className="flex flex-col justify-between"
+            >
+              <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
+                <div className="flex flex-col gap-gutter-md">
+                  <div className="flex items-center justify-between">
+                    <span
+                      aria-label="5 out of 5 stars"
+                      className="inline-flex items-center gap-0.5 text-gold"
+                    >
+                      <Star strokeWidth={1.75} className="size-4 fill-gold" />
+                      <Star strokeWidth={1.75} className="size-4 fill-gold" />
+                      <Star strokeWidth={1.75} className="size-4 fill-gold" />
+                      <Star strokeWidth={1.75} className="size-4 fill-gold" />
+                      <Star strokeWidth={1.75} className="size-4 fill-gold" />
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-muted-foreground">
+                      <GoogleLogo className="size-3.5 shrink-0" />
+                      <span>Google review</span>
+                    </span>
+                  </div>
+
+                  <blockquote className="font-body text-body-md leading-relaxed text-foreground">
+                    “{review.quote}”
+                  </blockquote>
+                </div>
+
+                <div className="flex flex-col gap-gutter-sm">
+                  <Separator />
+                  <div className="flex items-center gap-gutter-sm">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-label text-label-sm font-medium text-primary-foreground"
+                    >
+                      {review.author
+                        .split(" ")
+                        .map((part) => part[0])
+                        .join("")
+                        .slice(0, 2)
+                        .toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-title text-label-lg text-primary">
+                        {review.author}
+                      </p>
+                      <p className="font-body text-label-sm text-muted-foreground">
+                        {review.context}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}

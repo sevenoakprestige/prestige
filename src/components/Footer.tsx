@@ -3,9 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaWhatsapp, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaStar } from "react-icons/fa";
-import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { Button } from "./ui/button";
 import { useTranslation } from '@/i18n/TranslationContext';
 
@@ -15,45 +13,32 @@ export default function Footer() {
     const isFr = locale === 'fr';
     const prefix = isFr ? '/fr' : '';
 
-    const { theme, resolvedTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
     const handleWhatsAppClick = () => {
         window.open('https://wa.me/447447488755', '_blank');
     };
 
-    // Determine which logo to show
-    const currentTheme = mounted ? (theme === 'system' ? resolvedTheme : theme) : 'dark';
-    const logoSrc = currentTheme === 'dark'
-        ? '/assets/logo/seven_oak_prestige_dark_mode.png'
-        : '/assets/logo/seven_oak_prestige_light_mode.png';
+    const logoSrc = '/assets/logo/seven-oak-mark-gold.png';
 
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="section-dark border-t border-border px-6 py-20 scroll-mt-20">
+        <footer data-surface="forest" className="section-dark border-t border-gold/30 px-6 py-16 scroll-mt-20">
             {/* Main Footer */}
             <div>
-                <div className="mx-auto max-w-7xl grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.8fr_1fr]">
+                <div className="mx-auto max-w-container grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.8fr_1fr]">
                     {/* Column 1: Company Info */}
                     <div className="text-sm">
                         {/* Logo */}
                         <div className="flex items-center gap-3 mb-5">
-                            {mounted && (
-                                <Image
-                                    src={logoSrc}
-                                    alt="Seven Oak Prestige Logo"
-                                    width={44}
-                                    height={44}
-                                    className="object-contain"
-                                />
-                            )}
-                            <span className="font-serif text-sm font-bold text-gold md:text-base lg:text-lg">
-                                SEVEN OAK PRESTIGE
+                            <Image
+                                src={logoSrc}
+                                alt="Seven Oak Prestige emblem"
+                                width={40}
+                                height={40}
+                                className="object-contain"
+                            />
+                            <span className="font-headline text-title-lg text-white">
+                                Seven Oak Prestige
                             </span>
                         </div>
 

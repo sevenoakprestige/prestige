@@ -24,7 +24,7 @@ export default function JsonLd() {
         "@type": "ProfessionalService",
         "@id": `${BASE}/#service`,
         "name": "Seven Oak Prestige",
-        "image": `${BASE}/assets/logo/seven_oak_prestige_dark_mode.png`,
+        "image": `${BASE}/assets/logo/seven-oak-og.png`,
         "url": BASE,
         "telephone": "+447447488755",
         "address": {
@@ -61,7 +61,7 @@ export default function JsonLd() {
         "name": "Seven Oak Prestige LTD",
         "legalName": "SEVEN OAK PRESTIGE LTD",
         "url": BASE,
-        "logo": `${BASE}/assets/logo/seven_oak_prestige_dark_mode.png`,
+        "logo": `${BASE}/assets/logo/seven-oak-emblem-square.png`,
         "description": "Seven Oak Prestige Ltd specialises in UK company formation and corporate advisory for non-residents, international entrepreneurs and overseas businesses. We provide comprehensive, fully remote support including Companies House Identity Verification (ACSP), premium corporate addresses, banking readiness, Companies House compliance, and VAT and EORI registration.",
         "taxID": "16903092",
         "address": {
