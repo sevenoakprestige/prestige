@@ -1,670 +1,1362 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  FileCheck2,
+  Globe2,
+  KeyRound,
+  Mail,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Smartphone,
+  Star,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import Footer from "@/components/Footer";
+import { BrandIcon, Heading, Section, SectionHeader, Text } from "@/components/ds";
+import { GoogleLogo } from "@/components/home/GoogleLogo";
+import {
+  buildWhatsAppUrl,
+  CHECKOUT_WORKER_ENDPOINT,
+} from "@/components/home/home-data";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { FormField } from "@/components/ui/form-field";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  GOOGLE_REVIEWS_URL,
+  IDV_BLACK_REGEX,
+  IDV_CHECKOUT_URL,
+  IDV_COMPARISON_ROWS,
+  IDV_COUNTRIES,
+  IDV_FAQS,
+  IDV_GREY_REGEX,
+  IDV_PAGE_URL,
+  IDV_PRICE,
+  IDV_PRICE_NUM,
+  IDV_REVIEWS,
+} from "./idv-data";
 
-const PAGE_URL = "https://www.sevenoakprestige.com/services/companies-house-identity-verification";
-export const PRICE = "£74";
-export const CHECKOUT = "https://buy.stripe.com/bJe8wHbwY5nv8gde3Ofw40h";
-const WHATSAPP =
-  "https://wa.me/447447488755?text=Hello%20Seven%20Oak%20Prestige%2C%20I%20would%20like%20to%20ask%20about%20Companies%20House%20identity%20verification%20and%20my%20personal%20code.";
-const GOV_VERIFY = "https://www.gov.uk/guidance/verify-your-identity-for-companies-house";
-const GOV_AUTH_CODE = "https://www.gov.uk/guidance/company-authentication-codes-for-online-filing";
+export const PRICE = IDV_PRICE;
+export const CHECKOUT = IDV_CHECKOUT_URL;
 
-export const H1 = "Companies House Identity Verification & Personal Code Assistance";
-export const DESCRIPTION =
-  "Need a Companies House personal code? Identity verification assistance for UK directors, PSCs and non-residents. Guided support for £74.";
-export const TIMING =
-  "In straightforward cases, the personal code is typically available within one working day after all required checks have been completed and approved, subject to Companies House or authorised-provider processing and no additional checks being needed.";
+const ROLES = ["Director", "PSC / owner", "LLP member", "Not sure"] as const;
 
-export const STEPS = [
-  [
-    "01",
-    `Pay ${PRICE}`,
-    "Order through our secure checkout. We then carry out a short eligibility and compliance review.",
-  ],
-  [
-    "02",
-    "Provide your documents",
-    "A valid passport and a recent proof of residential address in your own name, issued within the last three months.",
-  ],
-  [
-    "03",
-    "Complete secure app verification",
-    "Once your documents are accepted, we send you a secure link to complete remote verification in the identity-verification application.",
-  ],
-  [
-    "04",
-    "Review and receive your code",
-    "We review the result and help resolve any issues. After approval, your personal code is made available through the authorised verification route.",
-  ],
+const HERO_BENEFITS = [
+  "No GOV.UK app or One Login account",
+  "Documents checked before you start",
+  "Built for directors living abroad",
+  "Often within minutes, typically one working day",
+  "Adviser support by WhatsApp and email",
+  "Passport without a chip? No problem",
 ] as const;
 
-const WHO_MUST = [
-  [
-    "Directors",
-    "New directors verify when a company is incorporated or when they are appointed. Existing directors verify in line with the Companies House transition timetable, normally linked to the company’s confirmation statement.",
-  ],
-  [
-    "People with Significant Control",
-    "Individual PSCs verify their identity and provide their personal code within the period set by Companies House for their role.",
-  ],
-  [
-    "Others filing with Companies House",
-    "Some people who file on behalf of companies have their own verification requirements. Check the official guidance for your role.",
-  ],
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    icon: FileCheck2,
+    title: "Order and pre-check",
+    body: "Order in two minutes. We confirm each person’s details and documents before verification starts, so avoidable mistakes are caught early.",
+  },
+  {
+    step: "02",
+    icon: Smartphone,
+    title: "Verify on your phone",
+    body: "Each person receives a secure verification email from our ACSP verification partner. Check your spam folder. You scan your passport and take a selfie, from anywhere in the world.",
+  },
+  {
+    step: "03",
+    icon: KeyRound,
+    title: "Receive your code",
+    body: "Companies House emails your 11-character personal code. We show you how to link it to each role you hold, and stay on hand until it is done.",
+  },
 ] as const;
 
-const AUDIENCES = [
-  "Directors and PSCs who prefer guided support over completing the process alone",
-  "Non-UK residents and overseas directors of UK companies",
-  "Founders forming a new UK company who need a personal code",
-  "Applicants who are unsure which verification route applies to them",
-] as const;
+const WA_GENERAL = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, I need my Companies House personal code.\nRole (director / PSC / LLP member): \nCountry I live in: \nMy question: "
+);
+const WA_STUCK = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, my GOV.UK identity verification did not work. Can you help me get my Companies House personal code?\nCountry I live in: \nWhat went wrong: "
+);
+const WA_DUE_DATE = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, can you check my identity verification due date?\nCompany number: \nMy role: "
+);
+const WA_EXISTING_CODE = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, I already have my Companies House personal code. Can you help me link it to my role?"
+);
+const WA_NO_PASSPORT = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, I do not have a passport. Can you still help with my Companies House personal code?"
+);
+const WA_PAID = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, I have just paid for identity verification."
+);
 
-const INCLUDES = [
-  "Eligibility and compliance review",
-  "Review of your passport and proof of address",
-  "Secure link to the identity-verification application",
-  "Help resolving issues raised during verification",
-  "Guidance on how to use your personal code for each role",
-  "Adviser support by email and WhatsApp (no documents over WhatsApp)",
-] as const;
+type ExistingCodeAnswer = "" | "no" | "yes" | "unsure";
+type YesNoAnswer = "" | "yes" | "no";
 
-const EXCLUDES = [
-  "Government or Companies House fees (direct GOV.UK verification is free)",
-  "Verification for additional people — each person is a separate service",
-  "Company formation, filings or confirmation statements",
-  "Any guarantee that verification will succeed",
-] as const;
-
-export const FAQS = [
-  [
-    "How do I get my Companies House personal code?",
-    "You get a personal code after your identity has been verified, either directly through GOV.UK One Login, free of charge, or through an authorised route. With our assisted service, we review your documents, send you a secure verification link and help you through to approval.",
-  ],
-  [
-    "What documents do I need for Seven Oak’s assisted service?",
-    "For this service you need a valid passport and a proof of residential address in your own name, issued within the last three months. Other verification routes may accept different documents; these requirements apply to our assisted service.",
-  ],
-  [
-    "Can I verify my identity from outside the UK?",
-    "Yes. Verification is completed remotely, so overseas directors and PSCs can usually take part from abroad, subject to document acceptance and the checks applied.",
-  ],
-  ["How long does it take after approved verification?", TIMING],
-  [
-    "How much does the service cost?",
-    `Our assisted service costs ${PRICE} per person. This is Seven Oak’s service fee, not a government fee.`,
-  ],
-  [
-    "Is direct GOV.UK verification free?",
-    "Yes. You can verify your identity directly with Companies House through GOV.UK One Login at no cost. Our paid assistance is optional, for people who want guided support.",
-  ],
-  [
-    "Do directors and PSCs need separate personal codes?",
-    "Each individual has their own unique personal code. If one person is both a director and a PSC, they use the same personal code for both roles; they do not need a second code.",
-  ],
-  [
-    "Can one personal code be used for multiple companies?",
-    "Yes. The code belongs to the person, not the company, so it is reused across all of that person’s relevant roles and companies. It is different from a company authentication code.",
-  ],
-  [
-    "What happens if app verification fails?",
-    "We explain what went wrong and what is needed, such as a clearer document or a retry. Verification cannot be completed until the required checks are satisfied, and success cannot be guaranteed.",
-  ],
-  [
-    "What is the difference between identity verification and KYC?",
-    "Our KYC and anti-money-laundering checks are our own onboarding checks as a service provider. Companies House identity verification is a separate legal requirement for directors and PSCs, resulting in a personal code.",
-  ],
-  [
-    "What if I already have a personal code?",
-    "You do not need to verify again. Keep your code private and use it whenever Companies House asks you to confirm your verified identity.",
-  ],
-  [
-    "When must I provide my personal code?",
-    "New directors provide it when the company is incorporated or they are appointed. Existing directors and PSCs provide it within the period set by Companies House, which for many directors is linked to the next confirmation statement. Never share your code publicly.",
-  ],
-] as const;
-
-function Section({
-  children,
-  className = "",
-  id,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  id?: string;
-}) {
-  return (
-    <section id={id} className={`px-6 py-16 sm:py-24 ${className}`}>
-      <div className="mx-auto max-w-6xl">{children}</div>
-    </section>
-  );
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div>
-      <p className="eyebrow">{children}</p>
-      <div className="mt-4 h-px w-16 rule-gold" />
-    </div>
-  );
-}
-
-function StepIcon({ index }: { index: number }) {
-  const paths = [
-    <path key="0" d="M4 8h16v10H4zM4 11h16M7 15h4" />,
-    <path key="1" d="M7 4h7l4 4v12H7zM14 4v4h4M10 12h5M10 15h5" />,
-    <path
-      key="2"
-      d="M8 3h8v18H8zM11 18h2M10 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9.5 13c.6-1.3 4.4-1.3 5 0"
-    />,
-    <path key="3" d="M5 12l4 4 10-10" />,
-  ];
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-6 w-6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {paths[index]}
-    </svg>
-  );
-}
-
-function Timeline() {
-  return (
-    <ol
-      className="relative mt-12 grid gap-0 md:grid-cols-4"
-      aria-label="How the assisted service works"
-    >
-      <div
-        className="absolute left-[1.45rem] top-6 bottom-6 w-px bg-border md:left-6 md:right-6 md:top-[1.45rem] md:bottom-auto md:h-px md:w-auto"
-        aria-hidden="true"
-      />
-      {STEPS.map(([number, title, body], i) => (
-        <li key={number} className="relative flex gap-5 pb-10 md:block md:pb-0 md:pr-6">
-          <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center border border-gold bg-background text-gold">
-            <StepIcon index={i} />
-          </span>
-          <div className="md:mt-6">
-            <p className="font-display text-sm text-gold">Step {number}</p>
-            <h3 className="mt-1 font-sans text-base font-semibold text-foreground">{title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-const linkCls = "text-gold-soft underline underline-offset-4 hover:no-underline hover:text-gold transition-colors";
-
-export default function CompaniesHouseVerificationPageEn() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://www.sevenoakprestige.com/",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Companies House identity verification",
-            item: PAGE_URL,
-          },
+function buildSchemas() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Companies House identity verification and personal code assistance",
+      serviceType: "Companies House identity verification",
+      url: IDV_PAGE_URL,
+      description:
+        "Get your Companies House personal code without the GOV.UK app, even if your passport has no chip. Document pre-check, secure verification link and adviser support until your code arrives. Non-residents welcome.",
+      areaServed: "Worldwide",
+      provider: {
+        "@type": "Organization",
+        name: "Seven Oak Prestige",
+        url: "https://www.sevenoakprestige.com/",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "124 City Road",
+          addressLocality: "London",
+          postalCode: "EC1V 2NX",
+          addressCountry: "GB",
+        },
+        sameAs: [
+          "https://www.linkedin.com/company/sevenoakprestige/",
+          GOOGLE_REVIEWS_URL,
         ],
       },
-      {
-        "@type": "Service",
-        name: "Companies House identity verification assistance",
-        serviceType: "Identity verification assistance",
-        description: DESCRIPTION,
-        url: PAGE_URL,
-        provider: {
-          "@type": "Organization",
-          name: "Seven Oak Prestige Ltd",
-          identifier: "16903092",
-        },
-        areaServed: "Worldwide",
-        offers: {
-          "@type": "Offer",
-          price: "74",
-          priceCurrency: "GBP",
-          url: CHECKOUT,
-        },
+      offers: {
+        "@type": "Offer",
+        name: "Identity verification assistance, per person",
+        price: "74",
+        priceCurrency: "GBP",
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQS.map(([q, a]) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: a,
-          },
-        })),
-      },
-    ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: "How to get your Companies House personal code",
+      step: HOW_IT_WORKS.map((s) => ({
+        "@type": "HowToStep",
+        name: s.title,
+        text: s.body,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: IDV_FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.sevenoakprestige.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Services",
+          item: "https://www.sevenoakprestige.com/services",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Companies House identity verification",
+          item: IDV_PAGE_URL,
+        },
+      ],
+    },
+  ];
+}
+
+function IdentityVerificationOrderCard() {
+  const [existing, setExisting] = React.useState<ExistingCodeAnswer>("");
+  const [roles, setRoles] = React.useState<string[]>([]);
+  const [passport, setPassport] = React.useState<YesNoAnswer>("");
+  const [poa, setPoa] = React.useState<YesNoAnswer>("");
+  const [countryCode, setCountryCode] = React.useState<string>("");
+  const [people, setPeople] = React.useState<number>(1);
+  const [email, setEmail] = React.useState<string>("");
+  const [submitting, setSubmitting] = React.useState<boolean>(false);
+  const [statusMsg, setStatusMsg] = React.useState<React.ReactNode>(null);
+  const [orderSuccess, setOrderSuccess] = React.useState<boolean>(false);
+  const emailInputRef = React.useRef<HTMLInputElement>(null);
+  const statusAlertRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("order") === "success") {
+      const id = window.setTimeout(() => setOrderSuccess(true), 0);
+      return () => window.clearTimeout(id);
+    }
+  }, []);
+
+  const selectedCountry =
+    IDV_COUNTRIES.find((c) => c.code === countryCode)?.name ?? "";
+
+  const fatfStatus: "black" | "grey" | "clear" = IDV_BLACK_REGEX.test(
+    selectedCountry
+  )
+    ? "black"
+    : IDV_GREY_REGEX.test(selectedCountry)
+    ? "grey"
+    : "clear";
+
+  const isStopped =
+    existing === "yes" || fatfStatus === "black" || passport === "no";
+  const isIncomplete = !existing || !passport || !poa || !countryCode;
+  const isNotReady = isStopped || isIncomplete;
+  const total = IDV_PRICE_NUM * people;
+
+  const toggleRole = (role: string) => {
+    setRoles((prev) =>
+      prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]
+    );
   };
 
-  return (
-    <div className="bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+  const handleSubmit = async () => {
+    if (isStopped) return;
+    if (isNotReady) {
+      setStatusMsg("Please answer the quick questions above first.");
+      statusAlertRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      return;
+    }
+    const trimmedEmail = email.trim();
+    if (
+      !trimmedEmail ||
+      (emailInputRef.current && !emailInputRef.current.checkValidity())
+    ) {
+      setStatusMsg("Please enter your email so we can send your next steps.");
+      emailInputRef.current?.focus();
+      return;
+    }
 
-      <main id="main-content">
-        {/* ── HERO SECTION ── */}
-        <section className="section-dark border-b border-border px-6 pt-32 pb-16 sm:pt-36 sm:pb-24 lg:pt-40">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            <div>
-              <p className="eyebrow">For directors, PSCs and non-UK residents</p>
-              <div className="mt-4 h-px w-24 rule-gold" />
-              <h1 className="mt-7 max-w-3xl font-display text-[2.1rem] font-bold leading-[1.1] text-foreground sm:text-5xl">
-                {H1}
-              </h1>
-              <p className="mt-6 max-w-2xl leading-relaxed text-foreground/90">
-                Guided help to verify your identity for Companies House and obtain your personal
-                code — with a document review, a secure verification link and adviser support until
-                your verification is approved.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    setSubmitting(true);
+    setStatusMsg(null);
+
+    try {
+      const win = window as unknown as {
+        dataLayer?: Array<Record<string, unknown>>;
+      };
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({
+        event: "begin_checkout",
+        service: "companies_house_idv",
+        value: total,
+        currency: "GBP",
+        people,
+      });
+    } catch {
+      // ignore analytics errors
+    }
+
+    try {
+      const res = await fetch(CHECKOUT_WORKER_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: "idv",
+          people,
+          roles: roles.join(", "),
+          passport,
+          proofAddress: poa,
+          country: selectedCountry,
+          countryCode,
+          fatfStatus,
+          email: trimmedEmail,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { url?: string };
+      if (
+        res.ok &&
+        json.url &&
+        /^https:\/\/checkout\.stripe\.com\//.test(json.url)
+      ) {
+        window.location.href = json.url;
+        return;
+      }
+      throw new Error("Checkout URL unavailable");
+    } catch {
+      setSubmitting(false);
+      const waFallback = buildWhatsAppUrl(
+        `Hello Seven Oak Prestige team, I would like Companies House identity verification for ${people} person(s). Country: ${selectedCountry || "-"}.`
+      );
+      setStatusMsg(
+        <span>
+          Secure checkout could not open.{" "}
+          <a
+            href={waFallback}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-label font-medium text-primary underline underline-offset-4"
+          >
+            Order on WhatsApp instead
+          </a>
+          .
+        </span>
+      );
+    }
+  };
+
+  if (orderSuccess) {
+    return (
+      <Card
+        id="order"
+        data-surface="white"
+        className="border border-border bg-card text-foreground shadow-xl"
+      >
+        <CardHeader className="gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm">
+            <BrandIcon icon={CheckCircle2} framed size="md" />
+            <CardTitle className="font-headline text-headline-sm text-primary">
+              Payment received, thank you.
+            </CardTitle>
+          </div>
+          <CardDescription>
+            We will email you shortly to collect each person’s name and email.
+            Each person then receives a secure verification email from our ACSP
+            verification partner, so please ask them to check their inbox and
+            spam folder.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button asChild size="lg" className="w-full">
+            <a href={WA_PAID} target="_blank" rel="noopener noreferrer">
+              <MessageCircle strokeWidth={1.75} />
+              <span>Questions? WhatsApp us</span>
+              <ArrowRight strokeWidth={1.75} />
+            </a>
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  let alertVariant: "default" | "gold" | "destructive" = "default";
+  let alertIcon: React.ReactNode = (
+    <CheckCircle2 strokeWidth={1.75} className="size-4 text-primary" />
+  );
+  let alertTitle: string | null = null;
+  let alertBody: React.ReactNode = "Answer the questions to see if you are ready.";
+
+  if (existing === "yes") {
+    alertVariant = "default";
+    alertTitle = "You normally do not need to verify again.";
+    alertBody = (
+      <>
+        Your code works for every company and role. Need help linking it to a
+        role?{" "}
+        <a
+          href={WA_EXISTING_CODE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-label font-medium text-primary underline underline-offset-4"
+        >
+          Ask us
+        </a>
+        .
+      </>
+    );
+  } else if (fatfStatus === "black") {
+    alertVariant = "destructive";
+    alertIcon = <AlertCircle strokeWidth={1.75} className="size-4" />;
+    alertTitle = "Please contact us before ordering.";
+    alertBody = (
+      <>
+        Applicants living in this country need an individual review.{" "}
+        <a
+          href={buildWhatsAppUrl(
+            `Hello Seven Oak Prestige team, I need Companies House identity verification. Country I live in: ${selectedCountry}`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-label font-medium underline underline-offset-4"
+        >
+          Message us on WhatsApp
+        </a>
+        .
+      </>
+    );
+  } else if (passport === "no") {
+    alertVariant = "destructive";
+    alertIcon = <AlertCircle strokeWidth={1.75} className="size-4" />;
+    alertTitle = "A valid passport is needed for our service.";
+    alertBody = (
+      <>
+        National ID cards are not accepted. Applying for a passport, or have
+        another document?{" "}
+        <a
+          href={WA_NO_PASSPORT}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-label font-medium underline underline-offset-4"
+        >
+          Ask us what is possible
+        </a>
+        .
+      </>
+    );
+  } else if (!isIncomplete) {
+    const needsWarning =
+      poa === "no" || fatfStatus === "grey" || existing === "unsure";
+    alertVariant = needsWarning ? "gold" : "default";
+    alertIcon = needsWarning ? (
+      <AlertTriangle strokeWidth={1.75} className="size-4" />
+    ) : (
+      <CheckCircle2 strokeWidth={1.75} className="size-4 text-primary" />
+    );
+    alertTitle = poa === "no" ? "Almost ready." : "You are ready.";
+    alertBody = (
+      <>
+        {poa === "no"
+          ? "You can order now and send your proof of address (utility bill or bank statement dated within 3 months) when we ask for it."
+          : "Order now and your verification starts as soon as we have checked your details. No chip in your passport? That is fine."}
+        {existing === "unsure" &&
+          " Not sure if you already have a code? We check before starting, so you never pay twice."}
+        {fatfStatus === "grey" &&
+          " Applicants in your country may need additional checks; we will tell you exactly what we need."}
+      </>
+    );
+  }
+
+  return (
+    <Card
+      id="order"
+      data-surface="white"
+      className="border border-border bg-card text-foreground shadow-xl"
+    >
+      <CardHeader className="gap-1 pb-gutter-sm">
+        <CardTitle className="font-headline text-headline-sm text-primary">
+          Get your personal code
+        </CardTitle>
+        <CardDescription>
+          Check you are ready in 30 seconds, then order.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="flex flex-col gap-gutter-md">
+        {/* Existing code */}
+        <div className="space-y-2">
+          <p className="font-label text-label-sm font-medium text-primary">
+            Already have a Companies House personal code?
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                { value: "no", label: "No" },
+                { value: "yes", label: "Yes" },
+                { value: "unsure", label: "Not sure" },
+              ] as const
+            ).map((opt) => (
+              <Button
+                key={opt.value}
+                type="button"
+                size="sm"
+                variant={existing === opt.value ? "default" : "outline"}
+                aria-pressed={existing === opt.value}
+                onClick={() => setExisting(opt.value)}
+                className="rounded-full"
+              >
+                {opt.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Roles */}
+        <div className="space-y-2">
+          <p className="font-label text-label-sm font-medium text-primary">
+            Your role (tap all that apply)
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {ROLES.map((role) => {
+              const active = roles.includes(role);
+              return (
+                <Button
+                  key={role}
+                  type="button"
+                  size="sm"
+                  variant={active ? "default" : "outline"}
+                  aria-pressed={active}
+                  onClick={() => toggleRole(role)}
+                  className="rounded-full"
+                >
+                  {role}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Passport */}
+        <div className="space-y-2">
+          <p className="font-label text-label-sm font-medium text-primary">
+            Do you have a valid passport? (with or without a chip)
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                { value: "yes", label: "Yes" },
+                { value: "no", label: "No, only an ID card" },
+              ] as const
+            ).map((opt) => (
+              <Button
+                key={opt.value}
+                type="button"
+                size="sm"
+                variant={passport === opt.value ? "default" : "outline"}
+                aria-pressed={passport === opt.value}
+                onClick={() => setPassport(opt.value)}
+                className="rounded-full"
+              >
+                {opt.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Proof of address */}
+        <div className="space-y-2">
+          <p className="font-label text-label-sm font-medium text-primary">
+            Proof of address dated within 3 months?
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                { value: "yes", label: "Yes" },
+                { value: "no", label: "Not yet" },
+              ] as const
+            ).map((opt) => (
+              <Button
+                key={opt.value}
+                type="button"
+                size="sm"
+                variant={poa === opt.value ? "default" : "outline"}
+                aria-pressed={poa === opt.value}
+                onClick={() => setPoa(opt.value)}
+                className="rounded-full"
+              >
+                {opt.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Country select */}
+        <FormField id="idv-country" label="Country where you live">
+          <Select value={countryCode} onValueChange={setCountryCode}>
+            <SelectTrigger id="idv-country">
+              <SelectValue placeholder="Select country" />
+            </SelectTrigger>
+            <SelectContent className="max-h-72">
+              {IDV_COUNTRIES.map((c) => (
+                <SelectItem key={c.code} value={c.code}>
+                  {c.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </FormField>
+
+        <Text variant="label-sm" muted>
+          Each person receives an individual secure verification link. Do not
+          enter passport numbers or personal codes here.
+        </Text>
+
+        {/* Live readiness status */}
+        <div ref={statusAlertRef} aria-live="polite">
+          <Alert variant={alertVariant}>
+            {alertIcon}
+            {alertTitle && <AlertTitle>{alertTitle}</AlertTitle>}
+            <AlertDescription>{alertBody}</AlertDescription>
+          </Alert>
+        </div>
+
+        <Separator />
+
+        {/* People stepper */}
+        <div className="flex items-center justify-between gap-gutter-sm">
+          <span className="font-label text-label-md font-medium text-primary">
+            People to verify
+          </span>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label="One fewer person"
+              disabled={people <= 1}
+              onClick={() => setPeople((n) => Math.max(1, n - 1))}
+              className="size-8"
+            >
+              <Minus strokeWidth={1.75} className="size-4" />
+            </Button>
+            <output className="min-w-7 text-center font-mono text-title-md font-semibold tabular-nums text-primary">
+              {people}
+            </output>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label="One more person"
+              disabled={people >= 8}
+              onClick={() => setPeople((n) => Math.min(8, n + 1))}
+              className="size-8"
+            >
+              <Plus strokeWidth={1.75} className="size-4" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Total */}
+        <div className="flex items-baseline justify-between gap-gutter-sm">
+          <span className="font-body text-label-sm text-muted-foreground">
+            £74 per person · no VAT added
+          </span>
+          <strong className="font-mono text-headline-sm font-bold tabular-nums text-primary">
+            £{total}
+          </strong>
+        </div>
+
+        {/* Email */}
+        <FormField id="idv-email" label="Email for receipt and next steps" required>
+          <Input
+            ref={emailInputRef}
+            id="idv-email"
+            type="email"
+            maxLength={160}
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </FormField>
+
+        <Button
+          type="button"
+          size="lg"
+          disabled={isStopped || submitting}
+          onClick={handleSubmit}
+          className="w-full"
+        >
+          <span>
+            {submitting
+              ? "Opening secure checkout…"
+              : `Get my personal code · £${total}`}
+          </span>
+          {!submitting && <ArrowRight strokeWidth={1.75} />}
+        </Button>
+
+        {statusMsg && (
+          <div
+            aria-live="polite"
+            className="text-center font-body text-label-sm text-destructive"
+          >
+            {statusMsg}
+          </div>
+        )}
+
+        <p className="text-center font-body text-label-sm text-muted-foreground">
+          Secure checkout by Stripe · Visa, Mastercard, Amex, Apple Pay, Google
+          Pay
+        </p>
+
+        <Button asChild variant="outline" size="sm" className="w-full">
+          <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer">
+            <MessageCircle strokeWidth={1.75} />
+            <span>Prefer to ask first? WhatsApp us</span>
+            <ArrowUpRight strokeWidth={1.75} className="size-3.5" />
+          </a>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function CompaniesHouseVerificationPageEn() {
+  const schemas = React.useMemo(() => buildSchemas(), []);
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {schemas.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+
+      <main>
+        {/* Hero Section */}
+        <Section surface="forest" className="py-12 md:py-16">
+          <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-xl">
+            <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pt-4">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">
+                  For directors, PSCs and LLP members · in the UK or abroad
+                </span>
+                <Heading as="h1" variant="display-md">
+                  Companies House Identity Verification.{" "}
+                  <span className="text-gold">
+                    Get your personal code without the app.
+                  </span>
+                </Heading>
+                <Text variant="body-lg" muted prose>
+                  Verify through an{" "}
+                  <strong className="font-label text-foreground">
+                    Authorised Corporate Service Provider (ACSP)
+                  </strong>{" "}
+                  instead of the GOV.UK app. We check your documents first, send
+                  your secure verification link and stay with you until
+                  Companies House emails your{" "}
+                  <strong className="font-label text-foreground">
+                    personal code
+                  </strong>
+                  .{" "}
+                  <strong className="font-mono font-bold tabular-nums text-foreground">
+                    £74 per person
+                  </strong>
+                  , no VAT added.
+                </Text>
+              </div>
+
+              <ul className="grid grid-cols-1 gap-x-gutter-lg gap-y-3 sm:grid-cols-2">
+                {HERO_BENEFITS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
+                  >
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold">
+                      <Check strokeWidth={2.25} className="size-3.5" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div>
                 <a
-                  href={CHECKOUT}
+                  href={GOOGLE_REVIEWS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold inline-flex items-center justify-center"
+                  aria-label="Rated Excellent on Google, read our reviews"
+                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-gold/60"
                 >
-                  Get Identity Verification Assistance — {PRICE}
-                </a>
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center"
-                >
-                  Ask a question
+                  <GoogleLogo className="size-5" />
+                  <span className="font-label text-label-md font-semibold">
+                    Excellent
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center gap-0.5 text-gold"
+                  >
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        strokeWidth={1.75}
+                        className="size-3.5 fill-gold text-gold"
+                      />
+                    ))}
+                  </span>
+                  <span className="border-s border-white/20 ps-2.5 font-body text-label-sm text-ivory/80">
+                    Google reviews
+                  </span>
+                  <ArrowUpRight
+                    strokeWidth={1.75}
+                    className="size-4 text-gold"
+                  />
                 </a>
               </div>
-              <p className="mt-6 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-                Seven Oak Prestige is an independent private company, not Companies House or a
-                government body. {PRICE} is our service fee, not a government fee. You can also{" "}
-                <a href={GOV_VERIFY} target="_blank" rel="noreferrer" className={linkCls}>
-                  verify directly on GOV.UK for free
-                </a>
-                .
-              </p>
             </div>
 
-            <aside
-              className="border border-border bg-ink p-7 sm:p-9"
-              aria-label="Service fee and timing"
+            <div className="lg:col-span-5">
+              <IdentityVerificationOrderCard />
+            </div>
+          </div>
+        </Section>
+
+        {/* Key Facts Strip */}
+        <Section surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-2 gap-gutter-lg lg:grid-cols-4">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-title-lg font-bold tabular-nums text-primary sm:text-[26px]">
+                £74
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                per person, no VAT added
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title text-title-lg text-primary sm:text-[24px]">
+                No chip needed
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                in your passport, no app
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title text-title-lg text-primary sm:text-[24px]">
+                Every country
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                founders welcome
+              </span>
+            </div>
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-1"
             >
-              <p className="eyebrow">Assisted service</p>
-              <p className="mt-5 font-display text-5xl font-bold text-gold-soft">{PRICE}</p>
-              <p className="mt-2 text-sm text-muted-foreground">Service fee per person</p>
-              <ul className="mt-6 space-y-2 border-t border-border pt-6 text-sm text-foreground/90">
-                <li>Remote — no UK visit needed</li>
-                <li>Secure verification link, not open forms</li>
-                <li>Adviser support through to approval</li>
-              </ul>
-              <p className="mt-6 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
-                {TIMING}
-              </p>
-            </aside>
-          </div>
-        </section>
-
-        {/* ── WHO MUST VERIFY THEIR IDENTITY? ── */}
-        <Section>
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <Eyebrow>Statutory requirement</Eyebrow>
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-                Who Must Verify Their Identity?
-              </h2>
-            </div>
-            <div className="divide-y divide-border border-y border-border">
-              {WHO_MUST.map(([t, b]) => (
-                <div key={t} className="py-6">
-                  <h3 className="font-sans text-base font-semibold text-foreground">{t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b}</p>
-                </div>
-              ))}
-              <p className="py-5 text-xs text-muted-foreground">
-                Exact deadlines depend on your role. See the{" "}
-                <a href={GOV_VERIFY} target="_blank" rel="noreferrer" className={linkCls}>
-                  official GOV.UK guidance
-                </a>
-                .
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        {/* ── WHAT IS A COMPANIES HOUSE PERSONAL CODE? ── */}
-        <Section className="section-parchment border-t border-border">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <Eyebrow>Key terms</Eyebrow>
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-                What Is a Companies House Personal Code?
-              </h2>
-            </div>
-            <div>
-              <p className="font-display text-2xl leading-snug text-foreground">
-                A unique code issued by Companies House to a person after their identity has been
-                verified.
-              </p>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                You use it to confirm your verified identity when incorporating a company, being
-                appointed as a director, or confirming your status as a director or PSC. One person
-                has one code, reused across all their roles and companies.
-              </p>
-              <p className="mt-5 border-l-2 border-gold pl-5 text-sm leading-relaxed text-foreground/85">
-                Not the same as the{" "}
-                <a href={GOV_AUTH_CODE} target="_blank" rel="noreferrer" className={linkCls}>
-                  company authentication code
-                </a>
-                , which belongs to a company and is used for online filings. Keep your personal code
-                private and never publish it.
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        {/* ── WHO THIS SERVICE IS FOR ── */}
-        <Section className="border-t border-border">
-          <Eyebrow>Suitable applicants</Eyebrow>
-          <h2 className="mt-6 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            Who This Service Is For
-          </h2>
-          <ul className="mt-10 grid gap-px bg-border sm:grid-cols-2">
-            {AUDIENCES.map((item, i) => (
-              <li
-                key={item}
-                className="flex gap-4 bg-background p-6 text-sm leading-relaxed text-foreground/90"
-              >
-                <span className="font-display text-xl font-bold text-gold">0{i + 1}</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Forming a new company from abroad? See{" "}
-            <Link href="/services/uk-company-formation-for-non-residents" className={linkCls}>
-              UK company formation for non-residents
-            </Link>{" "}
-            or our{" "}
-            <Link href="/#pricing" className={linkCls}>
-              formation packages
-            </Link>{" "}
-            — Elite includes this assistance for one director.
-          </p>
-        </Section>
-
-        {/* ── WHAT THE £74 SERVICE COVERS ── */}
-        <Section className="section-parchment border-t border-border">
-          <Eyebrow>Clear service scope</Eyebrow>
-          <h2 className="mt-6 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            What the {PRICE} Service Covers
-          </h2>
-          <div className="mt-10 grid gap-px bg-border md:grid-cols-2">
-            <div className="bg-background p-7">
-              <h3 className="font-sans text-base font-semibold text-foreground">Included</h3>
-              <ul className="mt-5 space-y-3">
-                {INCLUDES.map((x) => (
-                  <li key={x} className="flex gap-3 text-sm leading-relaxed text-foreground/90">
-                    <span className="mt-2 h-1 w-1 shrink-0 bg-gold" aria-hidden="true" />
-                    <span>{x}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-background p-7">
-              <h3 className="font-sans text-base font-semibold text-foreground">Not included</h3>
-              <ul className="mt-5 space-y-3">
-                {EXCLUDES.map((x) => (
-                  <li key={x} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                    <span
-                      className="mt-2 h-px w-2 shrink-0 bg-muted-foreground"
-                      aria-hidden="true"
+              <span className="inline-flex items-center gap-2">
+                <GoogleLogo className="size-5" />
+                <span className="inline-flex items-center gap-0.5 text-gold">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      strokeWidth={1.75}
+                      className="size-4 fill-gold text-gold"
                     />
-                    <span>{x}</span>
-                  </li>
-                ))}
-              </ul>
+                  ))}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
+                <span>Excellent on Google</span>
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-gold" />
+              </span>
+            </a>
+          </div>
+        </Section>
+
+        {/* How It Works */}
+        <Section id="how" surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="How it works"
+              title="Three steps to your personal code."
+            />
+
+            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
+              {HOW_IT_WORKS.map((item) => (
+                <Card
+                  key={item.step}
+                  variant="elevated"
+                  className="flex h-full flex-col border border-border"
+                >
+                  <CardContent className="flex flex-col gap-gutter-md p-gutter-lg">
+                    <div className="flex items-center justify-between gap-2">
+                      <BrandIcon icon={item.icon} framed size="md" />
+                      <Badge variant="mono">{item.step}</Badge>
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="font-title text-title-md text-primary">
+                        {item.title}
+                      </h3>
+                      <p className="font-body text-body-sm text-muted-foreground">
+                        {item.body}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <Text variant="body-sm" muted>
+              Your documents go only through the secure verification link, never
+              by WhatsApp or email.
+            </Text>
+          </div>
+        </Section>
+
+        {/* Compare Your Options */}
+        <Section id="compare" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Compare your options"
+              title="Free, cheap or guided: choose what fits you."
+              description="The GOV.UK route is free and works for many UK residents. People choose us when they live abroad, cannot use the app or have already been stuck."
+            />
+
+            <Card variant="elevated" className="overflow-hidden border border-border">
+              <Table>
+                <TableHeader>
+                  <TableRow data-surface="forest" className="bg-background hover:bg-background">
+                    <TableHead className="text-foreground">
+                      What matters
+                    </TableHead>
+                    <TableHead className="text-foreground">
+                      GOV.UK (free)
+                    </TableHead>
+                    <TableHead className="text-foreground">
+                      Typical online provider
+                    </TableHead>
+                    <TableHead className="text-gold">
+                      Seven Oak Prestige
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {IDV_COMPARISON_ROWS.map((row) => (
+                    <TableRow key={row.label}>
+                      <TableCell className="font-label text-label-md font-medium text-primary">
+                        {row.label}
+                      </TableCell>
+                      <TableCell className="font-body text-body-sm text-muted-foreground">
+                        {row.gov}
+                      </TableCell>
+                      <TableCell className="font-body text-body-sm text-muted-foreground">
+                        {row.typical}
+                      </TableCell>
+                      <TableCell className="font-label text-body-sm font-semibold text-primary">
+                        {row.sevenOak}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+
+            <div>
+              <Button asChild size="lg">
+                <a href="#order">
+                  <span>Get my personal code · £74</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
             </div>
           </div>
         </Section>
 
-        {/* ── FOUR STEPS TO YOUR PERSONAL CODE ── */}
-        <Section className="border-t border-border" id="how-it-works">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-6 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            Four Steps to Your Personal Code
-          </h2>
-          <Timeline />
-          <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            Companies House issues the personal code. Verification is completed through an
-            appropriately authorised route; Seven Oak assists you through it.
-          </p>
+        {/* Stuck on GOV.UK? */}
+        <Section surface="white" divider>
+          <div
+            data-surface="forest"
+            className="grid grid-cols-1 items-center gap-gutter-xl rounded-xl bg-background p-gutter-lg text-foreground md:p-gutter-xl lg:grid-cols-12"
+          >
+            <div className="flex flex-col gap-gutter-md lg:col-span-7">
+              <span className="eyebrow">Stuck on GOV.UK?</span>
+              <Heading as="h2" variant="headline-md">
+                Tried the app and it did not work? We take it from here.
+              </Heading>
+              <Text variant="body-md" muted prose>
+                The most common problems we solve: the app will not accept your
+                documents, your passport has no chip, your face scan keeps
+                failing, your details do not match the Companies House register,
+                or you have no UK documents at all.
+              </Text>
+              <div>
+                <Button asChild size="lg">
+                  <a href="#order">
+                    <span>Get my personal code</span>
+                    <ArrowRight strokeWidth={1.75} />
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-gutter-sm lg:col-span-5">
+              <div className="rounded-lg border border-white/15 bg-white/5 p-gutter-md">
+                <p className="font-label text-label-md font-semibold text-gold">
+                  No chip needed.
+                </p>
+                <p className="mt-1 font-body text-body-sm text-ivory/85">
+                  A valid passport without a chip is fine, and there is no app.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/15 bg-white/5 p-gutter-md">
+                <p className="font-label text-label-md font-semibold text-gold">
+                  Mismatch fixed first.
+                </p>
+                <p className="mt-1 font-body text-body-sm text-ivory/85">
+                  We compare your details with the register before you start.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/15 bg-white/5 p-gutter-md">
+                <p className="font-label text-label-md font-semibold text-gold">
+                  A real person.
+                </p>
+                <p className="mt-1 font-body text-body-sm text-ivory/85">
+                  Message us on{" "}
+                  <a
+                    href={WA_STUCK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-label text-gold underline underline-offset-4"
+                  >
+                    WhatsApp
+                  </a>{" "}
+                  and tell us what went wrong.
+                </p>
+              </div>
+            </div>
+          </div>
         </Section>
 
-        {/* ── DOCUMENTS & TIMING ── */}
-        <Section className="section-parchment border-t border-border">
-          <div className="grid gap-12 lg:grid-cols-2">
-            <div>
-              <Eyebrow>Before you start</Eyebrow>
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-                Documents for the Assisted Service
-              </h2>
-              <ul className="mt-8 divide-y divide-border border-y border-border">
-                <li className="py-5">
-                  <h3 className="font-sans text-base font-semibold text-foreground">
+        {/* Who Must Verify & What You Need */}
+        <Section surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Who and what"
+              title="Who must verify, and what you need."
+            />
+
+            <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-3">
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
+                  <BrandIcon icon={Building2} framed size="sm" />
+                  <h3 className="font-title text-title-md text-primary">
+                    Directors and LLP members
+                  </h3>
+                  <p className="font-body text-body-sm text-muted-foreground">
+                    Every director and LLP member must verify. Your due date for
+                    each role is on the Companies House register.{" "}
+                    <a
+                      href={WA_DUE_DATE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-label font-medium text-primary underline underline-offset-4"
+                    >
+                      We can check it for you
+                    </a>
+                    .
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
+                  <BrandIcon icon={Users} framed size="sm" />
+                  <h3 className="font-title text-title-md text-primary">
+                    PSCs (owners)
+                  </h3>
+                  <p className="font-body text-body-sm text-muted-foreground">
+                    Each person with significant control has a 14-day period to
+                    provide their personal code. Verify early so you are ready.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
+                  <BrandIcon icon={KeyRound} framed size="sm" />
+                  <h3 className="font-title text-title-md text-primary">
+                    One code for everything
+                  </h3>
+                  <p className="font-body text-body-sm text-muted-foreground">
+                    Your personal code is yours, not your company’s. Use the
+                    same code for every company and role.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
+                  <BrandIcon icon={Globe2} framed size="sm" />
+                  <h3 className="font-title text-title-md text-primary">
                     Valid passport
                   </h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Required for this assisted service.
+                  <p className="font-body text-body-sm text-muted-foreground">
+                    With or without a chip. We accept passports only, not
+                    national ID cards.
                   </p>
-                </li>
-                <li className="py-5">
-                  <h3 className="font-sans text-base font-semibold text-foreground">
-                    Proof of residential address
+                </CardContent>
+              </Card>
+
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
+                  <BrandIcon icon={ShieldCheck} framed size="sm" />
+                  <h3 className="font-title text-title-md text-primary">
+                    Proof of address
                   </h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    In your own name, issued within the last three months, such as a bank statement
-                    or utility bill. Subject to acceptance.
+                  <p className="font-body text-body-sm text-muted-foreground">
+                    A utility bill or bank statement in your name, dated within
+                    the last three months.
                   </p>
-                </li>
-              </ul>
-              <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-                These requirements apply to our service; other verification routes may accept other
-                documents. Please send documents only through the secure channel we provide — never
-                over WhatsApp.
-              </p>
-            </div>
-            <div>
-              <Eyebrow>Processing</Eyebrow>
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-                What to Expect on Timing
-              </h2>
-              <p className="mt-8 border-l-2 border-gold pl-5 leading-relaxed text-foreground/90">
-                {TIMING}
-              </p>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                Timing starts once checks are approved, not at payment. Document issues, retries or
-                extra checks can add time, and successful verification cannot be guaranteed.
-              </p>
+                </CardContent>
+              </Card>
+
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
+                  <BrandIcon icon={Mail} framed size="sm" />
+                  <h3 className="font-title text-title-md text-primary">
+                    Email and phone
+                  </h3>
+                  <p className="font-body text-body-sm text-muted-foreground">
+                    For each person, so they receive their own secure
+                    verification email.
+                  </p>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </Section>
 
-        {/* ── YOUR OPTIONS (FREE GOV.UK VS PAID ASSISTANCE) ── */}
-        <Section className="border-t border-border">
-          <Eyebrow>Your options</Eyebrow>
-          <h2 className="mt-6 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            Free GOV.UK Verification or Paid Assistance
-          </h2>
-          <div className="mt-10 grid gap-px bg-border md:grid-cols-2">
-            <div className="bg-background p-7">
-              <h3 className="font-sans text-base font-semibold text-foreground">
-                Direct with GOV.UK One Login — free
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Verify yourself online through the official service. Suits people with the accepted
-                documents who are comfortable completing it alone.
-              </p>
+        {/* Next Steps */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Next steps"
+              title="Forming a company, or verifying a whole team?"
+            />
+
+            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
+                  <div className="space-y-2">
+                    <BrandIcon icon={Building2} framed size="sm" />
+                    <h3 className="font-title text-title-md text-primary">
+                      Starting a UK company?
+                    </h3>
+                    <p className="font-body text-body-sm text-muted-foreground">
+                      Our Elite formation package includes identity verification
+                      help for one director, a London address and banking
+                      preparation.
+                    </p>
+                  </div>
+                  <div>
+                    <Button asChild variant="outline" size="sm">
+                      <Link href="/">
+                        <span>See Elite formation · £399</span>
+                        <ArrowRight strokeWidth={1.75} className="size-3.5" />
+                      </Link>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card variant="elevated">
+                <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
+                  <div className="space-y-2">
+                    <BrandIcon icon={UserCheck} framed size="sm" />
+                    <h3 className="font-title text-title-md text-primary">
+                      Several directors or owners?
+                    </h3>
+                    <p className="font-body text-body-sm text-muted-foreground">
+                      Add everyone in one order with the people counter, at{" "}
+                      <strong className="font-mono font-bold tabular-nums text-foreground">
+                        £74
+                      </strong>{" "}
+                      each. Complex group structures? We look at it with you
+                      first.
+                    </p>
+                  </div>
+                  <div>
+                    <Button asChild variant="outline" size="sm">
+                      <a href="#order">
+                        <span>Order for my team</span>
+                        <ArrowRight strokeWidth={1.75} className="size-3.5" />
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </Section>
+
+        {/* Reviews */}
+        <Section id="reviews" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeader
+                eyebrow="Client reviews"
+                title="What clients think about Seven Oak Prestige."
+              />
               <a
-                href={GOV_VERIFY}
+                href={GOOGLE_REVIEWS_URL}
                 target="_blank"
-                rel="noreferrer"
-                className={`mt-4 inline-block text-sm font-semibold ${linkCls}`}
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2 transition-colors duration-state-change hover:border-primary/40"
               >
-                Official guidance on GOV.UK
+                <GoogleLogo className="size-5" />
+                <span className="font-label text-label-md font-semibold text-primary">
+                  Excellent
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center gap-0.5 text-gold"
+                >
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      strokeWidth={1.75}
+                      className="size-3.5 fill-gold text-gold"
+                    />
+                  ))}
+                </span>
               </a>
             </div>
-            <div className="bg-background p-7">
-              <h3 className="font-sans text-base font-semibold text-foreground">
-                Seven Oak assisted service — {PRICE}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Optional. A document review, a secure verification link and an adviser to help with
-                any issues, useful for overseas applicants or anyone unsure of the route.
-              </p>
-            </div>
-          </div>
-          <h3 className="mt-12 font-sans text-lg font-semibold text-foreground">
-            Identity verification is not the same as KYC
-          </h3>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            KYC and anti-money-laundering checks are carried out by service providers like us when
-            onboarding a client. Companies House identity verification is a separate legal
-            requirement for directors and PSCs, and leads to your personal code. See our{" "}
-            <Link href="/security" className={linkCls}>
-              Data Protection &amp; AML
-            </Link>{" "}
-            page.
-          </p>
-        </Section>
 
-        {/* ── DATA PROTECTION ── */}
-        <Section className="section-dark border-t border-border">
-          <Eyebrow>Data protection</Eyebrow>
-          <h2 className="mt-6 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            Your Information Is Handled Securely
-          </h2>
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Identity documents are requested through a secure channel and used only for onboarding
-            and verification. We never ask you to upload a passport through a public website form.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
-            <span>ICO Registration No. ZC181349</span>
-            <Link href="/privacy" className="text-gold-soft hover:text-foreground transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/security" className="text-gold-soft hover:text-foreground transition-colors">
-              Security
-            </Link>
-            <Link
-              href="/resources/guides"
-              className="text-gold-soft hover:text-foreground transition-colors"
-            >
-              Director &amp; PSC guides
-            </Link>
-          </div>
-        </Section>
-
-        {/* ── FAQs ── */}
-        <Section className="section-parchment border-t border-border">
-          <div className="grid gap-12 lg:grid-cols-[0.65fr_1.35fr]">
-            <div>
-              <Eyebrow>Frequently asked questions</Eyebrow>
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-                Personal Code Questions, Answered
-              </h2>
-            </div>
-            <div className="divide-y divide-border border-y border-border">
-              {FAQS.map(([q, a], index) => (
-                <details key={q} open={index === 0} className="group">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left font-sans text-base font-semibold text-foreground transition-colors hover:text-gold">
-                    <span>{q}</span>
-                    <Plus
-                      aria-hidden="true"
-                      className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
-                    />
-                  </summary>
-                  <p className="max-w-2xl pb-5 text-sm leading-relaxed text-muted-foreground">
-                    {a}
-                  </p>
-                </details>
+            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
+              {IDV_REVIEWS.map((review) => (
+                <Card key={review.name} variant="elevated">
+                  <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex items-center gap-0.5 text-gold"
+                        >
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star
+                              key={i}
+                              strokeWidth={1.75}
+                              className="size-4 fill-gold text-gold"
+                            />
+                          ))}
+                        </span>
+                        <GoogleLogo className="size-4" />
+                      </div>
+                      <p className="font-body text-body-sm leading-relaxed text-foreground">
+                        “{review.quote}”
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 border-t border-border pt-3">
+                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-label text-label-sm font-semibold text-primary-foreground">
+                        {review.initials}
+                      </span>
+                      <div>
+                        <p className="font-label text-label-md font-semibold text-primary">
+                          {review.name}
+                        </p>
+                        <p className="font-body text-label-sm text-muted-foreground">
+                          {review.role}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
+
+            <div>
+              <Button asChild variant="outline" size="sm" className="bg-card">
+                <a
+                  href={GOOGLE_REVIEWS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GoogleLogo className="size-4" />
+                  <span>Read every review on our Google Business Profile</span>
+                  <ArrowUpRight strokeWidth={1.75} className="size-3.5" />
+                </a>
+              </Button>
+            </div>
           </div>
         </Section>
 
-        {/* ── FINAL CTA ── */}
-        <section className="section-dark border-t border-border px-6 py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <p className="eyebrow">Identity verification assistance — {PRICE}</p>
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-foreground sm:text-5xl">
-                Get Guided Help With Your Personal Code
-              </h2>
-              <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-                Pay securely, send your documents through our secure channel and complete
-                verification with an adviser on hand.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href={CHECKOUT}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-gold inline-flex items-center justify-center"
-                >
-                  Get Identity Verification Assistance — {PRICE}
-                </a>
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center"
-                >
-                  Ask a question
-                </a>
+        {/* FAQ */}
+        <Section id="faq" surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">Questions</span>
+                <Heading as="h2" variant="headline-lg">
+                  Identity verification: your questions answered.
+                </Heading>
               </div>
-              <p className="mt-5 text-xs text-muted-foreground">
-                See our{" "}
-                <Link href="/terms" className={linkCls}>
-                  Terms
-                </Link>{" "}
-                and{" "}
-                <Link href="/refund" className={linkCls}>
-                  Refund Policy
-                </Link>
-                .
-              </p>
+              <Accordion type="single" collapsible defaultValue="idv-faq-0">
+                {IDV_FAQS.map((faq, i) => (
+                  <AccordionItem key={faq.q} value={`idv-faq-${i}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
           </div>
-        </section>
+        </Section>
+
+        {/* Final CTA */}
+        <Section surface="forest" divider>
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-gutter-md text-center">
+            <Heading as="h2" variant="headline-lg">
+              Get your personal code without the GOV.UK app.
+            </Heading>
+            <Text variant="body-md" muted>
+              Document pre-check, secure verification link and an adviser until
+              your code arrives.{" "}
+              <strong className="font-mono font-bold tabular-nums text-foreground">
+                £74 per person
+              </strong>
+              , no VAT added.
+            </Text>
+            <div className="flex flex-wrap justify-center gap-gutter-sm">
+              <Button size="lg" asChild>
+                <a href="#order">
+                  <span>Get my personal code</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button variant="gold-outline" size="lg" asChild>
+                <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Ask us</span>
+                </a>
+              </Button>
+            </div>
+            <p className="max-w-2xl font-body text-label-sm text-ivory/75">
+              Seven Oak Prestige is not Companies House or a government body.
+              Verification is carried out through an Authorised Corporate
+              Service Provider registered with Companies House.
+            </p>
+          </div>
+        </Section>
       </main>
 
       <Footer />
     </div>
   );
 }
-

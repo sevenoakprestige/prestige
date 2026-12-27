@@ -14,11 +14,11 @@ export async function generateMetadata({
 
   const title = isFr
     ? "Vérification d'Identité Companies House & Code Personnel | 74 £"
-    : "Companies House Identity Verification & Personal Code | £74";
+    : "Companies House Identity Verification | Personal Code £74";
 
   const description = isFr
     ? "Besoin d'un code personnel Companies House ? Assistance à la vérification d'identité pour les dirigeants UK, PSC et non-résidents. Accompagnement guidé pour 74 £."
-    : "Need a Companies House personal code? Identity verification assistance for UK directors, PSCs and non-residents. Guided support for £74.";
+    : "Get your Companies House personal code without the GOV.UK app, even if your passport has no chip. Document pre-check, secure verification link and adviser support until your code arrives. Non-residents welcome.";
 
   return {
     title,

@@ -208,6 +208,14 @@ export default function Navbar() {
             ? "Préparation bancaire pour Wise, Airwallex et Payoneer."
             : "Banking readiness for Wise, Airwallex, Payoneer and more.",
         },
+        {
+          name: isFr ? "Dissolution de société" : "Company Dissolution",
+          href: `${prefix}/services/company-dissolution`,
+          image: "/assets/documents-640.webp",
+          description: isFr
+            ? "Radiation volontaire DS01 tout compris pour 199 £."
+            : "Voluntary strike-off (DS01) for £199 all-in, fee included.",
+        },
       ],
     },
   ];
