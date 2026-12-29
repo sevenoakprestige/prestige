@@ -162,8 +162,8 @@ export default function AboutPageFr() {
                   De la création d'entreprise et des services d'adresse au Royaume-Uni à la conformité avec la Companies House et à la préparation bancaire, nous vous aidons à comprendre ce qui est requis, ce qui se passe ensuite et où l'approbation de tiers s'applique toujours.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <a href={WHATSAPP} className="btn-gold w-full sm:w-auto">Discutez de votre installation au R-U sur WhatsApp</a>
-                  <Link href="/fr/#pricing" className="btn-ghost w-full sm:w-auto">Voir les forfaits de création</Link>
+                  <a href={WHATSAPP} className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto">Discutez de votre installation au R-U sur WhatsApp</a>
+                  <Link href="/fr/#pricing" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 w-full sm:w-auto">Voir les forfaits de création</Link>
                 </div>
               </div>
             </div>
@@ -265,7 +265,7 @@ export default function AboutPageFr() {
               <p className="mt-6 leading-relaxed text-muted-foreground">Nos clients reçoivent des conseils directs tout au long de l'intégration, de la création et des services post-constitution convenus.</p>
               <p className="mt-5 leading-relaxed text-muted-foreground">Là où nous pouvons aider directement, nous le faisons.</p>
               <p className="mt-5 leading-relaxed text-muted-foreground">Lorsqu'une question nécessite une expertise comptable, juridique, fiscale ou d'immigration spécialisée, nous faisons clairement cette distinction plutôt que de prétendre qu'un seul fournisseur peut légitimement tout faire.</p>
-              <a href={WHATSAPP} className="btn-gold mt-9 w-full sm:w-auto">Demandez à notre équipe pour votre installation</a>
+              <a href={WHATSAPP} className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-9 w-full sm:w-auto">Demandez à notre équipe pour votre installation</a>
             </div>
           </div>
         </section>
@@ -335,8 +335,8 @@ export default function AboutPageFr() {
                 <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">Que vous formiez votre première société au Royaume-Uni ou que vous établissiez une présence au Royaume-Uni pour une entreprise étrangère existante, nous pouvons vous aider à comprendre le processus, à sélectionner les services appropriés et à terminer la configuration à distance.</p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
-                <a href={WHATSAPP} className="btn-gold w-full sm:w-auto">Discutez de votre installation au R-U sur WhatsApp</a>
-                <Link href="/fr/#pricing" className="btn-ghost w-full sm:w-auto">Comparer les forfaits de création</Link>
+                <a href={WHATSAPP} className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto">Discutez de votre installation au R-U sur WhatsApp</a>
+                <Link href="/fr/#pricing" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 w-full sm:w-auto">Comparer les forfaits de création</Link>
               </div>
             </div>
             <ul className="mt-14 grid border-y border-border sm:grid-cols-2 lg:grid-cols-4">

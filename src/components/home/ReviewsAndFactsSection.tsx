@@ -3,6 +3,8 @@
 import * as React from "react";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Globe2,
   Landmark,
@@ -105,34 +107,79 @@ export function KeyFactsStrip() {
   );
 }
 
-export function ReviewsSection() {
+export function ReviewsSection({
+  surface = "white",
+  divider = false,
+}: {
+  surface?: "white" | "ivory";
+  divider?: boolean;
+} = {}) {
+  const scrollRef = React.useRef<HTMLDivElement | null>(null);
+
+  const scrollByCard = (direction: "prev" | "next") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distance = Math.max(el.clientWidth * 0.78, 300);
+    el.scrollBy({
+      left: direction === "next" ? distance : -distance,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <Section id="reviews" surface="white">
-      <div className="flex flex-col gap-gutter-xl">
+    <Section id="reviews" surface={surface} divider={divider}>
+      <div className="flex flex-col gap-gutter-lg">
         <SectionHeader
           title="What clients think about Seven Oak Prestige"
           description="Google reviews from entrepreneurs in the UK and abroad who trusted us with their UK company formation, registered office and onboarding, in their own words."
           actions={
-            <Button variant="outline" size="sm" asChild>
-              <a
-                href="https://maps.app.goo.gl/fd2BkWa9PDvqbbW26"
-                target="_blank"
-                rel="noopener noreferrer"
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Scroll reviews left"
+                onClick={() => scrollByCard("prev")}
+                className="shrink-0 bg-card"
               >
-                <GoogleLogo className="size-4 shrink-0" />
-                <span>Read on Google Business Profile</span>
-                <ArrowUpRight strokeWidth={1.75} />
-              </a>
-            </Button>
+                <ChevronLeft strokeWidth={1.75} className="size-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Scroll reviews right"
+                onClick={() => scrollByCard("next")}
+                className="shrink-0 bg-card"
+              >
+                <ChevronRight strokeWidth={1.75} className="size-4" />
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href="https://maps.app.goo.gl/fd2BkWa9PDvqbbW26"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GoogleLogo className="size-4 shrink-0" />
+                  <span>Read on Google Business Profile</span>
+                  <ArrowUpRight strokeWidth={1.75} />
+                </a>
+              </Button>
+            </div>
           }
         />
 
-        <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2 lg:grid-cols-3">
+        <div
+          ref={scrollRef}
+          aria-label="Google client reviews"
+          tabIndex={0}
+          className="flex snap-x snap-mandatory gap-gutter-md overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        >
           {CLIENT_REVIEWS.map((review) => (
             <Card
               key={review.author}
               variant="elevated"
-              className="flex flex-col justify-between"
+              className="flex w-[86%] shrink-0 snap-start flex-col justify-between sm:w-[64%] md:w-[46%] lg:w-[34%]"
             >
               <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
                 <div className="flex flex-col gap-gutter-md">

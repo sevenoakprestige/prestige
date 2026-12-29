@@ -1,21 +1,89 @@
 "use client";
 
-import { useState } from "react";
+import * as React from "react";
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  Globe2,
+  Handshake,
+  MessageCircle,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import {
+  BrandIcon,
+  Heading,
+  Metric,
+  Section,
+  SectionHeader,
+  Text,
+} from "@/components/ds";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { FormField } from "@/components/ui/form-field";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
 const WA_NUMBER = "447447488755";
-const wa = (msg: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-const B2B_WA = wa("Hello Seven Oak Prestige, I would like to discuss a B2B / partnership arrangement.");
-
-const TRUST = ["No Minimum Volume", "Flexible Partner Pricing", "International Client Support", "White-Label Options Available"];
+const wa = (msg: string) =>
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+const B2B_WA = wa(
+  "Hello Seven Oak Prestige, I would like to discuss a B2B / partnership arrangement."
+);
 
 const WHO = [
-  ["Corporate Service Providers", "Add UK entities to your offering without building UK operations."],
-  ["Accountants & Tax Advisers", "Formation and ongoing compliance for clients expanding into the UK."],
-  ["Immigration & Relocation Consultants", "A reliable UK corporate partner for clients relocating or investing."],
-  ["Lawyers & Professional Advisers", "Structured delivery for clients who need a UK company alongside your advice."],
-  ["Business Consultants & Agencies", "Including e-commerce and international incorporation agencies."],
-  ["Independent Consultants & Introducers", "Freelancers and individuals who regularly refer entrepreneurs."],
-];
+  [
+    "Corporate Service Providers",
+    "Add UK entities to your offering without building UK operations.",
+  ],
+  [
+    "Accountants & Tax Advisers",
+    "Formation and ongoing compliance for clients expanding into the UK.",
+  ],
+  [
+    "Immigration & Relocation Consultants",
+    "A reliable UK corporate partner for clients relocating or investing.",
+  ],
+  [
+    "Lawyers & Professional Advisers",
+    "Structured delivery for clients who need a UK company alongside your advice.",
+  ],
+  [
+    "Business Consultants & Agencies",
+    "Including e-commerce and international incorporation agencies.",
+  ],
+  [
+    "Independent Consultants & Introducers",
+    "Freelancers and individuals who regularly refer entrepreneurs.",
+  ],
+] as const;
 
 const MODELS = [
   {
@@ -33,81 +101,163 @@ const MODELS = [
   {
     n: "03",
     name: "White-Label / Strategic Partner",
-    body: "Seven Oak works behind your brand or within an agreed client-management structure for deeper ongoing cooperation.",
+    body: "Seven Oak works behind your brand or within an agreed client-management structure for ongoing cooperation.",
     fit: "Best for recurring volume and long-term cooperation.",
   },
-];
+] as const;
 
 const SERVICES: [string, string[]][] = [
-  ["Formation", ["UK company formation", "Non-resident company formation", "UK subsidiary formation"]],
-  ["Addresses", ["Registered Office Address", "Director Service Address", "Virtual Business Address"]],
-  ["Banking & Registrations", ["Business banking assistance", "Payment-provider readiness", "VAT registration", "EORI registration"]],
-  ["Companies House Compliance", ["Confirmation Statements", "Director / shareholder / company changes", "Ongoing corporate administration"]],
-  ["Accounting & Tax", ["Annual accounts", "CT600 / Corporation Tax", "Bookkeeping", "VAT returns", "Payroll", "Self Assessment"]],
+  [
+    "Formation",
+    [
+      "UK company formation",
+      "Non-resident company formation",
+      "UK subsidiary formation",
+    ],
+  ],
+  [
+    "Addresses",
+    [
+      "Registered Office Address",
+      "Director Service Address",
+      "Virtual Business Address",
+    ],
+  ],
+  [
+    "Banking & Registrations",
+    [
+      "Business banking assistance",
+      "Payment-provider readiness",
+      "VAT & EORI registration",
+      "Commodity code classification",
+    ],
+  ],
+  [
+    "Companies House Compliance",
+    [
+      "Confirmation Statements",
+      "Company name changes",
+      "Company dissolution",
+      "Director & shareholder changes",
+    ],
+  ],
+  [
+    "Accounting & Tax",
+    [
+      "Annual accounts",
+      "CT600 / Corporation Tax",
+      "Bookkeeping & VAT returns",
+      "Payroll & Self Assessment",
+    ],
+  ],
 ];
 
 const WHY = [
-  ["Your Client Relationship Is Respected", "Agree the delivery structure before work begins."],
+  [
+    "Your Client Relationship Is Respected",
+    "Agree the delivery structure before work begins.",
+  ],
   ["No Minimum Volume", "Start with one client and scale progressively."],
-  ["International Founder Experience", "Built around UK support for overseas founders and businesses."],
-  ["Flexible Commercial Models", "Referral, reseller and white-label arrangements."],
-  ["One UK Partner, Multiple Services", "Formation through ongoing accounting and compliance."],
-  ["Human Partner Support", "Complex cases can be reviewed by experienced advisers."],
-];
+  [
+    "International Founder Experience",
+    "Built around UK support for overseas founders and businesses.",
+  ],
+  [
+    "Flexible Commercial Models",
+    "Referral, reseller and white-label arrangements.",
+  ],
+  [
+    "One UK Partner, Multiple Services",
+    "Formation through ongoing accounting and compliance.",
+  ],
+  [
+    "Human Partner Support",
+    "Complex cases can be reviewed by experienced advisers.",
+  ],
+] as const;
 
 const STEPS = [
-  ["01", "Tell us about your business", "Share who you work with and the services your clients need."],
-  ["02", "Agree the partnership model", "Referral, reseller or white-label — with pricing and responsibilities confirmed in writing."],
+  [
+    "01",
+    "Tell us about your business",
+    "Share who you work with and the services your clients need.",
+  ],
+  [
+    "02",
+    "Agree the partnership model",
+    "Referral, reseller or white-label — confirmed in writing.",
+  ],
   ["03", "Send your first client", "One case is enough to begin."],
-  ["04", "Seven Oak delivers the agreed service", "Onboarding, filings and follow-up handled under the agreed structure."],
-  ["05", "Scale the relationship", "Adjust the arrangement as your volume develops."],
-];
+  [
+    "04",
+    "Seven Oak delivers",
+    "Onboarding, filings and follow-up handled under the agreed structure.",
+  ],
+  [
+    "05",
+    "Scale the relationship",
+    "Adjust the arrangement as your volume develops.",
+  ],
+] as const;
 
 const EXPERTISE = [
   "Remote onboarding for directors and shareholders outside the UK",
   "Clear guidance on Companies House identity verification",
   "Address options that meet UK requirements for non-residents",
   "Banking and payment-provider preparation, with honest eligibility guidance",
-  "Support in plain English, across time zones",
-];
+  "Support in plain English and French, across time zones",
+] as const;
 
 const FAQS = [
   {
     q: "Do I need a registered company to become a partner?",
-    a: "No. Independent consultants, freelancers and introducers are welcome to enquire. A registered company is not required to submit an initial enquiry.",
+    a: "No. Independent consultants, freelancers and introducers are welcome to enquire.",
   },
   {
     q: "Is there a minimum number of clients?",
-    a: "No minimum client volume is required to start. Partners can begin with a single client.",
+    a: "No minimum client volume is required to start. You can begin with a single client.",
   },
   {
     q: "How is partner pricing set?",
-    a: "Partner pricing is tailored to the services required, expected volume and level of support. Partners can start with a single client.",
+    a: "Partner pricing is tailored to the services required, expected volume and level of support.",
   },
   {
     q: "Who owns the client relationship?",
-    a: "This is agreed before work begins. In reseller and white-label arrangements you keep the main commercial relationship; in referral arrangements Seven Oak serves the client directly.",
+    a: "Agreed before work begins. In reseller and white-label arrangements you keep the primary commercial relationship; in referral arrangements Seven Oak serves the client directly.",
   },
   {
     q: "Can Seven Oak work under my brand?",
-    a: "White-label and strategic arrangements are available and are structured case by case.",
+    a: "Yes — white-label and strategic arrangements are structured case by case.",
   },
   {
     q: "Do referred clients still go through checks?",
-    a: "Yes. Every end client completes the applicable KYC, AML and sanctions screening. Partner status does not bypass these requirements.",
+    a: "Yes. Every end client completes applicable KYC, AML and sanctions screening.",
   },
   {
     q: "Can you guarantee a bank account for my clients?",
-    a: "No. We help assess the client profile and prepare applications, but approval always remains with the bank or payment provider.",
+    a: "No. We assess the client profile and prepare applications, but approval always remains with the provider.",
   },
   {
     q: "Do you work with partners outside the UK?",
     a: "Yes. The programme is designed for both UK-based and international partners.",
   },
-];
+] as const;
 
-const VOLUMES = ["Occasional referrals", "1–5 clients/month", "6–20 clients/month", "20+ clients/month", "Not sure yet"];
-const MODEL_OPTS = ["Referral", "B2B reseller", "White-label", "Not sure"];
+const VOLUMES = [
+  "Occasional referrals",
+  "1–5 clients/month",
+  "6–20 clients/month",
+  "20+ clients/month",
+  "Not sure yet",
+] as const;
+
+const MODEL_OPTS = [
+  "Referral",
+  "B2B reseller",
+  "White-label",
+  "Not sure",
+] as const;
+
 const TYPES = [
   "Corporate service provider",
   "Accountant / tax adviser",
@@ -116,367 +266,496 @@ const TYPES = [
   "Business consultant / agency",
   "Independent consultant / introducer",
   "Other",
-];
-const SERVICE_OPTS = ["Company formation", "Addresses", "Banking readiness", "VAT / EORI", "Companies House compliance", "Accounting & tax"];
+] as const;
 
-function Section({ children, className = "", id }: { children: React.ReactNode; className?: string; id?: string }) {
-  return (
-    <section id={id} className={`px-6 py-20 sm:py-24 ${className}`}>
-      <div className="mx-auto max-w-6xl">{children}</div>
-    </section>
-  );
-}
+const SERVICE_OPTS = [
+  "Company formation",
+  "Addresses",
+  "Banking readiness",
+  "VAT / EORI",
+  "Companies House compliance",
+  "Accounting & tax",
+] as const;
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div>
-      <p className="eyebrow">{children}</p>
-      <div className="mt-4 h-px w-16 rule-gold" />
-    </div>
-  );
-}
+export default function PartnersPageEn() {
+  const [name, setName] = React.useState("");
+  const [company, setCompany] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [type, setType] = React.useState("");
+  const [model, setModel] = React.useState("");
+  const [volume, setVolume] = React.useState("");
+  const [selectedServices, setSelectedServices] = React.useState<string[]>([]);
+  const [message, setMessage] = React.useState("");
+  const [status, setStatus] = React.useState<
+    "idle" | "loading" | "sent" | "error"
+  >("idle");
 
-function Dot() {
-  return <span className="mt-2 h-1 w-1 shrink-0 bg-gold" aria-hidden="true" />;
-}
-
-function PartnerFaq() {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <div className="divide-y divide-border border-y border-border">
-      {FAQS.map((item, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={item.q}>
-            <h3>
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-start justify-between gap-6 py-6 text-left transition-colors hover:text-gold-soft"
-              >
-                <span className="font-sans text-base font-semibold sm:text-lg">{item.q}</span>
-                <span className={`mt-1 shrink-0 text-gold transition-transform ${isOpen ? "rotate-45" : ""}`} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
-                </span>
-              </button>
-            </h3>
-            <div className={`grid transition-all ${isOpen ? "grid-rows-[1fr] pb-6" : "grid-rows-[0fr]"}`}>
-              <div className="overflow-hidden"><p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{item.a}</p></div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-const field = "mt-2 w-full border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-gold";
-const label = "block text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground";
-
-function PartnerForm() {
-  const [services, setServices] = useState<string[]>([]);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus('loading');
-    setErrorMessage('');
-    
-    const f = new FormData(e.currentTarget);
-    const g = (k: string) => String(f.get(k) ?? "").trim() || "—";
-    
-    // Combine everything into the message field formatted nicely in HTML so mailer.ts renders it
-    const combinedMessage = `
-      <br><strong>Country:</strong> ${g("country")}
-      <br><strong>Website:</strong> ${g("website")}
-      <br><strong>Type:</strong> ${g("type")}
-      <br><strong>Services:</strong> ${services.length ? services.join(", ") : "—"}
-      <br><strong>Expected volume:</strong> ${g("volume")}
-      <br><strong>Preferred partnership:</strong> ${g("model")}
-      <br><br><strong>Message:</strong><br>${g("message").replace(/\n/g, '<br>')}
-    `;
-
-    const data = {
-      fullName: g("name"),
-      email: g("email"),
-      phone: g("whatsapp"),
-      companyName: g("org"),
-      source: "Partnership Enquiry",
-      lang: "en",
-      message: combinedMessage
-    };
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      const result = await res.json();
-      if (res.ok && result.success) {
-        setStatus('success');
-      } else {
-        throw new Error(result.error || 'Failed to submit form');
-      }
-    } catch (error: any) {
-      console.error('Submission error:', error);
-      setErrorMessage(error.message || 'Something went wrong. Please try again.');
-      setStatus('error');
-    }
+  const toggleService = (svc: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(svc) ? prev.filter((s) => s !== svc) : [...prev, svc]
+    );
   };
 
-  if (status === 'success') {
-    return (
-      <div className="flex flex-col items-center justify-center p-10 text-center border border-border bg-background">
-        <svg viewBox="0 0 24 24" className="w-16 h-16 mb-4 text-green-500" fill="none" stroke="currentColor" strokeWidth="2">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <h3 className="text-2xl font-bold font-sans">Thank You!</h3>
-        <p className="mt-2 text-muted-foreground max-w-md mx-auto">
-          We have successfully received your partnership request. A member of our team will contact you shortly.
-        </p>
-      </div>
-    );
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          subject: `Partner Enquiry — ${company || name}`,
+          message: [
+            `Company: ${company || "Not provided"}`,
+            `Business type: ${type || "Not specified"}`,
+            `Partnership model: ${model || "Not specified"}`,
+            `Expected volume: ${volume || "Not specified"}`,
+            `Services: ${selectedServices.join(", ") || "Not specified"}`,
+            "",
+            message,
+          ].join("\n"),
+        }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-6 border border-border bg-background p-6 sm:grid-cols-2 sm:p-10">
-      {status === 'error' && (
-        <div className="sm:col-span-2 flex items-center gap-2 rounded-md bg-red-50 p-4 text-sm text-red-600 border border-red-200">
-          <p>{errorMessage}</p>
-        </div>
-      )}
-      <label className={label}>Full name *<input name="name" required maxLength={100} className={field} /></label>
-      <label className={label}>Company / organisation (optional)<input name="org" maxLength={120} className={field} /></label>
-      <label className={label}>Country *<input name="country" required maxLength={80} className={field} /></label>
-      <label className={label}>Website (optional)<input name="website" type="url" maxLength={200} placeholder="https://" className={field} /></label>
-      <label className={label}>Email *<input name="email" type="email" required maxLength={160} className={field} /></label>
-      <label className={label}>WhatsApp number *<input name="whatsapp" type="tel" required maxLength={30} className={field} /></label>
-      <label className={`${label} sm:col-span-2`}>
-        Business / professional type *
-        <select name="type" required defaultValue="" className={field}>
-          <option value="" disabled>Select</option>
-          {TYPES.map((t) => <option key={t}>{t}</option>)}
-        </select>
-      </label>
-      <fieldset className="sm:col-span-2">
-        <legend className={label}>Services of interest</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {SERVICE_OPTS.map((s) => {
-            const on = services.includes(s);
-            return (
-              <button
-                key={s}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setServices((v) => (on ? v.filter((x) => x !== s) : [...v, s]))}
-                className={`border px-3 py-2 text-xs transition-colors ${on ? "border-gold bg-gold text-primary-foreground" : "border-border hover:border-gold"}`}
-              >
-                {s}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-      <label className={label}>
-        Expected client volume *
-        <select name="volume" required defaultValue="" className={field}>
-          <option value="" disabled>Select</option>
-          {VOLUMES.map((t) => <option key={t}>{t}</option>)}
-        </select>
-      </label>
-      <label className={label}>
-        Preferred partnership *
-        <select name="model" required defaultValue="" className={field}>
-          <option value="" disabled>Select</option>
-          {MODEL_OPTS.map((t) => <option key={t}>{t}</option>)}
-        </select>
-      </label>
-      <label className={`${label} sm:col-span-2`}>
-        Brief message
-        <textarea name="message" rows={4} maxLength={1000} className={field} />
-      </label>
-      <div className="sm:col-span-2">
-        <button type="submit" disabled={status === 'loading'} className="btn-gold w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed">
-          {status === 'loading' ? 'Sending...' : 'Submit Partnership Enquiry'}
-        </button>
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          A registered company is not required to enquire. Our partnership team will reply to you directly.
-        </p>
-      </div>
-    </form>
-  );
-}
-
-export default function PartnersEn() {
-  return (
-    <div className="bg-background">
+    <div className="min-h-screen bg-background">
       <main>
-        <section className="section-dark border-b border-border px-6 py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Seven Oak Prestige Partner Programme</p>
-            <div className="mt-4 h-px w-24 rule-gold" />
-            <h1 className="mt-8 max-w-3xl font-display text-4xl leading-[1.08] sm:text-5xl lg:text-[3.35rem]">
-              Partner With Seven Oak Prestige
-            </h1>
-            <p className="mt-5 max-w-2xl font-display text-xl text-gold-soft sm:text-2xl">
-              Your client. Your relationship. Our UK infrastructure.
-            </p>
-            <p className="mt-6 max-w-2xl leading-relaxed text-foreground/90">
-              Expand the UK services you can offer your clients with company formation, address, compliance, banking-readiness and accounting support. Whether you introduce one client occasionally or manage recurring international volume, we can build a partnership structure around your business.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#apply" className="btn-gold w-full sm:w-auto">Become a Partner</a>
-              <a href={B2B_WA} target="_blank" rel="noreferrer" className="btn-ghost w-full sm:w-auto">Discuss a B2B Arrangement</a>
+        {/* 1. Forest Green Anchor Hero */}
+        <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[{ label: "Home", href: "/" }, { label: "Partners" }]}
+          />
+
+          <div className="max-w-3xl space-y-gutter-md">
+            <span className="eyebrow">B2B &amp; Partner Programme</span>
+            <Heading as="h1" variant="display-md">
+              Your UK Corporate Partner{" "}
+              <span className="text-gold">for International Clients.</span>
+            </Heading>
+            <Text variant="body-lg" muted prose>
+              Add UK company formation, London addresses, banking readiness,
+              registrations and ongoing compliance to your firm — with no
+              minimum volume and clear commercial terms agreed upfront.
+            </Text>
+            <div className="flex flex-wrap gap-gutter-sm pt-2">
+              <Button asChild size="lg">
+                <a href="#apply">
+                  <span>Become a Partner</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button asChild variant="gold-outline" size="lg">
+                <a href={B2B_WA} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Discuss a B2B Arrangement</span>
+                </a>
+              </Button>
             </div>
           </div>
-        </section>
-
-        <div className="border-b border-border section-parchment px-6 py-6">
-          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 text-sm font-medium lg:grid-cols-4">
-            {TRUST.map((t) => (
-              <li key={t} className="flex items-center gap-3"><Dot />{t}</li>
-            ))}
-          </ul>
-        </div>
-
-        <Section>
-          <Eyebrow>Who can partner</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">Bring Us One Client or One Hundred. Seven Oak Supports You.</h2>
-          <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {WHO.map(([t, b]) => (
-              <div key={t} className="bg-background p-7">
-                <h3 className="text-lg">{t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{b}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            An individual consultant without a registered agency may still enquire.
-          </p>
         </Section>
 
-        <Section className="section-parchment border-t border-border">
-          <Eyebrow>Partnership models</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">Three Flexible Ways to Work Together</h2>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {MODELS.map((m) => (
-              <article key={m.name} className="flex flex-col border border-border bg-background p-7 sm:p-8">
-                <span className="font-display text-3xl text-gold">{m.n}</span>
-                <h3 className="mt-4 text-xl">{m.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/85">{m.body}</p>
-                <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">{m.fit}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 border-l-2 border-gold pl-5">
-            <p className="font-semibold">No minimum client volume is required to start.</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Partner pricing is tailored to the services required, expected volume and level of support. Partners can start with a single client.
-            </p>
+        {/* 2. Ivory Metrics Strip */}
+        <Section surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-2 gap-gutter-lg lg:grid-cols-4">
+            <Metric value="0 min." label="No minimum client volume" />
+            <Metric value="Flexible" label="Referral, reseller & white-label" />
+            <Metric value="Global" label="International client support" />
+            <Metric value="1 team" label="Formation through accounting" />
           </div>
         </Section>
 
-        <Section>
-          <Eyebrow>Services available to partners</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">From Formation to Ongoing Compliance</h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map(([group, items]) => (
-              <div key={group} className="border border-border p-7">
-                <h3 className="text-lg">{group}</h3>
-                <ul className="mt-5 space-y-2.5 text-sm text-foreground/85">
-                  {items.map((i) => <li key={i} className="flex gap-3"><Dot />{i}</li>)}
+        {/* 3. White — Who We Partner With */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Who we work with"
+              title="Built for firms and advisers serving international founders."
+            />
+            <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-3">
+              {WHO.map(([title, body], idx) => {
+                const Icon = [
+                  Building2,
+                  ShieldCheck,
+                  Globe2,
+                  Users,
+                  Handshake,
+                  CheckCircle2,
+                ][idx];
+                return (
+                  <Card key={title} variant="ivory" className="h-full">
+                    <CardHeader className="gap-gutter-sm">
+                      <BrandIcon icon={Icon} framed size="sm" />
+                      <CardTitle className="text-title-md">{title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <Text variant="body-sm" muted>
+                        {body}
+                      </Text>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+
+        {/* 4. Ivory — Partnership Models */}
+        <Section surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Partnership models"
+              title="Three ways to work together."
+            />
+            <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-3">
+              {MODELS.map((m) => (
+                <Card
+                  key={m.n}
+                  variant={m.n === "02" ? "selected" : "elevated"}
+                  className="h-full"
+                >
+                  <CardHeader className="gap-gutter-sm">
+                    <Badge variant="mono" className="w-fit">
+                      {m.n}
+                    </Badge>
+                    <CardTitle>{m.name}</CardTitle>
+                    <CardDescription>{m.fit}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Text variant="body-sm" muted>
+                      {m.body}
+                    </Text>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 5. White — Services & Why Seven Oak */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="What you can offer"
+              title="Full UK corporate delivery under one roof."
+            />
+            <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-3">
+              {SERVICES.map(([group, items]) => (
+                <Card key={group} variant="ivory" className="h-full">
+                  <CardHeader>
+                    <CardTitle className="text-title-md">{group}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="flex flex-col gap-2 font-body text-body-sm">
+                      {items.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check
+                            strokeWidth={2}
+                            className="mt-0.5 size-4 shrink-0 text-primary"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-3">
+              {WHY.map(([title, body]) => (
+                <Card key={title} className="h-full">
+                  <CardHeader>
+                    <CardTitle className="text-title-md">{title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Text variant="body-sm" muted>
+                      {body}
+                    </Text>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 6. Ivory — How It Works + Expertise */}
+        <Section surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="How it works"
+              title="From first conversation to ongoing delivery."
+            />
+            <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-5">
+              {STEPS.map(([n, title, body]) => (
+                <Card key={n} className="h-full">
+                  <CardHeader className="gap-gutter-sm">
+                    <Badge variant="mono" className="w-fit">
+                      {n}
+                    </Badge>
+                    <CardTitle className="text-title-md">{title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Text variant="body-sm" muted>
+                      {body}
+                    </Text>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Cross-border expertise</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="grid grid-cols-1 gap-2.5 font-body text-body-sm sm:grid-cols-2">
+                  {EXPERTISE.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check
+                        strokeWidth={2}
+                        className="mt-0.5 size-4 shrink-0 text-primary"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </Section>
+
+        {/* 7. White — Application Form */}
+        <Section id="apply" surface="white" divider>
+          <div className="mx-auto flex max-w-3xl flex-col gap-gutter-lg">
+            <SectionHeader
+              eyebrow="Partner enquiry"
+              title="Apply to become a Seven Oak partner."
+              description="Share a few details about your firm and we’ll respond with options and tailored partner pricing."
+            />
+
+            <Card variant="ivory">
+              <CardContent className="pt-gutter-lg">
+                {status === "sent" ? (
+                  <Alert>
+                    <CheckCircle2 className="size-4" />
+                    <AlertTitle>Enquiry received</AlertTitle>
+                    <AlertDescription>
+                      Thank you — our partnerships team will reply by email
+                      shortly.
+                    </AlertDescription>
+                  </Alert>
+                ) : (
+                  <form
+                    onSubmit={handleSubmit}
+                    className="flex flex-col gap-gutter-md"
+                  >
+                    <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+                      <FormField id="p-name" label="Your name">
+                        <Input
+                          id="p-name"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Full name"
+                        />
+                      </FormField>
+                      <FormField id="p-company" label="Company (optional)">
+                        <Input
+                          id="p-company"
+                          value={company}
+                          onChange={(e) => setCompany(e.target.value)}
+                          placeholder="Firm or agency name"
+                        />
+                      </FormField>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+                      <FormField id="p-email" label="Work email">
+                        <Input
+                          id="p-email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@company.com"
+                        />
+                      </FormField>
+                      <FormField id="p-type" label="Business type">
+                        <Select value={type} onValueChange={setType}>
+                          <SelectTrigger id="p-type">
+                            <SelectValue placeholder="Select type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {TYPES.map((t) => (
+                              <SelectItem key={t} value={t}>
+                                {t}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </FormField>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+                      <FormField id="p-model" label="Preferred model">
+                        <Select value={model} onValueChange={setModel}>
+                          <SelectTrigger id="p-model">
+                            <SelectValue placeholder="Select model" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {MODEL_OPTS.map((m) => (
+                              <SelectItem key={m} value={m}>
+                                {m}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </FormField>
+                      <FormField id="p-volume" label="Expected monthly volume">
+                        <Select value={volume} onValueChange={setVolume}>
+                          <SelectTrigger id="p-volume">
+                            <SelectValue placeholder="Select volume" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {VOLUMES.map((v) => (
+                              <SelectItem key={v} value={v}>
+                                {v}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </FormField>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <Text as="span" variant="label-sm">
+                        Services of interest
+                      </Text>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {SERVICE_OPTS.map((svc) => (
+                          <label
+                            key={svc}
+                            className="flex cursor-pointer items-center gap-2 rounded-md border border-border bg-card px-3 py-2 font-body text-body-sm"
+                          >
+                            <Checkbox
+                              checked={selectedServices.includes(svc)}
+                              onCheckedChange={() => toggleService(svc)}
+                            />
+                            <span>{svc}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+
+                    <FormField id="p-message" label="Tell us about your clients">
+                      <Textarea
+                        id="p-message"
+                        rows={4}
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder="Countries your clients live in, typical services needed, or questions..."
+                      />
+                    </FormField>
+
+                    {status === "error" && (
+                      <Alert variant="destructive">
+                        <AlertDescription>
+                          Something went wrong sending your enquiry. Please try
+                          again or message us on WhatsApp.
+                        </AlertDescription>
+                      </Alert>
+                    )}
+
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={status === "loading"}
+                      className="w-full sm:w-auto"
+                    >
+                      <span>
+                        {status === "loading"
+                          ? "Sending enquiry..."
+                          : "Submit Partner Enquiry"}
+                      </span>
+                      <ArrowRight strokeWidth={1.75} />
+                    </Button>
+                  </form>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        </Section>
+
+        {/* 8. Shared Landing-Page Reviews Carousel */}
+        <ReviewsSection surface="ivory" divider />
+
+        {/* 9. White — Standard FAQ */}
+        <Section id="faq" surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <Heading as="h2" variant="headline-lg">
+                  Partnership questions answered.
+                </Heading>
               </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section className="section-parchment border-t border-border">
-          <Eyebrow>Why partner with Seven Oak</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">A UK Partner Built for Intermediaries</h2>
-          <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {WHY.map(([t, b]) => (
-              <div key={t} className="bg-background p-7">
-                <h3 className="text-lg">{t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{b}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section>
-          <Eyebrow>How partnership works</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">Five Clear Steps</h2>
-          <ol className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-5">
-            {STEPS.map(([n, t, b]) => (
-              <li key={n} className="bg-background p-6">
-                <span className="font-display text-2xl text-gold">{n}</span>
-                <h3 className="mt-3 text-base">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <section className="section-dark border-y border-border px-6 py-20 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
-            <div>
-              <p className="eyebrow">Non-resident expertise</p>
-              <div className="mt-4 h-px w-16 rule-gold" />
-              <h2 className="mt-6 text-3xl leading-tight sm:text-4xl">Built Around International Founders</h2>
-              <p className="mt-6 leading-relaxed text-foreground/85">
-                Many of your clients will live outside the UK. Our processes are designed for overseas directors and shareholders from the first enquiry onwards.
-              </p>
+              <Accordion type="single" collapsible defaultValue="faq-0">
+                {FAQS.map((faq, idx) => (
+                  <AccordionItem key={faq.q} value={`faq-${idx}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
-            <ul className="space-y-4 text-sm text-foreground/90">
-              {EXPERTISE.map((t) => <li key={t} className="flex gap-3 border-b border-border pb-4"><Dot />{t}</li>)}
-            </ul>
-          </div>
-        </section>
-
-        <Section>
-          <Eyebrow>Compliance &amp; client protection</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">Professional Standards on Every Case</h2>
-          <p className="mt-6 max-w-3xl leading-relaxed text-foreground/85">
-            All end clients remain subject to applicable KYC, AML, sanctions screening and service-provider eligibility requirements. Partner status does not bypass regulatory or compliance requirements. Banking, payment-provider, tax and regulatory outcomes remain subject to the relevant provider or authority.
-          </p>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Seven Oak Prestige Ltd · Company No. 16903092 · ICO Registration No. ZC181349
-          </p>
-        </Section>
-
-        <Section className="section-parchment border-t border-border">
-          <Eyebrow>FAQ</Eyebrow>
-          <h2 className="mt-6 mb-10 max-w-3xl text-3xl leading-tight sm:text-4xl">Partner Questions</h2>
-          <PartnerFaq />
-        </Section>
-
-        <Section id="apply">
-          <Eyebrow>Partnership application</Eyebrow>
-          <h2 className="mt-6 max-w-3xl text-3xl leading-tight sm:text-4xl">Tell Us About Your Business</h2>
-          <p className="mt-4 mb-10 max-w-2xl text-sm text-muted-foreground">Takes about two minutes. We reply with next steps and a proposed structure.</p>
-          <PartnerForm />
-        </Section>
-
-        <section className="section-dark px-6 py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-display text-3xl leading-tight sm:text-4xl">
-              Your Clients Need UK Support. You Don’t Need to Build the Infrastructure Yourself.
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-foreground/85">
-              Start with one case or build a long-term international partnership with Seven Oak Prestige.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="#apply" className="btn-gold w-full sm:w-auto">Become a Seven Oak Partner</a>
-              <a href={B2B_WA} target="_blank" rel="noreferrer" className="btn-ghost w-full sm:w-auto">Speak With Our Partnership Team</a>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={B2B_WA} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Ask your question</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
             </div>
           </div>
-        </section>
+        </Section>
+
+        {/* 10. Forest Closing CTA */}
+        <Section surface="forest" divider className="py-16 md:py-24">
+          <div className="flex flex-col items-center gap-gutter-md text-center">
+            <span className="eyebrow">Let&apos;s work together</span>
+            <Heading as="h2" variant="headline-lg" className="max-w-2xl">
+              Ready to partner with Seven Oak Prestige?
+            </Heading>
+            <div className="flex flex-wrap justify-center gap-gutter-sm pt-2">
+              <Button asChild size="lg">
+                <a href="#apply">
+                  <span>Become a Seven Oak Partner</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button asChild variant="gold-outline" size="lg">
+                <a href={B2B_WA} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Speak With Our Partnership Team</span>
+                </a>
+              </Button>
+            </div>
+          </div>
+        </Section>
       </main>
+
+      <Footer />
     </div>
   );
 }

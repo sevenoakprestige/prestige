@@ -13,12 +13,39 @@ import {
   Cpu,
   FileCheck2,
   Globe2,
+  MessageCircle,
   Plus,
   ShoppingBag,
   Star,
   Users,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import CompanyChecker from "@/components/CompanyChecker";
+import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import {
+  NON_RESIDENT_GUIDES,
+  RelatedGuidesSection,
+} from "@/components/home/RelatedGuidesSection";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import { Heading as DsHeading, Section as DsSection, Text as DsText } from "@/components/ds";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 const PAGE_URL =
   "https://www.sevenoakprestige.com/services/uk-company-formation-for-non-residents";
@@ -447,7 +474,7 @@ function OfficialNameSearch() {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="btn-gold inline-flex items-center justify-center gap-2"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
         >
           <span>Search Companies House</span>
           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -545,46 +572,58 @@ export default function NonResidentsFormationPageEn() {
       />
 
       <main id="main-content">
-        {/* ── HERO SECTION ── */}
-        <section className="section-dark relative isolate overflow-hidden border-b border-border px-5 pt-32 pb-12 sm:px-6 sm:pt-36 sm:pb-16 lg:pt-40">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
-            <div className="min-w-0 max-w-[42rem]">
-              <p className="eyebrow">For international founders</p>
-              <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.12] text-foreground sm:text-5xl lg:text-[3.25rem]">
+        {/* ── HERO SECTION (Forest Green anchor band) ── */}
+        <DsSection surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            includeSchema={false}
+            className="mb-gutter-lg"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/#services" },
+              { label: "UK Company Formation for Non-Residents" },
+            ]}
+          />
+          <div className="grid items-center gap-gutter-xl lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <div className="flex min-w-0 flex-col gap-gutter-md">
+              <span className="eyebrow">For international founders</span>
+              <DsHeading as="h1" variant="display-md">
                 UK Company Formation for Non-Residents
-              </h1>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/90">
-                Form your UK limited company from abroad, with UK address options and human support
-                throughout onboarding.
-              </p>
-              <p className="mt-6 text-sm font-semibold text-foreground">
-                UK Company Formation{" "}
-                <span className="font-display text-2xl text-gold">from £199</span>
-                <span className="mt-1 block text-xs font-normal text-muted-foreground">
+              </DsHeading>
+              <DsText variant="body-lg" muted prose>
+                Form your UK limited company from abroad, with UK address
+                options and human support throughout onboarding.
+              </DsText>
+              <div className="flex flex-col gap-1 pt-1">
+                <p className="font-label text-label-lg text-foreground">
+                  UK Company Formation{" "}
+                  <span className="font-mono text-headline-sm font-semibold tabular-nums text-foreground">
+                    from £199
+                  </span>
+                </p>
+                <DsText as="p" variant="body-sm" muted>
                   Companies House Incorporation Fee Included
-                </span>
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#pricing"
-                  className="btn-gold inline-flex items-center justify-center gap-2"
-                >
-                  <span>Compare Packages</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center gap-2"
-                >
-                  <span>Ask an Adviser</span>
-                </a>
+                </DsText>
               </div>
-              <p className="mt-5 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                Address services vary by package. All formations are subject to identity and KYC
-                checks, complete documentation and Companies House approval.
-              </p>
+              <div className="flex flex-wrap gap-gutter-sm pt-2">
+                <Button asChild size="lg">
+                  <a href="#pricing">
+                    <span>Compare Packages</span>
+                    <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button asChild variant="gold-outline" size="lg">
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+                    <span>Ask an Adviser</span>
+                  </a>
+                </Button>
+              </div>
+              <DsText variant="body-sm" muted prose>
+                Address services vary by package. All formations are subject to
+                identity and KYC checks, complete documentation and Companies
+                House approval.
+              </DsText>
             </div>
 
             <picture className="block min-w-0">
@@ -602,104 +641,168 @@ export default function NonResidentsFormationPageEn() {
                 fetchPriority="high"
                 decoding="async"
                 alt="Tower Bridge over the River Thames with the City of London skyline and the Tower of London in late-afternoon light"
-                className="aspect-[4/3] w-full border border-border object-cover object-[35%_50%]"
+                className="aspect-[4/3] w-full rounded-lg border border-gold/30 object-cover object-[35%_50%]"
               />
             </picture>
           </div>
-        </section>
+        </DsSection>
 
-        {/* ── TRUST STRIP ── */}
-        <div className="section-parchment border-b border-border px-5 py-4 sm:px-6">
-          <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-foreground">
-            <li className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-gold" aria-hidden="true" />
+        {/* ── KEY FACTS STRIP (matching Identity Verification page) ── */}
+        <DsSection surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-2 gap-gutter-lg lg:grid-cols-4">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-title-lg font-bold tabular-nums text-primary sm:text-[26px]">
+                £199
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                from, Companies House fee included
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title text-title-lg text-primary sm:text-[24px]">
+                No. 16903092
+              </span>
               <a
                 href="https://find-and-update.company-information.service.gov.uk/company/16903092"
                 target="_blank"
                 rel="noreferrer"
-                className="underline decoration-border underline-offset-4 hover:text-gold transition-colors"
+                className="font-body text-body-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
               >
-                UK Registered Company · 16903092
+                UK registered company
               </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Support for International Founders</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <FileCheck2 className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Transparent Formation Packages</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* ── REVIEWS ── */}
-        <Section id="reviews" className="!py-8 sm:!py-10">
-          <Heading label="Client experience">What Our Clients Say</Heading>
-          <CompactReviewsSection />
-        </Section>
-
-        {/* ── PRICING PACKAGES ── */}
-        <Section id="pricing">
-          <Heading
-            label="Formation packages"
-            intro="One-off formation prices. Choose only the address and support arrangements you need."
-          >
-            Choose Your Formation Package.
-          </Heading>
-
-          <div className="grid items-stretch gap-4 lg:grid-cols-3">
-            {NONRESIDENT_PACKAGES.map((pkg) => (
-              <article
-                key={pkg.name}
-                className={`flex min-w-0 flex-col border border-border p-6 ${
-                  pkg.featured ? "section-dark" : "section-parchment"
-                }`}
-              >
-                <p className="min-h-5 text-xs font-semibold text-gold">{pkg.tag}</p>
-                <h3 className="mt-3 font-display text-2xl font-bold text-foreground">{pkg.name}</h3>
-                <p className="mt-3 font-display text-4xl font-bold text-foreground">£{pkg.price}</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  One-off · Companies House fee included
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{pkg.intro}</p>
-
-                <ul className="mb-6 mt-5 flex-1 space-y-3 border-t border-border pt-5">
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex gap-2 text-sm leading-relaxed">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                      <span>{feature}</span>
-                    </li>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title text-title-lg text-primary sm:text-[24px]">
+                Every country
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                international founders supported
+              </span>
+            </div>
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-1"
+            >
+              <span className="inline-flex items-center gap-2">
+                <GoogleLogo className="size-5" />
+                <span className="inline-flex items-center gap-0.5 text-gold">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      strokeWidth={1.75}
+                      className="size-4 fill-gold text-gold"
+                    />
                   ))}
-                </ul>
-
-                <a
-                  href={pkg.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${
-                    pkg.featured ? "btn-gold" : "btn-ghost"
-                  } inline-flex w-full items-center justify-center gap-2`}
-                >
-                  <span>{pkg.cta}</span>
-                  {pkg.featured && <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                </a>
-
-                <a
-                  href={`https://wa.me/447447488755?text=${encodeURIComponent(
-                    `Hello Seven Oak Prestige, I have a question about ${pkg.name} (£${pkg.price}).`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center justify-center text-xs text-muted-foreground underline underline-offset-4 hover:text-gold transition-colors"
-                >
-                  Ask about {pkg.name.split(" ")[0]}
-                </a>
-              </article>
-            ))}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
+                <span>Excellent on Google</span>
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-gold" />
+              </span>
+            </a>
           </div>
+        </DsSection>
 
-          <div className="mt-6 grid gap-5 border-y border-border py-5 lg:grid-cols-2">
+        {/* ── REVIEWS (shared landing page carousel) ── */}
+        <ReviewsSection surface="white" divider />
+
+        {/* ── PRICING PACKAGES (Seven Oak 2027 Design System) ── */}
+        <DsSection id="pricing" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="flex max-w-prose flex-col gap-gutter-sm">
+              <span className="eyebrow">Formation packages</span>
+              <DsHeading as="h2" variant="headline-lg">
+                Choose Your Formation Package.
+              </DsHeading>
+              <p className="font-body text-body-md text-muted-foreground">
+                One-off formation prices. Choose only the address and support
+                arrangements you need.
+              </p>
+            </div>
+
+            <div className="grid items-stretch gap-gutter-lg lg:grid-cols-3">
+              {NONRESIDENT_PACKAGES.map((pkg) => (
+                <Card
+                  key={pkg.name}
+                  variant={pkg.featured ? "selected" : "elevated"}
+                  className="flex h-full flex-col justify-between"
+                >
+                  <div>
+                    <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
+                      {pkg.tag ? (
+                        <Badge variant="gold" className="w-fit">
+                          {pkg.tag}
+                        </Badge>
+                      ) : (
+                        <div className="h-6" aria-hidden="true" />
+                      )}
+                      <CardTitle>{pkg.name}</CardTitle>
+                      <p className="font-mono text-headline-md font-semibold tabular-nums text-primary">
+                        £{pkg.price}
+                      </p>
+                      <CardDescription>
+                        One-off · Companies House fee included
+                      </CardDescription>
+                      <p className="pt-2 font-body text-body-sm text-muted-foreground">
+                        {pkg.intro}
+                      </p>
+                    </CardHeader>
+
+                    <CardContent>
+                      <ul className="flex flex-col gap-3">
+                        {pkg.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
+                          >
+                            <Check
+                              strokeWidth={2}
+                              className="mt-0.5 size-4 shrink-0 text-primary"
+                              aria-hidden="true"
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+
+                  <CardFooter className="flex-col items-stretch gap-gutter-sm">
+                    <Button
+                      asChild
+                      variant={pkg.featured ? "default" : "outline"}
+                      className="w-full"
+                    >
+                      <a
+                        href={pkg.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{pkg.cta}</span>
+                        <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                      </a>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm" className="w-full">
+                      <a
+                        href={`https://wa.me/447447488755?text=${encodeURIComponent(
+                          `Hello Seven Oak Prestige, I have a question about ${pkg.name} (£${pkg.price}).`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Ask about {pkg.name.split(" ")[0]}
+                      </a>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+
+            <Separator />
+
+            <div className="grid gap-gutter-lg lg:grid-cols-2">
             <div>
               <h3 className="font-sans text-sm font-semibold text-foreground">Package scope</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -743,25 +846,13 @@ export default function NonResidentsFormationPageEn() {
               </dl>
             </div>
           </div>
-        </Section>
-
-        {/* ── COMPANY NAME CHECK ── */}
-        <Section id="name-check" className="section-parchment">
-          <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div>
-              <p className="eyebrow">Before you begin</p>
-              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground">
-                Search Your Company Name
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Check the official register before choosing your company name.
-              </p>
-            </div>
-            <div className="min-w-0">
-              <OfficialNameSearch />
-            </div>
           </div>
-        </Section>
+        </DsSection>
+
+        {/* ── COMPANY NAME CHECK (built-in live Companies House checker) ── */}
+        <DsSection id="name-check" surface="white" divider>
+          <CompanyChecker />
+        </DsSection>
 
         {/* ── ELIGIBILITY & REQUIREMENTS ── */}
         <Section id="eligibility" className="section-parchment">
@@ -776,7 +867,7 @@ export default function NonResidentsFormationPageEn() {
             {REQUIREMENTS.map(([title, body]) => (
               <div key={title} className="border-t border-border py-4">
                 <dt className="flex gap-2 text-sm font-semibold text-foreground">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{title}</span>
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</dd>
@@ -835,10 +926,12 @@ export default function NonResidentsFormationPageEn() {
             Company registration typically takes 1–2 business days after KYC completion, subject to
             complete information, Companies House review and processing. Timing is not guaranteed.
           </p>
-          <a href="#pricing" className="btn-gold inline-flex items-center justify-center gap-2">
-            <span>Start Your UK Company Registration</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
+          <Button asChild size="lg" className="mt-4">
+            <a href="#pricing">
+              <span>Start Your UK Company Registration</span>
+              <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          </Button>
         </Section>
 
         {/* ── UK ADDRESS SERVICES ── */}
@@ -867,13 +960,14 @@ export default function NonResidentsFormationPageEn() {
             every provider’s business-presence requirements. Address service periods and renewals
             are shown with the packages above.
           </p>
-          <a
-            href="#pricing"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
-          >
-            <span>Compare address options in our packages</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="mt-6">
+            <Button asChild variant="outline">
+              <a href="#pricing">
+                <span>Compare address options in our packages</span>
+                <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
         </Section>
 
         {/* ── BANKING ASSISTANCE ── */}
@@ -922,14 +1016,16 @@ export default function NonResidentsFormationPageEn() {
             Important: Banking and payment-provider approval is not guaranteed. Each provider
             applies its own eligibility, compliance and risk assessments.
           </p>
-          <a
-            href={WHATSAPP_BANKING}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost inline-flex items-center justify-center gap-2"
-          >
-            <span>Ask About Banking Assistance</span>
-          </a>
+          <Button asChild variant="outline">
+            <a
+              href={WHATSAPP_BANKING}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+              <span>Ask About Banking Assistance</span>
+            </a>
+          </Button>
         </Section>
 
         {/* ── IDENTITY VERIFICATION ── */}
@@ -963,13 +1059,12 @@ export default function NonResidentsFormationPageEn() {
                 Elite includes administrative assistance for one director. Standalone assistance is
                 £74; additional people are separately scoped.
               </p>
-              <Link
-                href="/services/companies-house-identity-verification"
-                className="btn-ghost inline-flex w-full items-center justify-center gap-2"
-              >
-                <span>Personal Code Assistance — £74</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
+              <Button asChild variant="outline" className="w-full">
+                <Link href="/services/companies-house-identity-verification">
+                  <span>Personal Code Assistance — £74</span>
+                  <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
           </div>
         </Section>
@@ -994,65 +1089,87 @@ export default function NonResidentsFormationPageEn() {
             UK companies have ongoing reporting and tax responsibilities, including when dormant.
             Overseas founders should also consider relevant tax obligations outside the UK.
           </p>
-          <Link
-            href="/services/uk-accounting-non-residents"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
-          >
-            <span>Explore Accounting &amp; Compliance</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Section>
-
-        {/* ── FAQs ── */}
-        <Section id="faq">
-          <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
-            <Heading label="Frequently asked questions">Your Questions, Answered</Heading>
-            <div className="min-w-0 border-t border-border">
-              {FAQS.map((faq, i) => (
-                <details key={faq.q} open={i === 0} className="group border-b border-border">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-left text-sm font-semibold leading-relaxed text-foreground hover:text-gold transition-colors">
-                    <span>{faq.q}</span>
-                    <Plus
-                      aria-hidden="true"
-                      className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
-                    />
-                  </summary>
-                  <p className="pb-5 text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
-                </details>
-              ))}
-            </div>
+          <div className="mt-6">
+            <Button asChild variant="outline">
+              <Link href="/services/uk-accounting-non-residents">
+                <span>Explore Accounting &amp; Compliance</span>
+                <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </Section>
 
-        {/* ── FINAL CTA ── */}
-        <Section id="final-cta" className="section-dark">
-          <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <p className="eyebrow">Your next step</p>
-              <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+        {/* ── FAQs (matching landing page FaqSection) ── */}
+        <DsSection id="faq" surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <DsHeading as="h2" variant="headline-lg">
+                  Your Questions, Answered
+                </DsHeading>
+              </div>
+              <Accordion type="single" collapsible defaultValue="faq-0">
+                {FAQS.map((faq, i) => (
+                  <AccordionItem key={faq.q} value={`faq-${i}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Ask your question</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </DsSection>
+
+        {/* ── RELATED GUIDES (carousel matching ReviewsSection) ── */}
+        <RelatedGuidesSection
+          surface="ivory"
+          divider
+          guides={NON_RESIDENT_GUIDES}
+        />
+
+        {/* ── FINAL CTA (Forest Green anchor band) ── */}
+        <DsSection id="final-cta" surface="forest" divider className="py-16 md:py-24">
+          <div className="grid gap-gutter-lg lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="flex flex-col gap-gutter-sm">
+              <span className="eyebrow">Your next step</span>
+              <DsHeading as="h2" variant="headline-lg" className="max-w-2xl">
                 Ready to Establish Your UK Company?
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Choose your package or speak with our team about the right arrangements for your
-                company.
-              </p>
+              </DsHeading>
+              <DsText variant="body-md" muted prose>
+                Choose your package or speak with our team about the right
+                arrangements for your company.
+              </DsText>
             </div>
-            <div className="flex flex-col gap-3">
-              <a href="#pricing" className="btn-gold inline-flex items-center justify-center gap-2">
-                <span>Compare Packages</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-              <a
-                href={WHATSAPP_CONTACT}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost inline-flex items-center justify-center gap-2"
-              >
-                <span>Ask an Adviser</span>
-              </a>
+            <div className="flex flex-col gap-gutter-sm sm:flex-row lg:flex-col">
+              <Button asChild size="lg">
+                <a href="#pricing">
+                  <span>Compare Packages</span>
+                  <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="gold-outline" size="lg">
+                <a
+                  href={WHATSAPP_CONTACT}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+                  <span>Ask an Adviser</span>
+                </a>
+              </Button>
             </div>
           </div>
-        </Section>
+        </DsSection>
       </main>
 
       <Footer />

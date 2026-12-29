@@ -1,541 +1,755 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Mail, MessageCircle, Plus, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  FileCheck2,
+  Globe2,
+  Landmark,
+  MessageCircle,
+  ShieldCheck,
+  Star,
+  Users,
+} from "lucide-react";
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import {
+  BrandIcon,
+  Heading,
+  Metric,
+  Section,
+  SectionHeader,
+  Text,
+} from "@/components/ds";
+import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { buildWhatsAppUrl } from "@/components/home/home-data";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { FormField } from "@/components/ui/form-field";
+import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Separator } from "@/components/ui/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-const CONTACT_EMAIL = "contact@sevenoakprestige.com";
-const WHATSAPP_BASE = "https://wa.me/447447488755";
-const SUBJECT = "UK director service assessment enquiry";
+const PAGE_URL =
+  "https://www.sevenoakprestige.com/services/uk-nominee-director-service";
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/fd2BkWa9PDvqbbW26";
+const WA_BASE = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, I would like a consultation about your UK nominee director service."
+);
 
-const ENQUIRY_BODY = `Hello Seven Oak Prestige,\n\nI would like to discuss ${SUBJECT.toLowerCase()}.\nCountry of residence:\nCompany or intended activity:\nOwnership structure:\nRequired support:\n\nPlease advise the next steps. I will not attach identity documents to this enquiry.`;
+const HERO_BENEFITS = [
+  "Vetted UK-resident professionals",
+  "Companies House identity verification",
+  "Nominee shareholder available",
+  "For Amazon, TikTok Shop & eBay sellers",
+  "Founders from all countries considered",
+  "You stay in control, in writing",
+] as const;
 
-const EMAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(ENQUIRY_BODY)}`;
-const WHATSAPP_LINK = `${WHATSAPP_BASE}?text=${encodeURIComponent(`Hello Seven Oak Prestige, I would like to discuss ${SUBJECT.toLowerCase()}. Please advise the next steps.`)}`;
+const CONTROL_POINTS = [
+  {
+    title: "Your authority in writing",
+    description:
+      "The agreement confirms you run day-to-day operations — clients, suppliers, staff and sales.",
+  },
+  {
+    title: "Clear approval rules",
+    description:
+      "Key decisions the director must review first (filings, major contracts, changes) are listed upfront.",
+  },
+  {
+    title: "Your shares stay yours",
+    description:
+      "With a nominee shareholder, a declaration of trust confirms you remain the beneficial owner.",
+  },
+  {
+    title: "Full two-way transparency",
+    description:
+      "The director receives what they need to fulfil duties, and you see every official filing.",
+  },
+  {
+    title: "Clean exit process",
+    description:
+      "When you no longer need a nominee, they resign cleanly and Companies House is updated.",
+  },
+  {
+    title: "Protection from shadow-director risk",
+    description:
+      "A genuine, documented role avoids the legal pitfalls of a 'name-only' signatory.",
+  },
+] as const;
+
+const COMPARISON_ROWS = [
+  {
+    feature: "The nominee’s role",
+    typical: "'Name only', signs on instruction",
+    sevenOak: "Real director with real duties",
+  },
+  {
+    feature: "Your ownership",
+    typical: "Sold as a privacy tool",
+    sevenOak: "Properly disclosed on the PSC register",
+  },
+  {
+    feature: "Advice first",
+    typical: "Order form, no questions asked",
+    sevenOak: "We tell you if you don’t need one",
+  },
+  {
+    feature: "Identity verification",
+    typical: "Rarely mentioned",
+    sevenOak: "Completed for every nominee",
+  },
+  {
+    feature: "Banking",
+    typical: "Implied guarantees",
+    sevenOak: "Options assessed first; no false promises",
+  },
+  {
+    feature: "Full support",
+    typical: "Nominee only",
+    sevenOak: "Formation, addresses, banking & accounting",
+  },
+] as const;
 
 const FAQS = [
   {
     q: "What is a nominee director?",
-    a: "The term usually describes a director appointed under an arrangement with another person, for example a shareholder. It is not a separate Companies Act category exempt from duties. The appointed person remains a director with real responsibilities to the company.",
+    a: "A vetted UK-resident person appointed as a director of your company at your request. Under UK law they are a full director listed at Companies House with the same statutory duties as any other director.",
   },
   {
-    q: "Is a nominee director arrangement lawful in the UK?",
-    a: "It depends on the actual arrangement, its legitimate purpose and compliance with applicable law. An arrangement cannot override statutory duties or be used to conceal control or evade regulation. Legal and AML review of the service model and each proposed appointment is essential.",
+    q: "Is a nominee director legal in the UK?",
+    a: "Yes — when used for a legitimate business reason and set up transparently. The nominee completes identity verification, real owners stay on the PSC register, and AML checks are performed on both sides.",
   },
   {
-    q: "Do I need a UK-resident director to form a UK Ltd?",
-    a: "Generally, no. Directors of a UK private limited company do not have to live in the UK, although the company needs an eligible UK registered office and must meet the applicable director requirements. A provider or contract may impose separate conditions; that is not a general incorporation rule.",
+    q: "Can a nominee director hide my ownership?",
+    a: "No. Anyone owning more than 25% of shares or voting rights, or exercising control, must be registered as a PSC. To keep your home address off the public register, use a £35 director service address instead.",
   },
   {
-    q: "Can a director simply sign whatever a shareholder requests?",
-    a: "No. Directors must exercise independent judgement, subject to the statutory exceptions, and meet their other duties. Instructions, indemnities or a private agreement do not provide a blanket exemption from those obligations.",
+    q: "Does UK law require a UK-resident director?",
+    a: "No. At least one director must be a real person, and they can live anywhere. Founders normally use a nominee when a marketplace, bank or partner asks for UK-based management.",
   },
   {
-    q: "Will a nominee director hide the beneficial owner?",
-    a: "No. Applicable ownership and PSC disclosure obligations remain. The true ownership and control structure must be understood and reported where required; this assessment is not an anonymity or secrecy service.",
+    q: "Can a nominee help with Amazon, TikTok Shop or eBay?",
+    a: "It can help where a platform requests a UK-based director. The nominee is appointed openly, and you still complete each platform’s own owner checks.",
   },
   {
-    q: "Is a director service address the same as a nominee director?",
-    a: "No. A service address is a correspondence address for a director; it does not appoint somebody else to the board or transfer decision-making duties. A nominee shareholder is a different arrangement concerning shares, not a substitute for a director.",
+    q: "How much does it cost?",
+    a: "One fixed annual fee confirmed in writing after a short consultation, before you pay. It covers the professional director, nominee agreement and Companies House filings.",
   },
   {
-    q: "What identity and compliance checks apply?",
-    a: "Expect checks on the applicant, proposed director, ownership, control, intended activity and source of funds as appropriate. Companies House identity verification is separate from provider AML onboarding. Seven Oak can provide administrative identity-verification assistance within its agreed scope, not a claim that it performs statutory verification itself.",
+    q: "Will a nominee guarantee bank account approval?",
+    a: "No honest provider can guarantee bank approval. Many e-money providers accept non-resident directors without a nominee — we assess your banking options first.",
   },
   {
-    q: "Does appointing a UK director guarantee banking or tax benefits?",
-    a: "No. Banks and payment providers make their own KYC, KYB and risk decisions. An appointment does not guarantee banking, tax treatment, residency, visas or commercial acceptance; seek qualified advice on management and tax consequences.",
+    q: "Do I still need Companies House identity verification?",
+    a: "Yes, for every director and PSC. Our identity verification assistance is £74 per person if needed.",
   },
-  {
-    q: "How much does a nominee director service cost?",
-    a: "There is no public price. Any quotation would depend on approval of the arrangement, the director's actual responsibilities, company activity, risk, expected involvement and agreed terms. An enquiry is an assessment request, not confirmation that an appointment is available.",
-  },
-  {
-    q: "When will an assessment be declined?",
-    a: "A request may be unsuitable if it involves undisclosed ownership, unlawful purposes, unexplained funding, unmanageable conflicts or an expectation of signatures without genuine judgement. It may also be declined where adequate oversight, records or an acceptable service model cannot be established.",
-  },
-];
+] as const;
 
 export default function NomineeDirectorPageEn() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+  const [role, setRole] = React.useState("director");
+  const [companyState, setCompanyState] = React.useState("formed");
+  const [country, setCountry] = React.useState("");
+  const [activity, setActivity] = React.useState("");
+
+  const consultWaUrl = buildWhatsAppUrl(
+    [
+      "Hello Seven Oak Prestige team, I would like a nominee consultation.",
+      `Need: ${role}`,
+      `UK company: ${companyState === "formed" ? "Already formed" : "Not formed yet"}`,
+      country ? `Country I live in: ${country}` : "",
+      activity ? `Business activity: ${activity}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n")
+  );
+
+  const schemas = React.useMemo(
+    () => [
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.sevenoakprestige.com/" },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "UK Nominee Director Services: Duties, Requirements and Professional Support",
-            item: "https://www.sevenoakprestige.com/services/uk-nominee-director-service",
-          },
-        ],
-      },
-      {
+        "@context": "https://schema.org",
         "@type": "Service",
-        name: "UK director arrangement assessment",
+        name: "UK Nominee Director Service",
+        serviceType: "UK-resident nominee director and shareholder services",
+        url: PAGE_URL,
         description:
-          "Understand UK nominee director duties, transparency and compliance. Request a case-by-case director service assessment from Seven Oak Prestige. No public pricing.",
-        url: "https://www.sevenoakprestige.com/services/uk-nominee-director-service",
-        provider: { "@type": "Organization", name: "Seven Oak Prestige Ltd" },
+          "Vetted UK-resident nominee director and shareholder services with written agreement, identity verification and transparent PSC disclosure.",
+        areaServed: "Worldwide",
+        provider: {
+          "@type": "Organization",
+          name: "Seven Oak Prestige",
+          url: "https://www.sevenoakprestige.com/",
+        },
       },
       {
+        "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: FAQS.map(({ q, a }) => ({
+        mainEntity: FAQS.map((f) => ({
           "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       },
     ],
-  };
+    []
+  );
 
   return (
-    <div className="specialist-page director-page bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <div className="min-h-screen bg-background">
+      {schemas.map((s, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
-      <main id="main-content">
-        {/* HERO SECTION */}
-        <section className="ss-hero section-dark relative isolate overflow-hidden">
-          <picture>
-            <source srcSet="/assets/director-hero-1280.webp" media="(min-width: 641px)" />
-            <img
-              src="/assets/director-hero-640.webp"
-              alt="Illustrative sunlit London boardroom with a pale oak table, navy chairs and architectural views; not Seven Oak premises"
-              width={1280}
-              height={720}
-              className="ss-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
-            />
-          </picture>
-          <div className="ss-hero-shade absolute inset-0 -z-10" />
+      <main>
+        {/* 1. Forest Green Anchor Hero */}
+        <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/#services" },
+              { label: "UK Nominee Director Service" },
+            ]}
+          />
 
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-              <span aria-hidden="true" className="opacity-40">/</span>
-              <span aria-current="page" className="text-foreground/80">Director service assessment</span>
-            </nav>
-
-            <div className="ss-hero-copy">
-              <p className="eyebrow text-gold font-semibold uppercase">Seven Oak Prestige Ltd · Director service assessment</p>
-              <h1 className="mt-4 sm:mt-5 text-2xl font-display font-bold leading-tight sm:text-4xl lg:text-5xl text-foreground break-words">
-                UK Nominee Director Services: Duties, Requirements and Professional Support
-              </h1>
-              <p className="mt-5 sm:mt-6 max-w-2xl text-base leading-relaxed sm:text-lg text-foreground/90">
-                A directorship is a real responsibility, not a name on a register. Understand the duties, transparency requirements and practical limits before considering an arrangement.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href={EMAIL_LINK}
-                  className="ss-action btn-gold inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2.5 rounded-md text-xs font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all text-center sm:text-left"
-                >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Request a Director Service Assessment</span>
-                </a>
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ss-action btn-ghost inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all hover:-translate-y-0.5 text-center sm:text-left"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Discuss on WhatsApp</span>
-                </a>
+          <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
+            <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pt-2">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">
+                  Nominee director & shareholder · UK companies
+                </span>
+                <Heading as="h1" variant="display-md">
+                  UK nominee director services.{" "}
+                  <span className="text-gold">
+                    A UK-resident director, done properly.
+                  </span>
+                </Heading>
+                <Text variant="body-lg" muted prose>
+                  When a marketplace, bank or partner needs a UK-resident
+                  director, we appoint a vetted UK professional with identity
+                  verification, a clear nominee agreement and honest PSC
+                  disclosure. Fixed annual fee, confirmed before you pay.
+                </Text>
               </div>
 
-              <p className="mt-5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-                Case-by-case assessment only. Any service is subject to legal, AML/supervision and operational approval, satisfactory checks and agreed terms. No appointment or outcome is guaranteed.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 1: Understand the role */}
-        <section className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Understand the role</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              What people mean by a nominee director
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-                <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-                  <p>
-                    A nominee director is commonly understood as a director appointed under an arrangement with another person, often a shareholder. UK law does not create a special category of director who is exempt from statutory duties.
-                  </p>
-                  <p>
-                    The person accepts a place on the board with genuine responsibilities to the company. Whether an arrangement is lawful depends on its substance, purpose and compliance—not the label attached to it.
-                  </p>
-                </div>
-                <aside className="border-l-2 border-gold pl-6">
-                  <h3 className="text-xl font-display font-semibold">You may not need this service</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    A UK-resident director is generally not required solely to form a UK private limited company. Overseas founders can generally act as directors themselves, subject to applicable requirements.
-                  </p>
-                  <Link
-                    href="/services/uk-company-formation-for-non-residents"
-                    className="mt-4 inline-block text-sm font-semibold text-gold hover:underline"
+              <ul className="grid grid-cols-1 gap-x-gutter-lg gap-y-3 sm:grid-cols-2">
+                {HERO_BENEFITS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    Explore non-resident company formation →
-                  </Link>
-                </aside>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2: Responsibility before convenience (Parchment) */}
-        <section className="ss-section section-parchment">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Responsibility before convenience</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl text-[#0e1a2b]">
-              The Companies Act duties still apply
-            </h2>
-            <div className="mt-7">
-              <p className="mb-6 max-w-3xl text-base leading-relaxed text-[#5b6472]">
-                Directors&apos; general duties under the Companies Act 2006 are owed to the company. An appointment agreement cannot turn the role into automatic signatures or provide a blanket exemption from liability.
-              </p>
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Act within powers</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Follow the company&apos;s constitution and use powers for the purposes for which they were conferred. Authority must be understood, not merely assumed from an appointer&apos;s request.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Promote the company&apos;s success</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Act in good faith in the way most likely to promote success for the members as a whole, considering the statutory factors. Other rules may apply, including creditor interests in financial distress.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Exercise independent judgement</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Make informed decisions rather than blindly following instructions. Section 173 includes specific exceptions, but it does not create a general nominee exemption.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Apply care, skill & diligence</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Engage with the business, obtain necessary information and apply the required standard of care. A passive or remote appointment does not make these duties disappear.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Manage conflicts & benefits</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Identify and manage conflicts under the applicable rules. Directors must not accept prohibited third-party benefits; competing loyalties require careful review.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Declare relevant interests</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Disclose interests in proposed transactions or arrangements as required. Keep governance, decision-making and company records clear and properly maintained.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 3: Different needs, different solutions */}
-        <section className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Different needs, different solutions</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Resident director, service address or shareholder?
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-7 md:grid-cols-3">
-                <article className="border border-border/60 p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Resident director</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Describes where a director lives, not a separate legal office. Residence may matter for a specific provider, contract or tax analysis, but is not generally an incorporation requirement.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Director service address</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    A correspondence address used for the director&apos;s public record. It does not appoint a replacement director or remove residential-address disclosure to Companies House.
-                  </p>
-                  <Link href="/services/director-service-address" className="mt-4 inline-block text-sm text-gold hover:underline">
-                    Explore existing address options →
-                  </Link>
-                </article>
-                <article className="border border-border/60 p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Nominee shareholder</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    An arrangement relating to holding shares. It is distinct from board appointment and does not remove beneficial ownership or PSC disclosure requirements. No shareholder service is offered by this page.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: Transparency is essential (Parchment) */}
-        <section className="ss-section section-parchment">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Transparency is essential</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl text-[#0e1a2b]">
-              Ownership, identity and a legitimate purpose
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-8 lg:grid-cols-2">
-                <div className="border border-[#e5dfd3] bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-2xl font-display font-semibold text-[#0e1a2b]">Public responsibilities remain</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5b6472]">
-                    Directors appear on the company record. The company must identify and report its PSCs where the statutory conditions are met and keep relevant information up to date. A nominee arrangement must not be presented as hiding beneficial owners.
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5b6472]">
-                    Companies House identity verification applies according to each person&apos;s role and current requirements. Seven Oak&apos;s administrative identity-verification assistance is separate from statutory verification and does not replace provider AML checks.
-                  </p>
-                  <Link
-                    href="/services/companies-house-identity-verification"
-                    className="mt-5 inline-block text-sm font-semibold text-[#8a6814] hover:underline"
-                  >
-                    Understand identity-verification assistance →
-                  </Link>
-                </div>
-                <div className="border border-[#e5dfd3] bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-2xl font-display font-semibold text-[#0e1a2b]">Understand the real business</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5b6472]">
-                    An assessment needs a clear business purpose, actual ownership and control, intended activity, jurisdictions and proposed responsibilities. KYC and AML checks may require identity, address and source-of-funds evidence through an approved secure channel.
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5b6472]">
-                    Assess potential conflicts, how the director will access records, decision-making authority and the ability to challenge inappropriate instructions. Seek qualified UK and home-country tax advice on management, control and any wider consequences.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5: A careful assessment */}
-        <section className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">A careful assessment</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Define the need before discussing an appointment
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <p className="mb-5 font-display text-2xl font-bold text-gold" aria-hidden="true">01</p>
-                  <h3 className="text-xl font-display font-semibold">Explain the legitimate purpose</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Set out the company activity, ownership, residence and why a director arrangement is being considered. We first assess whether another service—or your own directorship—better meets the need.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <p className="mb-5 font-display text-2xl font-bold text-gold" aria-hidden="true">02</p>
-                  <h3 className="text-xl font-display font-semibold">Review legal & compliance suitability</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Review the actual service model, supervision requirements, customer due diligence and conflicts. No appointment can be offered until the relevant legal, AML and operational approvals are in place.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <p className="mb-5 font-display text-2xl font-bold text-gold" aria-hidden="true">03</p>
-                  <h3 className="text-xl font-display font-semibold">Agree responsibilities in writing</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    If approved and suitable, define genuine involvement, information access, decision-making, reporting, fees and termination terms. Complete the applicable appointment and identity steps; a private agreement does not override statutory duties.
-                  </p>
-                </article>
-              </div>
-
-              <div className="mt-8 border-t border-border/60 pt-6">
-                <h3 className="text-xl font-display font-semibold">Cost follows scope—not a public price list</h3>
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                  The activity, risk, time commitment, responsibilities, required support and duration influence any quotation. Written terms would distinguish the director arrangement from formation, address, accounting or banking-readiness services. An enquiry is not acceptance of your proposed arrangement.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 6: When the answer is no (Parchment) */}
-        <section className="ss-section section-parchment">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">When the answer is no</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl text-[#0e1a2b]">
-              Some requests should not proceed
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Concealment or evasion</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Requests to hide beneficial owners, evade tax or regulations, mislead a bank or misrepresent where the business is managed are inappropriate.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">A signature without judgement</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    An expectation that a director will approve every instruction without information, scrutiny or genuine involvement is incompatible with the role.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Unmanageable risk</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Unclear funding, missing records, unlawful purposes, unacceptable conflicts or an inability to maintain oversight can prevent an arrangement from proceeding.
-                  </p>
-                </article>
-              </div>
-
-              <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#5b6472]">
-                Appointing a UK director does not guarantee a bank account, payment-provider acceptance, tax savings, visas or residency. Banking support is application readiness only, with independent provider decisions.
-              </p>
-
-              {/* Related Links */}
-              <div className="mt-8 flex flex-col gap-4 border-t border-[#e5dfd3] pt-6 text-sm sm:flex-row sm:flex-wrap">
-                <Link
-                  href="/services/uk-company-formation-for-non-residents"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#8a6814] hover:underline"
-                >
-                  New formation for non-residents
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/services/uk-accounting-non-residents"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#8a6814] hover:underline"
-                >
-                  Accounting & compliance
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/services/companies-house-identity-verification"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#8a6814] hover:underline"
-                >
-                  Identity-verification assistance
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 7: FAQs */}
-        <section id="faqs" className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Your questions</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Clear answers before you enquire
-            </h2>
-            <div className="mt-7">
-              <div className="max-w-4xl border-t border-border/60">
-                {FAQS.map(({ q, a }) => (
-                  <details key={q} className="group border-b border-border/60">
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-sm font-semibold sm:text-base hover:text-gold transition-colors">
-                      <span>{q}</span>
-                      <Plus
-                        className="mt-0.5 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
-                        aria-hidden="true"
-                      />
-                    </summary>
-                    <p className="max-w-3xl pb-6 text-sm leading-relaxed text-muted-foreground">{a}</p>
-                  </details>
+                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 8: Specialist Enquiry CTA */}
-        <section id="enquire" className="ss-section section-dark border-t border-border/40">
-          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.1fr]">
-            <div>
-              <p className="eyebrow">A considered next step</p>
-              <h2 className="mt-3 text-3xl font-display font-bold">Start with a director service assessment.</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Explain the problem you are trying to solve. We can assess the request and clarify relevant alternatives; any appointment remains conditional on approval, suitability and agreed scope.
-              </p>
-            </div>
-            <div className="self-center">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href={EMAIL_LINK}
-                  className="ss-action btn-gold inline-flex items-center gap-2.5 rounded-md text-xs font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all"
-                >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Request a Director Service Assessment</span>
-                </a>
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ss-action btn-ghost inline-flex items-center gap-2.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all hover:-translate-y-0.5"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Discuss on WhatsApp</span>
-                </a>
-              </div>
-              <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-                Share your country of residence, business activity, ownership structure and required support. Do not send passports, identity documents or sensitive financial records by WhatsApp or an initial email; ask for the approved secure document channel.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 9: Read the primary guidance */}
-        <section className="ss-section border-t border-border/40 bg-card/20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Read the primary guidance</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Ground decisions in duties, not labels
-            </h2>
-            <div className="mt-7">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                This is general information, not legal or tax advice. Obtain qualified review of the proposed arrangement and the actual service provider before proceeding.
-              </p>
-              <ul className="mt-5 space-y-3 text-sm text-gold">
-                <li>
-                  <a
-                    href="https://www.legislation.gov.uk/ukpga/2006/46/part/10/chapter/2"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    Companies Act 2006: directors&apos; general duties ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.gov.uk/limited-company-formation/appoint-directors-and-company-secretaries"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    GOV.UK: appointing directors ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.gov.uk/guidance/people-with-significant-control-pscs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    Companies House: people with significant control ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.gov.uk/guidance/when-you-need-to-verify-your-identity-for-companies-house"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    Companies House: identity-verification requirements ↗
-                  </a>
-                </li>
               </ul>
+
+              <div className="flex flex-wrap gap-gutter-sm">
+                <Button asChild size="lg">
+                  <a href={consultWaUrl} target="_blank" rel="noopener noreferrer">
+                    <span>Request a consultation</span>
+                    <ArrowRight strokeWidth={1.75} />
+                  </a>
+                </Button>
+                <Button asChild variant="gold-outline" size="lg">
+                  <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle strokeWidth={1.75} />
+                    <span>Ask us on WhatsApp</span>
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            {/* White Consultation Card inside Forest Hero */}
+            <div className="lg:col-span-5">
+              <Card data-surface="white" className="shadow-xl">
+                <CardHeader className="gap-gutter-xs pb-gutter-sm">
+                  <span className="eyebrow">Tailored quote</span>
+                  <CardTitle className="font-headline text-headline-sm">
+                    Request your consultation
+                  </CardTitle>
+                  <CardDescription>
+                    No payment now. We reply with options and a fixed annual fee.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-gutter-md">
+                  <div className="flex flex-col gap-2">
+                    <Text as="span" variant="label-sm">
+                      What do you need?
+                    </Text>
+                    <RadioGroup
+                      value={role}
+                      onValueChange={setRole}
+                      className="flex flex-wrap gap-gutter-md"
+                    >
+                      {[
+                        { value: "director", label: "Nominee director" },
+                        { value: "shareholder", label: "Nominee shareholder" },
+                        { value: "both", label: "Both" },
+                      ].map((opt) => (
+                        <label
+                          key={opt.value}
+                          className="flex cursor-pointer items-center gap-2 font-body text-body-sm"
+                        >
+                          <RadioGroupItem value={opt.value} />
+                          <span>{opt.label}</span>
+                        </label>
+                      ))}
+                    </RadioGroup>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <Text as="span" variant="label-sm">
+                      Your UK company
+                    </Text>
+                    <RadioGroup
+                      value={companyState}
+                      onValueChange={setCompanyState}
+                      className="flex flex-wrap gap-gutter-md"
+                    >
+                      <label className="flex cursor-pointer items-center gap-2 font-body text-body-sm">
+                        <RadioGroupItem value="formed" />
+                        <span>Already formed</span>
+                      </label>
+                      <label className="flex cursor-pointer items-center gap-2 font-body text-body-sm">
+                        <RadioGroupItem value="new" />
+                        <span>Not formed yet</span>
+                      </label>
+                    </RadioGroup>
+                  </div>
+
+                  <FormField id="nom-country" label="Country you live in">
+                    <Input
+                      id="nom-country"
+                      value={country}
+                      onChange={(e) => setCountry(e.target.value)}
+                      placeholder="e.g. UAE, India, France, China"
+                    />
+                  </FormField>
+
+                  <FormField
+                    id="nom-activity"
+                    label="What does your business do? (optional)"
+                  >
+                    <Input
+                      id="nom-activity"
+                      value={activity}
+                      onChange={(e) => setActivity(e.target.value)}
+                      placeholder="e.g. Amazon UK seller, SaaS, consulting"
+                    />
+                  </FormField>
+
+                  <Button asChild size="lg" className="w-full">
+                    <a
+                      href={consultWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Send on WhatsApp
+                      <ArrowRight strokeWidth={1.75} />
+                    </a>
+                  </Button>
+                  <Text variant="body-sm" muted className="text-center">
+                    Strictly confidential · ICO registered ZC181349
+                  </Text>
+                </CardContent>
+              </Card>
             </div>
           </div>
-        </section>
+        </Section>
+
+        {/* 2. Ivory Metrics */}
+        <Section surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+            <Metric value="UK-resident" label="Vetted professional directors" />
+            <Metric value="Verified" label="Companies House ID checks done" />
+            <Metric value="Transparent" label="Real owners stay on PSC register" />
+            <Metric
+              value="5.0 / 5"
+              label="Verified on Google"
+              sublabel="Read independent client reviews"
+            />
+          </div>
+        </Section>
+
+        {/* 3. White — Honest advice first */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Do you actually need one?"
+              title="Honest advice before you pay for a nominee."
+              description="UK law does not require a UK-resident director. A nominee makes sense only when a marketplace, bank or partner asks for local management."
+            />
+            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
+              {[
+                {
+                  badge: "Likely yes",
+                  title: "A marketplace, bank or partner asks",
+                  desc: "For Amazon, TikTok Shop or eBay accounts, or when a bank or client specifically requests UK-based oversight.",
+                },
+                {
+                  badge: "Maybe",
+                  title: "UK presence or governance",
+                  desc: "You want a UK-based director on the board for local credibility. We check whether the role is genuine.",
+                },
+                {
+                  badge: "Probably not",
+                  title: "Privacy or standard banking",
+                  desc: "Keep your home address private with a £35 service address — many online accounts accept overseas directors.",
+                },
+              ].map((item) => (
+                <Card key={item.title} variant="ivory">
+                  <CardHeader className="gap-gutter-xs">
+                    <Badge variant="gold" className="w-fit">
+                      {item.badge}
+                    </Badge>
+                    <CardTitle className="text-title-md">{item.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Text variant="body-sm" muted>
+                      {item.desc}
+                    </Text>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 4. Ivory — You stay in control */}
+        <Section surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="You stay in control"
+              title="Your company, your business — agreed in writing."
+            />
+            <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-3">
+              {CONTROL_POINTS.map((point, idx) => {
+                const Icon = [
+                  FileCheck2,
+                  ShieldCheck,
+                  Users,
+                  Globe2,
+                  Building2,
+                  Landmark,
+                ][idx];
+                return (
+                  <Card key={point.title} className="h-full">
+                    <CardHeader className="gap-gutter-sm">
+                      <BrandIcon icon={Icon} framed />
+                      <CardTitle className="text-title-md">
+                        {point.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <Text variant="body-sm" muted>
+                        {point.description}
+                      </Text>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+
+        {/* 5. White — Services */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Services"
+              title="Nominee director and nominee shareholder services."
+              description="Every company is different, so we confirm one fixed annual fee in writing after consultation."
+            />
+            <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+              <Card variant="selected" className="flex flex-col justify-between">
+                <div>
+                  <CardHeader>
+                    <Badge variant="gold" className="w-fit">
+                      Most requested
+                    </Badge>
+                    <CardTitle>Nominee director</CardTitle>
+                    <CardDescription>
+                      Fixed annual fee · confirmed by consultation
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="flex flex-col gap-2.5">
+                      {[
+                        "Vetted UK-resident professional director",
+                        "Companies House identity verification completed",
+                        "Appointment filed at Companies House",
+                        "Written nominee agreement setting out roles",
+                        "Ongoing review of company filings",
+                        "Clean exit process when no longer needed",
+                      ].map((f) => (
+                        <li
+                          key={f}
+                          className="flex items-start gap-2 font-body text-body-sm"
+                        >
+                          <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </div>
+                <CardFooter>
+                  <Button asChild size="lg" className="w-full">
+                    <a
+                      href={consultWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Request a consultation
+                      <ArrowRight strokeWidth={1.75} />
+                    </a>
+                  </Button>
+                </CardFooter>
+              </Card>
+
+              <Card className="flex flex-col justify-between">
+                <div>
+                  <CardHeader>
+                    <CardTitle>Nominee director + shareholder</CardTitle>
+                    <CardDescription>
+                      Includes declaration of trust · by consultation
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="flex flex-col gap-2.5">
+                      {[
+                        "Everything in Nominee director",
+                        "Nominee shareholder holding shares on your behalf",
+                        "Declaration of trust confirming beneficial ownership",
+                        "Share transfer documents prepared from the start",
+                        "PSC register kept accurate and compliant",
+                        "Available for new or existing UK companies",
+                      ].map((f) => (
+                        <li
+                          key={f}
+                          className="flex items-start gap-2 font-body text-body-sm"
+                        >
+                          <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </div>
+                <CardFooter>
+                  <Button asChild variant="outline" size="lg" className="w-full">
+                    <a
+                      href={consultWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Request a consultation
+                      <ArrowRight strokeWidth={1.75} />
+                    </a>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
+        </Section>
+
+        {/* 6. Ivory — Comparison table */}
+        <Section surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Compare before you choose"
+              title="Not all nominee services are equal."
+            />
+            <Card className="overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>What matters</TableHead>
+                    <TableHead>Typical provider</TableHead>
+                    <TableHead className="text-primary">
+                      Seven Oak Prestige
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {COMPARISON_ROWS.map((row) => (
+                    <TableRow key={row.feature}>
+                      <TableCell className="font-label text-label-md text-foreground">
+                        {row.feature}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {row.typical}
+                      </TableCell>
+                      <TableCell className="font-label text-label-md text-primary">
+                        {row.sevenOak}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </div>
+        </Section>
+
+        {/* 7. White — Alternatives */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Often a better fit"
+              title="Alternatives we may recommend instead."
+            />
+            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
+              {[
+                {
+                  title: "Director service address",
+                  desc: "Keeps your home address off the public register.",
+                  price: "£35/yr",
+                  href: "/services/director-service-address",
+                },
+                {
+                  title: "Business banking support",
+                  desc: "Readiness assessment for directors living outside the UK.",
+                  price: "£300",
+                  href: "/resources/uk-business-banking-readiness-assessment",
+                },
+                {
+                  title: "Virtual business address",
+                  desc: "A London address for your website, invoices and clients.",
+                  price: "£150/yr",
+                  href: "/services/virtual-business-address",
+                },
+              ].map((item) => (
+                <Card
+                  key={item.title}
+                  variant="ivory"
+                  className="flex h-full flex-col justify-between"
+                >
+                  <div>
+                    <CardHeader>
+                      <CardTitle className="text-title-md">
+                        {item.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <Text variant="body-sm" muted>
+                        {item.desc}
+                      </Text>
+                    </CardContent>
+                  </div>
+                  <CardFooter>
+                    <Badge variant="mono">{item.price}</Badge>
+                    <Button asChild variant="outline" size="sm">
+                      <Link href={item.href}>
+                        Explore
+                        <ArrowRight strokeWidth={1.75} />
+                      </Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* Client reviews (shared landing page carousel) */}
+        <ReviewsSection surface="ivory" divider />
+
+        {/* 8. Ivory — Standard FAQ */}
+        <Section id="faq" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <Heading as="h2" variant="headline-lg">
+                  Nominee directors: your questions answered.
+                </Heading>
+                <Text variant="body-md" muted>
+                  Clear answers on legality, PSC disclosure, control and banking.
+                </Text>
+              </div>
+              <Accordion type="single" collapsible defaultValue="faq-0">
+                {FAQS.map((faq, idx) => (
+                  <AccordionItem key={faq.q} value={`faq-${idx}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  Ask your question
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </Section>
+
+        {/* 9. Forest Closing CTA */}
+        <Section surface="forest" divider className="py-16 md:py-24">
+          <div className="flex flex-col items-center gap-gutter-md text-center">
+            <span className="eyebrow">Get started</span>
+            <Heading as="h2" variant="headline-lg" className="max-w-2xl">
+              The right director, for the right reasons.
+            </Heading>
+            <Text variant="body-lg" muted className="max-w-xl">
+              Tell us what you need. We confirm whether a nominee helps, and
+              your fixed annual fee, before anything is signed.
+            </Text>
+            <div className="flex flex-wrap justify-center gap-gutter-sm pt-2">
+              <Button asChild size="lg">
+                <a href={consultWaUrl} target="_blank" rel="noopener noreferrer">
+                  Request a consultation
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button asChild variant="gold-outline" size="lg">
+                <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  Ask us on WhatsApp
+                </a>
+              </Button>
+            </div>
+          </div>
+        </Section>
       </main>
 
       <Footer />

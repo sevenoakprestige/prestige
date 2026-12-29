@@ -4,6 +4,8 @@ export async function GET(request: NextRequest) {
     try {
         const searchParams = request.nextUrl.searchParams;
         const companyName = searchParams.get('name');
+        const restrictions = searchParams.get('restrictions');
+        const searchType = searchParams.get('search_type');
 
         if (!companyName) {
             return NextResponse.json(
@@ -14,14 +16,25 @@ export async function GET(request: NextRequest) {
 
         const apiKey = process.env.API_KEY;
         if (!apiKey) {
-            console.error('❌ API_KEY not found in environment variables');
+            console.error('API_KEY not found in environment variables');
             return NextResponse.json(
                 { error: 'Server configuration error' },
                 { status: 500 }
             );
         }
 
-        const url = `https://api.company-information.service.gov.uk/search/companies?q=${encodeURIComponent(companyName)}`;
+        const chParams = new URLSearchParams({
+            q: companyName,
+            items_per_page: '20',
+        });
+        if (restrictions) {
+            chParams.set('restrictions', restrictions);
+        }
+        if (searchType === 'alphabetical') {
+            chParams.set('search_type', 'alphabetical');
+        }
+
+        const url = `https://api.company-information.service.gov.uk/search/companies?${chParams.toString()}`;
 
         console.log('🔍 Checking company:', companyName);
 

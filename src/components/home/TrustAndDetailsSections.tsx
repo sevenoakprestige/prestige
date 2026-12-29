@@ -20,6 +20,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { GoogleLogo } from "./GoogleLogo";
+import { PaymentLogos } from "./PaymentLogos";
 import Link from "next/link";
 import { BrandIcon, Heading, Section, SectionHeader, Text } from "@/components/ds";
 import {
@@ -1019,10 +1020,7 @@ export function ClosingBand() {
             </a>
           </Button>
         </div>
-        <p className="font-body text-label-sm text-muted-foreground">
-          Visa · Mastercard · American Express · Apple Pay · Google Pay · Secure
-          checkout by Stripe
-        </p>
+        <PaymentLogos />
       </div>
     </Section>
   );

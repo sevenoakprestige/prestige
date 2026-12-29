@@ -1,529 +1,628 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Mail, MessageCircle, Plus, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  FileCheck2,
+  Globe2,
+  MessageCircle,
+  ShieldCheck,
+  Star,
+  XCircle,
+} from "lucide-react";
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import {
+  BrandIcon,
+  Heading,
+  Metric,
+  Section,
+  SectionHeader,
+  Text,
+} from "@/components/ds";
+import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { buildWhatsAppUrl } from "@/components/home/home-data";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Separator } from "@/components/ui/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-const CONTACT_EMAIL = "contact@sevenoakprestige.com";
-const WHATSAPP_BASE = "https://wa.me/447447488755";
-const SUBJECT = "UK shelf company enquiry";
+const PAGE_URL = "https://www.sevenoakprestige.com/services/buy-shelf-company-uk";
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/fd2BkWa9PDvqbbW26";
+const WA_BASE = buildWhatsAppUrl(
+  "Hello Seven Oak Prestige team, I would like to see available UK shelf companies."
+);
 
-const ENQUIRY_BODY = `Hello Seven Oak Prestige,\n\nI would like to discuss ${SUBJECT.toLowerCase()}.\nCountry of residence:\nCompany or intended activity:\nOwnership structure:\nRequired support:\n\nPlease advise the next steps. I will not attach identity documents to this enquiry.`;
+const YEARS = [
+  "2026",
+  "2025",
+  "2024",
+  "2023",
+  "2020 to 2022",
+  "2015 to 2019",
+  "Before 2015",
+] as const;
 
-const EMAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(ENQUIRY_BODY)}`;
-const WHATSAPP_LINK = `${WHATSAPP_BASE}?text=${encodeURIComponent(`Hello Seven Oak Prestige, I would like to discuss ${SUBJECT.toLowerCase()}. Please advise the next steps.`)}`;
+const TYPES = ["Dormant", "VAT-registered", "VAT & EORI"] as const;
 
 const FAQS = [
   {
-    q: "What is a UK shelf company?",
-    a: "A shelf company is an existing registered company formed before it is offered to a buyer, often intended to remain dormant until acquired. A ready-made company is not necessarily a trading business. Its actual status and history must be checked rather than assumed.",
+    q: "What is a shelf company?",
+    a: "A UK limited company incorporated in the past and kept dormant until a buyer takes it over. It keeps its company number and original incorporation date.",
   },
   {
-    q: "How do I buy an off-the-shelf company?",
-    a: "A typical acquisition involves buying the existing shares under an agreed contract, registering the transfer and arranging any director, PSC and address changes. Completion depends on due diligence, satisfactory KYC and AML checks, agreed terms and the required filings.",
+    q: "Are shelf companies legal in the UK?",
+    a: "Yes. It is a standard share transfer. The new director and owner (PSC) are filed with Companies House and both complete identity verification.",
   },
   {
-    q: "Can a non-resident acquire a UK shelf company?",
-    a: "Non-residents can generally own shares in a UK private limited company. Acceptance of a particular transaction depends on the parties, documents, compliance checks and company restrictions. Your home-country tax and exchange-control rules may also need professional review.",
+    q: "How much does a UK shelf company cost?",
+    a: "Pricing depends on incorporation year and whether VAT or EORI is included. Older companies cost more — send us your preferred year and type for a fixed quote.",
   },
   {
-    q: "Are shelf companies for sale currently available?",
-    a: "Availability is confirmed by enquiry only. This page is not an inventory or a promise that a suitable company is available. Tell us your intended activity, ownership structure and requirements so we can assess the request.",
+    q: "How long does the transfer take?",
+    a: "Usually 1 to 2 working days once your identity and compliance checks pass.",
   },
   {
-    q: "Does a dormant company have no liabilities?",
-    a: "No. Dormant status does not prove the absence of liabilities, contracts or overdue obligations. Filed accounts are only part of the evidence; review underlying records and appropriate seller disclosures with qualified advisers.",
+    q: "Does the company have any debts or trading history?",
+    a: "No. Every company is checked for filings, charges, CCJs and tax status, and the seller confirms in writing that it has never traded.",
   },
   {
-    q: "Does company age prove a trading track record?",
-    a: "No. The incorporation date establishes registered age, not trading history, turnover or commercial performance. Age does not guarantee access to credit, banking, contracts or supplier accounts.",
+    q: "Can I change the company name?",
+    a: "Yes. You keep the company number and incorporation date. Our company name change add-on is £100, Companies House fee included.",
   },
   {
-    q: "Does a shelf company come with a bank account or VAT number?",
-    a: "Neither should be assumed or promised. In a share sale the legal entity remains the same, but a bank may reassess ownership, control and account access. Any existing VAT registration belongs to the company; its validity and reporting position need checking, and registration is not automatically granted to the buyer.",
+    q: "Does a shelf company come with a bank account?",
+    a: "No — banks re-check every new owner. We help you apply through our Banking Readiness Assessment (£300).",
   },
   {
-    q: "How is the quotation determined?",
-    a: "The quotation depends on verified company history, transaction complexity, due diligence, ownership and director changes, required filings and any separately agreed support. Scope and terms are confirmed in writing; no public price or availability is stated here.",
+    q: "Can I use a UK shelf company for a Saudi MISA licence?",
+    a: "Yes, many Saudi founders do. We supply companies over one year old with filed accounts and can arrange apostille on request.",
   },
-  {
-    q: "Is a new UK company a better option?",
-    a: "Often, yes—particularly where you do not need an existing legal entity or cannot establish its history to your satisfaction. New incorporation avoids acquiring another company's past, although it still requires identity checks, an eligible registered office and ongoing compliance.",
-  },
-  {
-    q: "What happens after acquisition?",
-    a: "Maintain accurate statutory records and report relevant changes to Companies House and HMRC as required. Review accounts, Corporation Tax, confirmation statements and any VAT obligations. Agree responsibility for historic and upcoming filings before completion.",
-  },
-];
+] as const;
 
-export default function ShelfCompanyPageEn() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+export default function BuyShelfCompanyPageEn() {
+  const [year, setYear] = React.useState<string>("2024");
+  const [type, setType] = React.useState<string>("Dormant");
+
+  const quoteWaUrl = buildWhatsAppUrl(
+    `Hello Seven Oak Prestige team, I would like a quote for a UK shelf company.\nPreferred year: ${year}\nType: ${type}`
+  );
+
+  const schemas = React.useMemo(
+    () => [
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.sevenoakprestige.com/" },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Buy a Shelf Company in the UK: Ready-Made Companies for Non-Residents",
-            item: "https://www.sevenoakprestige.com/services/buy-shelf-company-uk",
-          },
-        ],
-      },
-      {
+        "@context": "https://schema.org",
         "@type": "Service",
-        name: "UK shelf company acquisition enquiries",
+        name: "UK Shelf Companies for Sale",
+        serviceType: "Ready-made dormant, VAT and EORI UK limited companies",
+        url: PAGE_URL,
         description:
-          "Explore buying a UK shelf company from abroad. Understand ownership transfers, due diligence, liabilities and compliance. Enquire with Seven Oak Prestige.",
-        url: "https://www.sevenoakprestige.com/services/buy-shelf-company-uk",
-        provider: { "@type": "Organization", name: "Seven Oak Prestige Ltd" },
+          "Buy a never-traded UK shelf company: aged dormant, VAT-registered, or VAT & EORI ready. Checked before transfer with a London registered office included.",
+        areaServed: "Worldwide",
+        provider: {
+          "@type": "Organization",
+          name: "Seven Oak Prestige",
+          url: "https://www.sevenoakprestige.com/",
+        },
       },
       {
+        "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: FAQS.map(({ q, a }) => ({
+        mainEntity: FAQS.map((f) => ({
           "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       },
     ],
-  };
+    []
+  );
 
   return (
-    <div className="specialist-page shelf-page bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <div className="min-h-screen bg-background">
+      {schemas.map((s, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
-      <main id="main-content">
-        {/* HERO SECTION */}
-        <section className="ss-hero section-dark relative isolate overflow-hidden">
-          <picture>
-            <source srcSet="/assets/shelf-hero-1280.webp" media="(min-width: 641px)" />
-            <img
-              src="/assets/shelf-hero-640.webp"
-              alt="Illustrative daylight London office with a pale executive desk, brass accents and Westminster views; not Seven Oak premises"
-              width={1280}
-              height={720}
-              className="ss-hero-image absolute inset-0 -z-20 h-full w-full object-cover"
-            />
-          </picture>
-          <div className="ss-hero-shade absolute inset-0 -z-10" />
+      <main>
+        {/* 1. Forest Green Anchor Hero */}
+        <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/#services" },
+              { label: "Buy a UK Shelf Company" },
+            ]}
+          />
 
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <nav aria-label="Breadcrumb" className="mb-6 sm:mb-8 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-              <span aria-hidden="true" className="opacity-40">/</span>
-              <span aria-current="page" className="text-foreground/80">Shelf company enquiries</span>
-            </nav>
-
-            <div className="ss-hero-copy">
-              <p className="eyebrow text-gold font-semibold uppercase">Seven Oak Prestige Ltd · Shelf company enquiries</p>
-              <h1 className="mt-4 sm:mt-5 text-2xl font-display font-bold leading-tight sm:text-4xl lg:text-5xl text-foreground break-words">
-                Buy a Shelf Company in the UK: Ready-Made Companies for Non-Residents
-              </h1>
-              <p className="mt-5 sm:mt-6 max-w-2xl text-base leading-relaxed sm:text-lg text-foreground/90">
-                An existing UK limited company, acquired with a clear understanding of what comes with it. Explore a ready-made company through a considered enquiry, not an unchecked purchase.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href={EMAIL_LINK}
-                  className="ss-action btn-gold inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2.5 rounded-md text-xs font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all text-center sm:text-left"
-                >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Request Available UK Shelf Companies</span>
-                </a>
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ss-action btn-ghost inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all hover:-translate-y-0.5 text-center sm:text-left"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Discuss on WhatsApp</span>
-                </a>
+          <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
+            <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pt-2">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">Ready-made UK companies</span>
+                <Heading as="h1" variant="display-md">
+                  UK shelf companies for sale.{" "}
+                  <span className="text-gold">Aged, VAT and EORI ready.</span>
+                </Heading>
+                <Text variant="body-lg" muted prose>
+                  An established company, transferred into your name. Never
+                  traded, fully checked before transfer, and supplied with a
+                  London registered office for 12 months.
+                </Text>
               </div>
 
-              <p className="mt-5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-                Availability and suitability are confirmed by enquiry only. All proposed transactions are subject to due diligence, identity and AML checks, and agreed terms.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 1: The short answer */}
-        <section className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">The short answer</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              A registered company. Not a clean slate.
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-                <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-                  <p>
-                    A UK shelf company is an existing limited company formed before it is offered to a buyer. It is often intended to remain dormant until acquired, but that description must be supported by evidence. &ldquo;Off the shelf company&rdquo; and &ldquo;ready-made company&rdquo; usually describe the same idea.
-                  </p>
-                  <p>
-                    You normally acquire its shares rather than incorporate a new entity. The company keeps its company number and legal identity.{" "}
-                    <strong className="text-foreground">
-                      Its history, obligations and potential liabilities do not disappear when ownership changes.
-                    </strong>
-                  </p>
-                </div>
-                <aside className="border-l-2 border-gold pl-6">
-                  <h3 className="text-xl font-display font-semibold">Registered age is not trading history</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    An earlier incorporation date does not establish turnover, trading experience, creditworthiness or an operating business. Never present a dormant company&apos;s age as evidence that it has traded.
-                  </p>
-                </aside>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2: Choose the right route (Parchment) */}
-        <section className="ss-section section-parchment">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Choose the right route</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl text-[#0e1a2b]">
-              Off-the-shelf Ltd or a newly formed company?
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-8 md:grid-cols-2">
-                <article className="border border-[#e5dfd3] bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-2xl font-display font-semibold text-[#0e1a2b]">Acquire an existing legal entity</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5b6472]">
-                    A shelf acquisition may make sense where there is a specific, legitimate reason for needing an existing company and its records can be verified. You need a share transaction, agreed protections and a clear allocation of historic filing responsibilities.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="text-2xl font-display font-semibold text-[#0e1a2b]">Start with a new company</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#5b6472]">
-                    If you simply want to start a new business, fresh incorporation is often more straightforward. You choose the structure and name without acquiring another company&apos;s past. Identity checks, an eligible registered office and ongoing filings still apply.
-                  </p>
-                  <Link
-                    href="/services/uk-company-formation-for-non-residents"
-                    className="mt-5 inline-block text-sm font-semibold text-[#8a6814] hover:underline"
+              <ul className="grid grid-cols-1 gap-x-gutter-lg gap-y-3 sm:grid-cols-2">
+                {[
+                  "Never traded, filings up to date",
+                  "Checked for charges and CCJs",
+                  "VAT and EORI options available",
+                  "London registered office included",
+                  "MISA licence friendly (1+ yr old)",
+                  "No UK visit needed",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    Explore new UK company formation for non-residents →
-                  </Link>
-                </article>
+                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-gutter-sm">
+                <Button asChild size="lg">
+                  <a href={quoteWaUrl} target="_blank" rel="noopener noreferrer">
+                    <span>Choose your company</span>
+                    <ArrowRight strokeWidth={1.75} />
+                  </a>
+                </Button>
+                <Button asChild variant="gold-outline" size="lg">
+                  <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle strokeWidth={1.75} />
+                    <span>Message us on WhatsApp</span>
+                  </a>
+                </Button>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* SECTION 3: Before you commit */}
-        <section className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Before you commit</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Due diligence goes beyond the public register
-            </h2>
-            <div className="mt-7">
-              <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Companies House filings are a useful starting point, not independent assurance that a company is free of risk. Request underlying records, seller disclosures and qualified legal or accounting review appropriate to the transaction.
-              </p>
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Filing history & statutory records</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Check company status, incorporation documents, articles, share capital, ownership records, directors, PSCs, registered charges and filing deadlines. Reconcile public filings with the company&apos;s own records.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Accounts & dormant status</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Review all filed and underlying accounts, bank activity and the basis for any dormant description. Dormancy for Companies House accounts and HMRC tax purposes can differ; neither is proof of no obligations.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Liabilities & existing contracts</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Investigate debts, guarantees, litigation, employment obligations and commitments. Review contracts for change-of-control terms. A share sale leaves the company as the contracting entity, subject to those terms.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Corporation Tax & VAT</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Establish tax registrations, returns, payments and correspondence, including any outstanding liabilities. An existing VAT number is not a shortcut to a guaranteed tax status or a substitute for checking the company&apos;s position.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Ownership & authority</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Confirm the seller owns the shares and can transfer them, subject to the articles and any agreements. Understand the beneficial owners, purchase funding and intended business activity before completion.
-                  </p>
-                </article>
-                <article className="border border-border/60 p-5 sm:p-6 rounded-lg bg-card/40">
-                  <h3 className="text-xl font-display font-semibold">Banking & payment facilities</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Do not assume an account is included or will remain usable. Obtain the provider&apos;s requirements for changes of ownership, control, signatories and activity. Approval and continued access remain the provider&apos;s decision.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: How acquisition works (Parchment) */}
-        <section className="ss-section section-parchment">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">How acquisition works</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl text-[#0e1a2b]">
-              From initial enquiry to an agreed handover
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <p className="mb-5 font-display text-2xl font-bold text-gold" aria-hidden="true">01</p>
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Explain your requirements</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Tell us your residence, proposed activity, ownership structure and why you need an existing company. We assess the enquiry and confirm whether there is an appropriate next step; no stock is promised.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <p className="mb-5 font-display text-2xl font-bold text-gold" aria-hidden="true">02</p>
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Review records & complete checks</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Any proposed company needs satisfactory legal and financial due diligence. Complete KYC and AML checks through the approved secure channel and agree the transaction scope, quotation and completion conditions.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <p className="mb-5 font-display text-2xl font-bold text-gold" aria-hidden="true">03</p>
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">Complete & update the records</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Arrange the share transfer under agreed documentation and applicable registration and tax formalities. Update the register of members; handle director, PSC and address changes and required filings, then agree the ongoing compliance handover.
-                  </p>
-                </article>
-              </div>
-
-              <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#5b6472]">
-                Share ownership, director appointments and PSC disclosures are distinct steps. A share sale is not completed simply by changing a director on Companies House. Applicable identity-verification requirements must also be met.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5: Availability & quotation */}
-        <section className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Availability & quotation</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Shelf companies for sale: enquire, then evaluate
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-8 lg:grid-cols-2">
-                <div>
-                  <p className="text-base leading-relaxed text-muted-foreground">
-                    We do not publish an inventory or indicative prices. If a suitable option can be considered, its verified details, scope and terms must be assessed before any commitment. A request is not a reservation or confirmation of availability.
-                  </p>
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <a
-                      href={EMAIL_LINK}
-                      className="ss-action btn-gold inline-flex items-center gap-2.5 rounded-md text-xs font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all"
+            {/* White Year/Type Selector Card */}
+            <div className="lg:col-span-5">
+              <Card data-surface="white" className="shadow-xl">
+                <CardHeader className="gap-gutter-xs pb-gutter-sm">
+                  <span className="eyebrow">Request availability</span>
+                  <CardTitle className="font-headline text-headline-sm">
+                    Which incorporation year do you need?
+                  </CardTitle>
+                  <CardDescription>
+                    We reply with available companies and an exact fixed price.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-gutter-md">
+                  <div className="flex flex-col gap-2">
+                    <Text as="span" variant="label-sm">
+                      Incorporation year
+                    </Text>
+                    <RadioGroup
+                      value={year}
+                      onValueChange={setYear}
+                      className="grid grid-cols-2 gap-2"
                     >
-                      <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>Request Available UK Shelf Companies</span>
-                    </a>
+                      {YEARS.map((y) => (
+                        <label
+                          key={y}
+                          className="flex cursor-pointer items-center gap-2 rounded-md border border-border bg-secondary px-3 py-2 font-mono text-mono-sm"
+                        >
+                          <RadioGroupItem value={y} />
+                          <span>{y}</span>
+                        </label>
+                      ))}
+                    </RadioGroup>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <Text as="span" variant="label-sm">
+                      Company type
+                    </Text>
+                    <RadioGroup
+                      value={type}
+                      onValueChange={setType}
+                      className="flex flex-wrap gap-gutter-md"
+                    >
+                      {TYPES.map((t) => (
+                        <label
+                          key={t}
+                          className="flex cursor-pointer items-center gap-2 font-body text-body-sm"
+                        >
+                          <RadioGroupItem value={t} />
+                          <span>{t}</span>
+                        </label>
+                      ))}
+                    </RadioGroup>
+                  </div>
+
+                  <Separator />
+
+                  <Button asChild size="lg" className="w-full">
                     <a
-                      href={WHATSAPP_LINK}
+                      href={quoteWaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ss-action btn-ghost inline-flex items-center gap-2.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all hover:-translate-y-0.5"
                     >
-                      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>Discuss on WhatsApp</span>
+                      See available {year} companies
+                      <ArrowRight strokeWidth={1.75} />
                     </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </Section>
+
+        {/* 2. Ivory Metrics */}
+        <Section surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+            <Metric value="Tailored" label="Quoted by year and type" />
+            <Metric value="Never traded" label="Checked before transfer" />
+            <Metric value="Worldwide" label="Buy remotely from abroad" />
+            <Metric
+              value="5.0 / 5"
+              label="Verified on Google"
+              sublabel="Read independent client reviews"
+            />
+          </div>
+        </Section>
+
+        {/* 3. White — Three packages */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Packages"
+              title="Three ways to start with an established company."
+              description="Every company is never-traded, checked before transfer and includes a London registered office for 12 months."
+            />
+            <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-3">
+              {[
+                {
+                  title: "Dormant aged company",
+                  badge: null as string | null,
+                  features: [
+                    "Never traded, dormant accounts filed",
+                    "Share transfer and new director appointed",
+                    "London registered office for 12 months",
+                    "Digital document pack",
+                  ],
+                },
+                {
+                  title: "VAT-registered company",
+                  badge: "Most requested",
+                  features: [
+                    "Everything in Dormant",
+                    "Active UK VAT number",
+                    "HMRC notified of new owner and director",
+                    "Corporation Tax reference (UTR)",
+                  ],
+                },
+                {
+                  title: "VAT & EORI company",
+                  badge: null as string | null,
+                  features: [
+                    "Everything in VAT-registered",
+                    "Active GB EORI number",
+                    "Ready for customs declarations",
+                    "Guidance for your freight forwarder",
+                  ],
+                },
+              ].map((pkg) => (
+                <Card
+                  key={pkg.title}
+                  variant={pkg.badge ? "selected" : "elevated"}
+                  className="flex h-full flex-col justify-between"
+                >
+                  <div>
+                    <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
+                      {pkg.badge && (
+                        <Badge variant="gold" className="w-fit">
+                          {pkg.badge}
+                        </Badge>
+                      )}
+                      <CardTitle>{pkg.title}</CardTitle>
+                      <Text as="span" variant="mono-md" className="text-primary">
+                        Price on request
+                      </Text>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="flex flex-col gap-2.5">
+                        {pkg.features.map((f) => (
+                          <li
+                            key={f}
+                            className="flex items-start gap-2 font-body text-body-sm"
+                          >
+                            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
                   </div>
+                  <CardFooter>
+                    <Button
+                      asChild
+                      variant={pkg.badge ? "default" : "outline"}
+                      size="lg"
+                      className="w-full"
+                    >
+                      <a
+                        href={buildWhatsAppUrl(
+                          `Hello Seven Oak Prestige team, I would like a quote for a ${pkg.title}.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Request a quote
+                        <ArrowRight strokeWidth={1.75} />
+                      </a>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 4. Ivory — Shelf vs New + MISA */}
+        <Section surface="ivory" divider>
+          <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-2">
+            <Card className="overflow-hidden">
+              <CardHeader>
+                <CardTitle>Shelf company or new company?</CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Feature</TableHead>
+                      <TableHead className="text-primary">Shelf</TableHead>
+                      <TableHead>New</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {[
+                      ["Incorporation date", "Years in the past", "Today"],
+                      ["Company number", "Already issued", "After filing"],
+                      ["VAT number", "Available", "Apply after"],
+                      ["GB EORI number", "Available", "Apply after"],
+                      ["Trading history", "None", "None"],
+                    ].map(([f, s, n]) => (
+                      <TableRow key={f}>
+                        <TableCell className="font-label text-label-sm">
+                          {f}
+                        </TableCell>
+                        <TableCell className="font-label text-label-sm text-primary">
+                          {s}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {n}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="gap-gutter-xs">
+                <div className="flex items-center gap-gutter-sm">
+                  <BrandIcon icon={Globe2} framed size="sm" />
+                  <CardTitle>Saudi Arabia · MISA licence</CardTitle>
                 </div>
-                <div>
-                  <h3 className="text-xl font-display font-semibold">What influences the quotation?</h3>
-                  <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground">
-                    <li>Verified history, existing records and any issues requiring review</li>
-                    <li>Ownership structure, transaction terms and due-diligence complexity</li>
-                    <li>Director, PSC, address and filing work within the agreed scope</li>
-                    <li>Separately agreed accounting, address or post-acquisition support</li>
+                <CardDescription>
+                  Many Saudi founders buy an older UK company for a MISA
+                  investment licence.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                <ul className="flex flex-col gap-2.5">
+                  {[
+                    "More than 1 year old with accounts already filed",
+                    "Certificate, articles, registers and share certificate included",
+                    "Apostille available on request for embassy legalisation",
+                    "Tell us if your adviser needs audited accounts",
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 font-body text-body-sm"
+                    >
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </Section>
+
+        {/* 5. White — Scope & Post-transfer costs */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Scope & ongoing costs"
+              title="What’s included, and what isn’t."
+            />
+            <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+              <Card>
+                <CardHeader className="border-b border-border pb-gutter-md">
+                  <div className="flex items-center gap-gutter-sm">
+                    <BrandIcon icon={ShieldCheck} framed size="sm" />
+                    <CardTitle>Included in every company</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <ul className="flex flex-col gap-2.5">
+                    {[
+                      "Checks before transfer: filings, charges, CCJs and tax status",
+                      "Stock transfer form, updated register and share certificate",
+                      "New director appointed & PSC filed at Companies House",
+                      "Seller’s written confirmation it has never traded",
+                      "London registered office for 12 months",
+                    ].map((i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 font-body text-body-sm"
+                      >
+                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                        <span>{i}</span>
+                      </li>
+                    ))}
                   </ul>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    Request a written scope distinguishing the acquisition from any ongoing services and third-party costs.
-                  </p>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
+
+              <Card variant="ivory">
+                <CardHeader className="border-b border-border pb-gutter-md">
+                  <div className="flex items-center gap-gutter-sm">
+                    <FileCheck2 className="size-5 text-muted-foreground" />
+                    <CardTitle>Not included</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <ul className="flex flex-col gap-2.5">
+                    {[
+                      "Bank account (banks re-check every new owner)",
+                      "Identity verification (£74 per person)",
+                      "Apostille or legalised documents (quoted separately)",
+                      "Company name change (£100 add-on)",
+                      "Ongoing accounts: dormant £249/yr, trading £699/yr, VAT £119/qtr",
+                    ].map((i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 font-body text-body-sm text-muted-foreground"
+                      >
+                        <XCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                        <span>{i}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
             </div>
           </div>
-        </section>
+        </Section>
 
-        {/* SECTION 6: A sensible boundary (Parchment) */}
-        <section className="ss-section section-parchment">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">A sensible boundary</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl text-[#0e1a2b]">
-              When not to buy a shelf company
-            </h2>
-            <div className="mt-7">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">You only need a company number</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    New formation may meet your needs without an acquisition. An older registration date alone is not a reason to take on unknown history.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">The records do not add up</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Do not proceed on a dormant label, missing disclosures or a promise of no liabilities. Pause if ownership, accounts, tax or contracts cannot be established.
-                  </p>
-                </article>
-                <article className="border border-[#e5dfd3] bg-white p-5 sm:p-6 rounded-lg shadow-sm">
-                  <h3 className="text-xl font-display font-semibold text-[#0e1a2b]">You expect an automatic advantage</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5b6472]">
-                    Do not buy on promises of guaranteed banking, credit, VAT registration or contracts. An acquisition is not a way around compliance checks or ownership disclosure.
-                  </p>
-                </article>
+        {/* Client reviews (shared landing page carousel) */}
+        <ReviewsSection surface="white" divider />
+
+        {/* 6. Ivory — Standard FAQ */}
+        <Section id="faq" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <Heading as="h2" variant="headline-lg">
+                  UK shelf companies: your questions.
+                </Heading>
+                <Text variant="body-md" muted>
+                  Answers on legality, transfers, Stamp Duty, MISA and banking.
+                </Text>
               </div>
-
-              {/* Related Links */}
-              <div className="mt-8 flex flex-col gap-4 border-t border-[#e5dfd3] pt-6 text-sm sm:flex-row sm:flex-wrap">
-                <Link
-                  href="/services/uk-company-formation-for-non-residents"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#8a6814] hover:underline"
-                >
-                  New formation for non-residents
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/services/uk-accounting-non-residents"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#8a6814] hover:underline"
-                >
-                  Accounting & compliance
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/services/companies-house-identity-verification"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#8a6814] hover:underline"
-                >
-                  Identity-verification assistance
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 7: FAQs */}
-        <section id="faqs" className="ss-section">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Your questions</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Clear answers before you enquire
-            </h2>
-            <div className="mt-7">
-              <div className="max-w-4xl border-t border-border/60">
-                {FAQS.map(({ q, a }) => (
-                  <details key={q} className="group border-b border-border/60">
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-sm font-semibold sm:text-base hover:text-gold transition-colors">
-                      <span>{q}</span>
-                      <Plus
-                        className="mt-0.5 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
-                        aria-hidden="true"
-                      />
-                    </summary>
-                    <p className="max-w-3xl pb-6 text-sm leading-relaxed text-muted-foreground">{a}</p>
-                  </details>
+              <Accordion type="single" collapsible defaultValue="faq-0">
+                {FAQS.map((faq, idx) => (
+                  <AccordionItem key={faq.q} value={`faq-${idx}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
                 ))}
-              </div>
+              </Accordion>
             </div>
-          </div>
-        </section>
-
-        {/* SECTION 8: Specialist Enquiry CTA */}
-        <section id="enquire" className="ss-section section-dark border-t border-border/40">
-          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.1fr]">
-            <div>
-              <p className="eyebrow">A considered next step</p>
-              <h2 className="mt-3 text-3xl font-display font-bold">Start with the right questions.</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Discuss your requirements before selecting an existing company. We can assess the request and explain the next steps, subject to suitability and the agreed service scope.
-              </p>
-            </div>
-            <div className="self-center">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href={EMAIL_LINK}
-                  className="ss-action btn-gold inline-flex items-center gap-2.5 rounded-md text-xs font-bold uppercase tracking-wider shadow-md hover:-translate-y-0.5 transition-all"
-                >
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Request Available UK Shelf Companies</span>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  Ask your question
+                  <ArrowRight strokeWidth={1.75} />
                 </a>
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ss-action btn-ghost inline-flex items-center gap-2.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all hover:-translate-y-0.5"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Discuss on WhatsApp</span>
-                </a>
-              </div>
-              <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-                Share your country of residence, business activity, ownership structure and required support. Do not send passports, identity documents or sensitive financial records by WhatsApp or an initial email; ask for the approved secure document channel.
-              </p>
+              </Button>
             </div>
           </div>
-        </section>
+        </Section>
 
-        {/* SECTION 9: Official reference points */}
-        <section className="ss-section border-t border-border/40 bg-card/20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Official reference points</p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-display font-bold leading-tight sm:text-3xl">
-              Check the records. Take qualified advice.
-            </h2>
-            <div className="mt-7">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                This page provides general information, not transaction-specific legal or tax advice. An overseas buyer should consider both UK obligations and the rules in their country of residence.
-              </p>
-              <ul className="mt-5 space-y-3 text-sm text-gold">
-                <li>
-                  <a
-                    href="https://www.gov.uk/guidance/searching-the-companies-house-register"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    Searching the Companies House register ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.gov.uk/running-a-limited-company/company-changes-you-must-report"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    Changes a company must report ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg29050"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline inline-flex items-center gap-1"
-                  >
-                    HMRC: share transfers and the continuing company ↗
-                  </a>
-                </li>
-              </ul>
+        {/* 7. Forest Closing CTA */}
+        <Section surface="forest" divider className="py-16 md:py-24">
+          <div className="flex flex-col items-center gap-gutter-md text-center">
+            <span className="eyebrow">Get started</span>
+            <Heading as="h2" variant="headline-lg" className="max-w-2xl">
+              Start with a company that already has a history on the register.
+            </Heading>
+            <Text variant="body-lg" muted className="max-w-xl">
+              Tell us the year and type you need. We reply with available
+              companies and an exact fixed price.
+            </Text>
+            <div className="flex flex-wrap justify-center gap-gutter-sm pt-2">
+              <Button asChild size="lg">
+                <a href={quoteWaUrl} target="_blank" rel="noopener noreferrer">
+                  Choose your company
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button asChild variant="gold-outline" size="lg">
+                <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  Message us on WhatsApp
+                </a>
+              </Button>
             </div>
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 pt-2 font-body text-body-sm text-ivory/80 hover:text-foreground"
+            >
+              <GoogleLogo className="size-4" />
+              <span className="flex items-center gap-0.5 text-gold">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="size-3.5 fill-gold text-gold" />
+                ))}
+              </span>
+              <span>Verified client reviews on Google</span>
+              <ArrowUpRight className="size-4 text-gold" />
+            </a>
           </div>
-        </section>
+        </Section>
       </main>
 
       <Footer />

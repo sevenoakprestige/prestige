@@ -160,7 +160,7 @@ function ServiceOrderActionsFr() {
           href={STRIPE_CHECKOUT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-gold inline-flex items-center justify-center gap-2.5"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5"
         >
           <CreditCard className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Commander le Siège Social — £59/an</span>
@@ -169,14 +169,14 @@ function ServiceOrderActionsFr() {
           href={WHATSAPP_HREF}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-ghost inline-flex items-center justify-center gap-2"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Demander sur WhatsApp</span>
         </a>
         <a
           href={EMAIL_HREF}
-          className="btn-ghost inline-flex items-center justify-center gap-2"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
         >
           <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Contacter par e-mail</span>
@@ -453,7 +453,7 @@ export default function RegisteredOfficeServicePageFr() {
                     <li key={item} className="flex gap-3">
                       <Check
                         aria-hidden="true"
-                        className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                       />
                       <span>{item}</span>
                     </li>
@@ -575,7 +575,7 @@ export default function RegisteredOfficeServicePageFr() {
                   <li key={text} className="flex gap-3">
                     <Check
                       aria-hidden="true"
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                     />
                     <span>{text}</span>
                   </li>
@@ -643,7 +643,7 @@ export default function RegisteredOfficeServicePageFr() {
                     </p>
                     <a
                       href={EMAIL_HREF}
-                      className="btn-ghost mt-6 inline-flex items-center gap-2"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 mt-6 inline-flex items-center gap-2"
                     >
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       <span>Discuter d’un changement d’adresse</span>
@@ -684,7 +684,7 @@ export default function RegisteredOfficeServicePageFr() {
                     </p>
                     <Link
                       href="/fr/services/uk-company-formation-for-non-residents"
-                      className="btn-ghost mt-6 inline-flex items-center gap-2"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 mt-6 inline-flex items-center gap-2"
                     >
                       <span>Voir les forfaits de création</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -894,7 +894,7 @@ export default function RegisteredOfficeServicePageFr() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/fr/services/uk-company-formation-for-non-residents"
-                  className="btn-gold inline-flex items-center justify-center gap-2"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
                 >
                   <span>Comparer les forfaits de création</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -903,7 +903,7 @@ export default function RegisteredOfficeServicePageFr() {
                   href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center gap-2"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Demander quelle formule choisir</span>

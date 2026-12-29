@@ -19,6 +19,7 @@ import {
   Star,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { BrandIcon, Heading, Section, SectionHeader, Text } from "@/components/ds";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import {
@@ -482,6 +483,16 @@ export default function CompanyDissolutionClient() {
       <main>
         {/* Hero */}
         <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            includeSchema={false}
+            className="mb-6"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/#services" },
+              { label: "Company Dissolution" },
+            ]}
+          />
           <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
             <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pt-2">
               <div className="flex flex-col gap-gutter-sm">
@@ -514,9 +525,7 @@ export default function CompanyDissolutionClient() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold">
-                      <Check strokeWidth={2.25} className="size-3.5" />
-                    </span>
+                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -765,7 +774,7 @@ export default function CompanyDissolutionClient() {
                 <li className="flex items-start gap-2.5">
                   <Check
                     strokeWidth={2}
-                    className="mt-0.5 size-4 shrink-0 text-gold"
+                    className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
                     <strong className="font-label text-foreground">
@@ -777,7 +786,7 @@ export default function CompanyDissolutionClient() {
                 <li className="flex items-start gap-2.5">
                   <Check
                     strokeWidth={2}
-                    className="mt-0.5 size-4 shrink-0 text-gold"
+                    className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
                     <strong className="font-label text-foreground">
@@ -789,7 +798,7 @@ export default function CompanyDissolutionClient() {
                 <li className="flex items-start gap-2.5">
                   <Check
                     strokeWidth={2}
-                    className="mt-0.5 size-4 shrink-0 text-gold"
+                    className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
                     <strong className="font-label text-foreground">
@@ -801,7 +810,7 @@ export default function CompanyDissolutionClient() {
                 <li className="flex items-start gap-2.5">
                   <Check
                     strokeWidth={2}
-                    className="mt-0.5 size-4 shrink-0 text-gold"
+                    className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
                     <strong className="font-label text-foreground">
@@ -1196,7 +1205,7 @@ export default function CompanyDissolutionClient() {
                       >
                         <Check
                           strokeWidth={2}
-                          className="mt-0.5 size-4 shrink-0 text-gold"
+                          className="mt-0.5 size-4 shrink-0 text-primary"
                         />
                         <span>{feat}</span>
                       </li>
@@ -1430,21 +1439,32 @@ export default function CompanyDissolutionClient() {
 
         {/* FAQ */}
         <Section id="faq" surface="ivory" divider>
-          <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
-            <div className="flex flex-col gap-gutter-sm">
-              <span className="eyebrow">Questions</span>
-              <Heading as="h2" variant="headline-lg">
-                Dissolving a company: your questions answered.
-              </Heading>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <Heading as="h2" variant="headline-lg">
+                  Dissolving a company: your questions answered.
+                </Heading>
+              </div>
+              <Accordion type="single" collapsible defaultValue="diss-faq-0">
+                {DISSOLUTION_FAQS.map((faq, i) => (
+                  <AccordionItem key={faq.q} value={`diss-faq-${i}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
-            <Accordion type="single" collapsible defaultValue="diss-faq-0">
-              {DISSOLUTION_FAQS.map((faq, i) => (
-                <AccordionItem key={faq.q} value={`diss-faq-${i}`}>
-                  <AccordionTrigger>{faq.q}</AccordionTrigger>
-                  <AccordionContent>{faq.a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={WA_CLOSE} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Ask your question</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+            </div>
           </div>
         </Section>
 

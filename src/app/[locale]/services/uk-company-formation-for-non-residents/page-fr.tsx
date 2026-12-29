@@ -447,7 +447,7 @@ function OfficialNameSearch() {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="btn-gold inline-flex items-center justify-center gap-2"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
         >
           <span>Rechercher sur Companies House</span>
           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -568,7 +568,7 @@ export default function NonResidentsFormationPageFr() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#pricing"
-                  className="btn-gold inline-flex items-center justify-center gap-2"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
                 >
                   <span>Comparer les Forfaits</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -577,7 +577,7 @@ export default function NonResidentsFormationPageFr() {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center gap-2"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
                 >
                   <span>Parler à un Conseiller</span>
                 </a>
@@ -669,7 +669,7 @@ export default function NonResidentsFormationPageFr() {
                 <ul className="mb-6 mt-5 flex-1 space-y-3 border-t border-border pt-5">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex gap-2 text-sm leading-relaxed">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -680,7 +680,7 @@ export default function NonResidentsFormationPageFr() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${
-                    pkg.featured ? "btn-gold" : "btn-ghost"
+                    pkg.featured ? "inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" : "inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10"
                   } inline-flex w-full items-center justify-center gap-2`}
                 >
                   <span>{pkg.cta}</span>
@@ -781,7 +781,7 @@ export default function NonResidentsFormationPageFr() {
             {REQUIREMENTS.map(([title, body]) => (
               <div key={title} className="border-t border-border py-4">
                 <dt className="flex gap-2 text-sm font-semibold text-foreground">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{title}</span>
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</dd>
@@ -841,7 +841,7 @@ export default function NonResidentsFormationPageFr() {
             sous réserve d’un dossier complet et du délai de traitement de Companies House. Ce délai
             n’est pas garanti.
           </p>
-          <a href="#pricing" className="btn-gold inline-flex items-center justify-center gap-2">
+          <a href="#pricing" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2">
             <span>Démarrer l’Immatriculation de Votre Société UK</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
@@ -935,7 +935,7 @@ export default function NonResidentsFormationPageFr() {
             href={WHATSAPP_BANKING}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-ghost inline-flex items-center justify-center gap-2"
+            className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
           >
             <span>Demander des Informations sur l’Assistance Bancaire</span>
           </a>
@@ -975,7 +975,7 @@ export default function NonResidentsFormationPageFr() {
               </p>
               <Link
                 href="/fr/services/companies-house-identity-verification"
-                className="btn-ghost inline-flex w-full items-center justify-center gap-2"
+                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex w-full items-center justify-center gap-2"
               >
                 <span>Assistance Code Personnel — 74 £</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1049,7 +1049,7 @@ export default function NonResidentsFormationPageFr() {
               </p>
             </div>
             <div className="flex flex-col gap-3">
-              <a href="#pricing" className="btn-gold inline-flex items-center justify-center gap-2">
+              <a href="#pricing" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2">
                 <span>Comparer les Forfaits</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
@@ -1057,7 +1057,7 @@ export default function NonResidentsFormationPageFr() {
                 href={WHATSAPP_CONTACT}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost inline-flex items-center justify-center gap-2"
+                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
               >
                 <span>Parler à un Conseiller</span>
               </a>

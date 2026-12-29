@@ -299,7 +299,7 @@ function PartnerForm() {
         <textarea name="message" rows={4} maxLength={1000} className={field} />
       </label>
       <div className="sm:col-span-2">
-        <button type="submit" disabled={status === 'loading'} className="btn-gold w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed">
+        <button type="submit" disabled={status === 'loading'} className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed">
           {status === 'loading' ? 'Envoi...' : 'Soumettre la demande de partenariat'}
         </button>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
@@ -328,8 +328,8 @@ export default function PartnersFr() {
               Élargissez les services britanniques que vous pouvez offrir à vos clients grâce à la création d'entreprise, les adresses, la conformité, la préparation bancaire et le soutien comptable. Que vous présentiez un seul client de temps en temps ou que vous gériez un volume international récurrent, nous pouvons construire une structure de partenariat adaptée à votre entreprise.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#apply" className="btn-gold w-full sm:w-auto">Devenir Partenaire</a>
-              <a href={B2B_WA} target="_blank" rel="noreferrer" className="btn-ghost w-full sm:w-auto">Discuter d'un Accord B2B</a>
+              <a href="#apply" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto">Devenir Partenaire</a>
+              <a href={B2B_WA} target="_blank" rel="noreferrer" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 w-full sm:w-auto">Discuter d'un Accord B2B</a>
             </div>
           </div>
         </section>
@@ -470,8 +470,8 @@ export default function PartnersFr() {
               Commencez avec un seul cas ou construisez un partenariat international à long terme avec Seven Oak Prestige.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="#apply" className="btn-gold w-full sm:w-auto">Devenir Partenaire Seven Oak</a>
-              <a href={B2B_WA} target="_blank" rel="noreferrer" className="btn-ghost w-full sm:w-auto">Parler avec Notre Équipe Partenariat</a>
+              <a href="#apply" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto">Devenir Partenaire Seven Oak</a>
+              <a href={B2B_WA} target="_blank" rel="noreferrer" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 w-full sm:w-auto">Parler avec Notre Équipe Partenariat</a>
             </div>
           </div>
         </section>

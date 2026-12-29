@@ -156,7 +156,7 @@ function ServiceOrderActions() {
           href={STRIPE_CHECKOUT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-gold inline-flex items-center justify-center gap-2.5"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5"
         >
           <CreditCard className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Order Director Service Address — £35/year</span>
@@ -165,14 +165,14 @@ function ServiceOrderActions() {
           href={WHATSAPP_HREF}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-ghost inline-flex items-center justify-center gap-2"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Ask on WhatsApp</span>
         </a>
         <a
           href={EMAIL_HREF}
-          className="btn-ghost inline-flex items-center justify-center gap-2"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
         >
           <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Contact by email</span>
@@ -481,7 +481,7 @@ export default function DirectorServiceAddressPageEn() {
                     <article key={item.title} className="flex gap-4 py-5">
                       <Check
                         aria-hidden="true"
-                        className="mt-1 h-5 w-5 shrink-0 text-gold"
+                        className="mt-1 h-5 w-5 shrink-0 text-primary"
                       />
                       <div>
                         <h4 className="font-semibold text-foreground">{item.title}</h4>

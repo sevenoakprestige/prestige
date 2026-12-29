@@ -504,11 +504,11 @@ export default function AccountingPageFr() {
                 <a
                   href="#start"
                   onClick={() => handleStartCta("Not sure yet")}
-                  className="btn-gold text-center"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-center"
                 >
                   Commencer — Dès £699/an →
                 </a>
-                <a href="#how" className="btn-ghost text-center">
+                <a href="#how" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 text-center">
                   Voir comment ça marche
                 </a>
               </div>
@@ -689,7 +689,7 @@ export default function AccountingPageFr() {
                   href="#start"
                   onClick={() => handleStartCta(pkg.dataPackage)}
                   className={`${
-                    pkg.featured ? "btn-gold" : "btn-ghost"
+                    pkg.featured ? "inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" : "inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10"
                   } w-full text-center`}
                 >
                   {pkg.cta}
@@ -772,7 +772,7 @@ export default function AccountingPageFr() {
               <a
                 href="#start"
                 onClick={() => handleStartCta("Help me choose")}
-                className="btn-gold w-full sm:w-auto text-center"
+                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto text-center"
               >
                 Demander à notre équipe →
               </a>
@@ -887,7 +887,7 @@ export default function AccountingPageFr() {
                 et contrôles AML/KYC ont lieu avant le début des travaux.
               </p>
               <div className="mt-8">
-                <a href="#packages" className="btn-gold text-center">
+                <a href="#packages" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-center">
                   Choisir votre forfait →
                 </a>
               </div>
@@ -1203,7 +1203,7 @@ export default function AccountingPageFr() {
                 id="email-send"
                 type="button"
                 onClick={handleSendEmail}
-                className="btn-gold mt-1 w-full cursor-pointer text-center"
+                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-1 w-full cursor-pointer text-center"
               >
                 Envoyer ma demande par e-mail →
               </button>
@@ -1235,14 +1235,14 @@ export default function AccountingPageFr() {
               <a
                 href="#start"
                 onClick={() => handleStartCta("Not sure yet")}
-                className="btn-gold text-center"
+                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 text-center"
               >
                 Commencer →
               </a>
               <a
                 href="#start"
                 onClick={() => handleStartCta("Not sure yet")}
-                className="btn-ghost text-center"
+                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 text-center"
               >
                 Poser une question →
               </a>

@@ -216,6 +216,58 @@ export default function Navbar() {
             ? "Radiation volontaire DS01 tout compris pour 199 £."
             : "Voluntary strike-off (DS01) for £199 all-in, fee included.",
         },
+        {
+          name: isFr ? "Confirmation Statement" : "Confirmation Statement",
+          href: `${prefix}/services/confirmation-statement`,
+          image: "/assets/accounting-hero-640.webp",
+          description: isFr
+            ? "Dépôt annuel CS01 auprès de Companies House pour 100 £."
+            : "Companies House CS01 filing for £100, £50 fee included.",
+        },
+        {
+          name: isFr ? "Création LLP" : "LLP Formation",
+          href: `${prefix}/services/llp-formation`,
+          image: "/assets/nr-hero-skyline-640.webp",
+          description: isFr
+            ? "Créez une société LLP britannique dès 199 £, frais inclus."
+            : "Register a UK LLP from £199, £100 fee included, no VAT.",
+        },
+        {
+          name: isFr ? "Filiale britannique" : "UK Subsidiary Formation",
+          href: `${prefix}/services/uk-subsidiary-formation`,
+          image: "/assets/institution-640.webp",
+          description: isFr
+            ? "Créez une filiale UK détenue à 100 % par votre société étrangère."
+            : "Wholly-owned UK subsidiary package for £599, address included.",
+        },
+        {
+          name: isFr ? "Changement de nom" : "Company Name Change",
+          href: `${prefix}/services/company-name-change`,
+          image: "/assets/documents-640.webp",
+          description: isFr
+            ? "Changez le nom de votre UK Ltd pour 100 £ tout compris."
+            : "Change your UK Ltd name (NM01) for £100, fee included.",
+        },
+        {
+          name: isFr
+            ? "TVA & EORI (sociétés étrangères)"
+            : "UK VAT & EORI (Overseas)",
+          href: `${prefix}/services/uk-vat-eori-overseas-companies`,
+          image: "/assets/mail-handling-640.webp",
+          description: isFr
+            ? "TVA et EORI UK pour entreprises étrangères, sans société UK."
+            : "UK VAT & GB EORI for overseas sellers — no UK company needed.",
+        },
+        {
+          name: isFr
+            ? "Codes tarifaires (HS)"
+            : "Commodity Code Classification",
+          href: `${prefix}/services/commodity-code-classification`,
+          image: "/assets/case-study-640.webp",
+          description: isFr
+            ? "Classification douanière UK avec rapport écrit dès 79 £."
+            : "UK customs tariff codes with written report from £79.",
+        },
       ],
     },
   ];
@@ -677,12 +729,12 @@ export default function Navbar() {
                         className={cn(
                           "pointer-events-none invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
                           link.name === t.nav.services
-                            ? "w-[980px]"
+                            ? "w-[980px] max-w-[calc(100vw-2rem)]"
                             : link.name === t.nav.blogs
-                            ? "w-[700px]"
+                            ? "w-[700px] max-w-[calc(100vw-2rem)]"
                             : link.name === t.nav.resources
-                            ? "w-[620px]"
-                            : "w-[340px]"
+                            ? "w-[620px] max-w-[calc(100vw-2rem)]"
+                            : "w-[340px] max-w-[calc(100vw-2rem)]"
                         )}
                       >
                         <div

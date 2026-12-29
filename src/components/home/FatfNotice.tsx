@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircle, ChevronDown } from "lucide-react";
+import { AlertCircle, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FATF_LIST } from "./home-data";
@@ -24,56 +24,74 @@ export function FatfNotice({
 
   return (
     <Alert
-      variant={warn ? "destructive" : "gold"}
-      className={cn("p-gutter-md", className)}
+      variant={warn ? "destructive" : "default"}
+      className={cn(
+        "p-gutter-md",
+        !warn && "border-primary/25 bg-secondary/40",
+        className
+      )}
     >
-      <AlertCircle strokeWidth={1.75} />
+      <AlertCircle
+        strokeWidth={1.75}
+        className={cn(!warn && "text-primary")}
+      />
       <AlertDescription className="flex-1 text-foreground">
-        <div className="flex flex-wrap items-center gap-gutter-xs">
-          <span>
+        <div className="space-y-2.5">
+          <p className="font-body text-body-sm leading-relaxed text-foreground">
+            <strong className="font-semibold text-foreground">
+              LLP eligibility notice:
+            </strong>{" "}
             LLPs are not available if any member is a national or resident of a
-            FATF-listed country.
-          </span>
-          <Button
-            type="button"
-            size="sm"
-            onClick={onSwitchToLtd}
-          >
-            Choose LTD instead
-          </Button>
-          <span className="text-muted-foreground">
-            Open to founders from every country, subject to KYC.
-          </span>
+            FATF-listed country.{" "}
+            <span className="text-muted-foreground">
+              LTD is open to founders from every country, subject to KYC.
+            </span>
+          </p>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button
+              type="button"
+              size="sm"
+              onClick={onSwitchToLtd}
+              className="w-full justify-center sm:w-auto"
+            >
+              Choose LTD instead
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-expanded={open}
+              className="h-auto min-h-9 w-full max-w-full justify-between whitespace-normal bg-card py-2 text-left sm:w-auto sm:justify-center"
+            >
+              <span className="leading-snug">
+                See the FATF list{" "}
+                <span className="font-normal text-muted-foreground">
+                  (updated {FATF_LIST.updated})
+                </span>
+              </span>
+              <ChevronDown
+                strokeWidth={1.75}
+                className={cn(
+                  "!size-4 shrink-0 text-primary transition-transform duration-state-change",
+                  open && "rotate-180"
+                )}
+              />
+            </Button>
+          </div>
         </div>
 
-        <Button
-          type="button"
-          variant="link"
-          size="sm"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          className="mt-2"
-        >
-          <span>See the FATF list (updated {FATF_LIST.updated})</span>
-          <ChevronDown
-            strokeWidth={1.75}
-            className={cn(
-              "!size-4 text-gold transition-transform duration-state-change",
-              open && "rotate-180"
-            )}
-          />
-        </Button>
-
         {open && (
-          <div className="mt-gutter-sm space-y-1.5 border-t border-border/70 pt-gutter-sm font-body text-body-sm text-foreground">
+          <div className="mt-3 space-y-2 rounded-lg border border-border bg-card p-3.5 font-body text-body-sm text-foreground">
             <p>
-              <strong className="font-label text-primary">
+              <strong className="font-semibold text-primary">
                 Black list (call for action):
               </strong>{" "}
               {FATF_LIST.blackList}.
             </p>
             <p>
-              <strong className="font-label text-primary">
+              <strong className="font-semibold text-primary">
                 Grey list (increased monitoring):
               </strong>{" "}
               {FATF_LIST.greyList}.
@@ -81,6 +99,15 @@ export function FatfNotice({
             <p className="text-label-sm text-muted-foreground">
               {FATF_LIST.note}
             </p>
+            <a
+              href="https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 pt-0.5 font-label text-label-sm text-primary underline-offset-4 hover:underline"
+            >
+              <span>View official FATF list</span>
+              <ArrowUpRight strokeWidth={1.75} className="size-3.5" />
+            </a>
           </div>
         )}
       </AlertDescription>

@@ -7,6 +7,7 @@ import {
     KeyFactsStrip,
     ReviewsSection,
 } from '@/components/home/ReviewsAndFactsSection';
+import { RelatedGuidesSection } from '@/components/home/RelatedGuidesSection';
 import { PackagesSection } from '@/components/home/PackagesSection';
 import { OakConfiguratorSection } from '@/components/home/OakConfiguratorSection';
 import { GuidedOrderFlow } from '@/components/home/GuidedOrderFlow';
@@ -29,18 +30,10 @@ import {
     type PlanId,
 } from '@/components/home/home-data';
 
-interface CompaniesHouseItem {
-    title?: string;
-    company_status?: string;
-}
-
-const normalizeName = (s: string) =>
-    s
-        .toUpperCase()
-        .replace(/\bLIMITED\b/g, 'LTD')
-        .replace(/[^A-Z0-9 ]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+import {
+    evaluateCompanyNameCheck,
+    type CompaniesHouseSearchItem,
+} from '@/lib/company-name-match';
 
 function scrollToId(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -90,28 +83,21 @@ export default function Home() {
                 const ctl = new AbortController();
                 const timer = setTimeout(() => ctl.abort(), 8000);
                 const res = await fetch(
-                    `/api/check-company?name=${encodeURIComponent(query)}`,
+                    `/api/check-company?name=${encodeURIComponent(query)}&restrictions=active-companies`,
                     { signal: ctl.signal }
                 );
                 clearTimeout(timer);
                 if (!res.ok) throw new Error('bad status');
-                const data = (await res.json()) as { items?: CompaniesHouseItem[] };
+                const data = (await res.json()) as { items?: CompaniesHouseSearchItem[] };
                 if (my !== seq.current) return;
-                const items = data.items ?? [];
-                const target = normalizeName(query);
-                const exact = items.find(
-                    (i) => i.title && normalizeName(i.title) === target
-                );
-                if (exact?.title) {
-                    setNameCheck({ status: 'taken', query, matchName: exact.title });
+                const check = evaluateCompanyNameCheck(query, data.items ?? []);
+                if (check.taken && check.matchName) {
+                    setNameCheck({ status: 'taken', query, matchName: check.matchName });
                 } else {
                     setNameCheck({
                         status: 'clear',
                         query,
-                        similar: items
-                            .map((i) => i.title)
-                            .filter((t): t is string => Boolean(t))
-                            .slice(0, 4),
+                        similar: check.similar,
                     });
                 }
             } catch {
@@ -183,6 +169,7 @@ export default function Home() {
             <InternationalSection />
             <AccountingSection />
             <FaqSection />
+            <RelatedGuidesSection surface="ivory" divider />
             <EnquirySection
                 defaultPackage={`${selectedPlan} — £${FORMATION_PACKAGES[selectedPlan].price}`}
             />

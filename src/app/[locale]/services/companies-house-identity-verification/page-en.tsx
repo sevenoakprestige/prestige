@@ -778,9 +778,7 @@ export default function CompaniesHouseVerificationPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold">
-                      <Check strokeWidth={2.25} className="size-3.5" />
-                    </span>
+                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}

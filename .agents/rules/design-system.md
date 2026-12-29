@@ -14,3 +14,4 @@ When creating or modifying any page or UI component in this repository, you MUST
    - Icons: `lucide-react` (`strokeWidth={1.75}`), never raw emojis or Unicode pseudo-icons.
 3. **Keep `tailwind-merge` safe:** Register any new custom `fontSize`, `fontFamily`, `spacing`, `duration`, or `ease` token added to `tailwind.config.ts` inside `src/lib/utils.ts` (`extendTailwindMerge`) so semantic color/text utilities are never stripped.
 4. **Keep `src/app/globals.css` pure:** Never reintroduce legacy CSS variables, old `.section-dark` / `.section-parchment` classes, or separate markdown design specs.
+5. **Primary Button Restraint:** Reserve the primary-colored `<Button>` (default Forest Green variant) **only** for focal CTAs where you want to direct the user's attention. Use `variant="outline"`, `variant="ghost"`, or neutral styling for all other buttons and secondary actions.

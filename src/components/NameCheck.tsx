@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import {
+  evaluateCompanyNameCheck,
+  isActiveCompanyStatus,
+  type CompaniesHouseSearchItem,
+} from "@/lib/company-name-match";
 
 const COPY = {
   en: {
@@ -54,18 +59,21 @@ export function NameCheck({ lang = "en" }: { lang?: "en" | "fr" }) {
     setStatus("loading");
     setError(null);
     try {
-      const res = await fetch(`/api/check-company?name=${encodeURIComponent(name.trim())}`);
+      const query = name.trim();
+      const res = await fetch(
+        `/api/check-company?name=${encodeURIComponent(query)}&restrictions=active-companies`
+      );
       if (!res.ok) throw new Error(t.error);
       const data = await res.json();
-      const items = data.items || [];
-      const exact = items.some(
-        (i: { title?: string }) =>
-          i.title?.toLowerCase().trim() === name.toLowerCase().trim()
+      const items = (data.items || []) as CompaniesHouseSearchItem[];
+      const check = evaluateCompanyNameCheck(query, items);
+      const activeItems = items.filter(
+        (i) => i.title && isActiveCompanyStatus(i.company_status)
       );
       setResult({
-        taken: exact,
-        query: name.trim(),
-        matches: items.slice(0, 5).map((i: { title?: string; company_number?: string; company_status?: string }) => ({
+        taken: check.taken,
+        query,
+        matches: activeItems.slice(0, 5).map((i) => ({
           name: i.title || "",
           number: i.company_number || "",
           meta: i.company_status || "",

@@ -92,6 +92,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.90,
             lastModified: now,
         }),
+        ...entry('/services/uk-subsidiary-formation', {
+            frPath: '/fr/services/uk-subsidiary-formation',
+            changeFrequency: 'weekly',
+            priority: 0.90,
+            lastModified: now,
+        }),
+        ...entry('/services/llp-formation', {
+            frPath: '/fr/services/llp-formation',
+            changeFrequency: 'weekly',
+            priority: 0.85,
+            lastModified: now,
+        }),
     ];
 
     // ── COMPLIANCE & REGISTRATION SERVICES ──
@@ -106,6 +118,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             frPath: '/fr/services/eori-registration-uk',
             changeFrequency: 'weekly',
             priority: 0.90,
+            lastModified: now,
+        }),
+        ...entry('/services/uk-vat-eori-overseas-companies', {
+            frPath: '/fr/services/uk-vat-eori-overseas-companies',
+            changeFrequency: 'weekly',
+            priority: 0.90,
+            lastModified: now,
+        }),
+        ...entry('/services/commodity-code-classification', {
+            frPath: '/fr/services/commodity-code-classification',
+            changeFrequency: 'weekly',
+            priority: 0.85,
+            lastModified: now,
+        }),
+        ...entry('/services/company-name-change', {
+            frPath: '/fr/services/company-name-change',
+            changeFrequency: 'weekly',
+            priority: 0.85,
+            lastModified: now,
+        }),
+        ...entry('/services/confirmation-statement', {
+            frPath: '/fr/services/confirmation-statement',
+            changeFrequency: 'weekly',
+            priority: 0.85,
+            lastModified: now,
+        }),
+        ...entry('/services/company-dissolution', {
+            frPath: '/fr/services/company-dissolution',
+            changeFrequency: 'weekly',
+            priority: 0.85,
             lastModified: now,
         }),
         ...entry('/services/companies-house-identity-verification', {

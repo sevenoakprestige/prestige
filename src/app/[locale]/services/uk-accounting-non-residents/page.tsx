@@ -14,11 +14,11 @@ export async function generateMetadata({
 
   const title = isFr
     ? "Comptabilité de Société UK Limited pour Non-Résidents | Seven Oak Prestige"
-    : "UK Limited Company Accounting for Non-Residents | Seven Oak Prestige";
+    : "UK Accounting for Non-Residents | From £699/year";
 
   const description = isFr
     ? "Comptabilité de société UK Limited pour dirigeants non-résidents. Comptes annuels, CT600, confirmation statements et tenue de livres mensuelle. Comparez nos forfaits à prix fixe dès £699/an."
-    : "UK limited company accounting for non-resident directors. Annual accounts, CT600, confirmation statements and monthly bookkeeping. Compare fixed-price packages from £699/year.";
+    : "UK limited company accounting for non-residents from £699/year. Annual accounts, CT600, Confirmation Statement and monthly bookkeeping support.";
 
   return {
     title,

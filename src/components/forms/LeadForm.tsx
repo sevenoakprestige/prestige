@@ -1,149 +1,222 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { FaSpinner, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import React, { useState } from "react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { Heading, Text } from "@/components/ds";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FormField } from "@/components/ui/form-field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 interface LeadFormProps {
-    source: string;
-    title?: string;
-    buttonText?: string;
-    children?: React.ReactNode;
-    lang?: 'en' | 'fr';
+  source: string;
+  title?: string;
+  buttonText?: string;
+  children?: React.ReactNode;
+  lang?: "en" | "fr";
 }
 
-export default function LeadForm({ source, title, buttonText, lang = 'en', children }: LeadFormProps) {
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-    const [errorMessage, setErrorMessage] = useState('');
+export default function LeadForm({
+  source,
+  title,
+  buttonText,
+  lang = "en",
+  children,
+}: LeadFormProps) {
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-    const isFr = lang === 'fr';
-    const defaultTitle = isFr ? "Contactez-nous" : "Get in touch";
-    const defaultBtnText = isFr ? "Envoyer" : "Submit Request";
+  const isFr = lang === "fr";
+  const defaultTitle = isFr ? "Contactez-nous" : "Get in touch";
+  const defaultBtnText = isFr ? "Envoyer" : "Submit Request";
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setStatus('loading');
-        
-        const formData = new FormData(e.currentTarget);
-        // Gather all fields dynamically
-        const data: Record<string, string> = { source, lang };
-        formData.forEach((value, key) => {
-            data[key] = value.toString();
-        });
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("loading");
 
-        try {
-            const res = await fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            });
+    const formData = new FormData(e.currentTarget);
+    const data: Record<string, string> = { source, lang };
+    formData.forEach((value, key) => {
+      data[key] = value.toString();
+    });
 
-            const result = await res.json();
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-            if (res.ok && result.success) {
-                setStatus('success');
-            } else {
-                throw new Error(result.error || (isFr ? "Échec de l'envoi du formulaire" : 'Failed to submit form'));
-            }
-        } catch (error: any) {
-            console.error('Submission error:', error);
-            setErrorMessage(error.message || (isFr ? "Une erreur s'est produite. Veuillez réessayer." : 'Something went wrong. Please try again.'));
-            setStatus('error');
-        }
-    };
+      const result = await res.json();
 
-    if (status === 'success') {
-        return (
-            <div className="bg-white rounded-xl shadow-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4">
-                <FaCheckCircle className="text-5xl text-green-500" />
-                <h3 className="text-2xl font-display font-bold text-gray-900">{isFr ? "Merci !" : "Thank You!"}</h3>
-                <p className="text-gray-600">
-                    {isFr 
-                        ? "Nous avons bien reçu votre demande. Un membre de notre équipe vous contactera sous peu."
-                        : "We have successfully received your request. A member of our team will contact you shortly."}
-                </p>
-            </div>
+      if (res.ok && result.success) {
+        setStatus("success");
+      } else {
+        throw new Error(
+          result.error ||
+            (isFr ? "Échec de l'envoi du formulaire" : "Failed to submit form")
         );
+      }
+    } catch (error: unknown) {
+      const msg =
+        error instanceof Error
+          ? error.message
+          : isFr
+          ? "Une erreur s'est produite. Veuillez réessayer."
+          : "Something went wrong. Please try again.";
+      setErrorMessage(msg);
+      setStatus("error");
     }
+  };
 
+  if (status === "success") {
     return (
-        <div className="bg-white rounded-xl shadow-2xl p-6 sm:p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">{title || defaultTitle}</h3>
-            
-            {status === 'error' && (
-                <div className="mb-6 flex items-center gap-2 rounded-md bg-red-50 p-4 text-sm text-red-600 border border-red-200">
-                    <FaExclamationCircle className="shrink-0" />
-                    <p>{errorMessage}</p>
-                </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                    <input 
-                        type="text" 
-                        name="fullName"
-                        required
-                        placeholder={isFr ? "Nom complet *" : "Full name *"} 
-                        className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#001328] focus:border-transparent text-gray-900 placeholder-gray-500"
-                    />
-                </div>
-                <div>
-                    <input 
-                        type="email" 
-                        name="email"
-                        required
-                        placeholder={isFr ? "Adresse e-mail *" : "Email address *"} 
-                        className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#001328] focus:border-transparent text-gray-900 placeholder-gray-500"
-                    />
-                </div>
-                <div className="flex border border-gray-300 rounded-md focus-within:ring-2 focus-within:ring-[#001328] focus-within:border-transparent bg-white">
-                    <div className="flex items-center px-3 border-r border-gray-300 bg-gray-50 text-gray-700 rounded-l-md">
-                        <span className="text-sm">{isFr ? "Téléphone" : "Phone"}</span>
-                    </div>
-                    <input 
-                        type="tel" 
-                        name="phone"
-                        placeholder={isFr ? "WhatsApp / Téléphone (facultatif)" : "WhatsApp / Phone (optional)"} 
-                        className="w-full px-4 py-3 rounded-r-md focus:outline-none bg-white text-gray-900 placeholder-gray-500"
-                    />
-                </div>
-                <div>
-                    <input 
-                        type="text" 
-                        name="companyName"
-                        placeholder={isFr ? "Nom de la société (facultatif)" : "Company Name (optional)"} 
-                        className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#001328] focus:border-transparent text-gray-900 placeholder-gray-500"
-                    />
-                </div>
-                <div>
-                    <textarea 
-                        name="message"
-                        rows={3}
-                        placeholder={isFr ? "Comment pouvons-nous vous aider ? (facultatif)" : "How can we help you? (optional)"} 
-                        className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#001328] focus:border-transparent text-gray-900 placeholder-gray-500 resize-none"
-                    />
-                </div>
-                
-                {children}
-
-                <p className="text-xs text-gray-500 pt-2">
-                    {isFr 
-                        ? "En soumettant ce formulaire, vous acceptez notre politique de confidentialité et nos conditions de service."
-                        : "By submitting this form, you agree to our privacy policy and terms of service."}
-                </p>
-
-                <button 
-                    type="submit" 
-                    disabled={status === 'loading'}
-                    className="w-full bg-[#001328] text-white font-semibold py-4 px-6 rounded-md hover:bg-black transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#001328] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
-                >
-                    {status === 'loading' ? (
-                        <>
-                            <FaSpinner className="animate-spin" />
-                            {isFr ? "Envoi..." : "Sending..."}
-                        </>
-                    ) : (buttonText || defaultBtnText)}
-                </button>
-            </form>
-        </div>
+      <Card>
+        <CardContent className="flex flex-col items-center justify-center gap-gutter-sm py-12 text-center">
+          <CheckCircle2
+            strokeWidth={1.75}
+            className="size-10 text-primary"
+            aria-hidden="true"
+          />
+          <Heading as="h3" variant="headline-sm">
+            {isFr ? "Merci !" : "Thank You!"}
+          </Heading>
+          <Text variant="body-sm" muted className="max-w-md">
+            {isFr
+              ? "Nous avons bien reçu votre demande. Un membre de notre équipe vous contactera sous peu."
+              : "We have successfully received your request. A member of our team will contact you shortly."}
+          </Text>
+        </CardContent>
+      </Card>
     );
+  }
+
+  return (
+    <Card>
+      <CardHeader className="gap-gutter-xs">
+        <CardTitle className="font-headline text-headline-sm">
+          {title || defaultTitle}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-gutter-md">
+        {status === "error" && (
+          <Alert variant="destructive">
+            <AlertCircle className="size-4" />
+            <AlertTitle>{isFr ? "Erreur" : "Submission failed"}</AlertTitle>
+            <AlertDescription>{errorMessage}</AlertDescription>
+          </Alert>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
+          <FormField
+            id="lead-fullName"
+            label={isFr ? "Nom complet *" : "Full name *"}
+          >
+            <Input
+              id="lead-fullName"
+              type="text"
+              name="fullName"
+              required
+              placeholder={isFr ? "Nom complet" : "Your full name"}
+            />
+          </FormField>
+
+          <FormField
+            id="lead-email"
+            label={isFr ? "Adresse e-mail *" : "Email address *"}
+          >
+            <Input
+              id="lead-email"
+              type="email"
+              name="email"
+              required
+              placeholder={isFr ? "vous@societe.com" : "you@company.com"}
+            />
+          </FormField>
+
+          <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+            <FormField
+              id="lead-phone"
+              label={
+                isFr
+                  ? "WhatsApp / Téléphone (facultatif)"
+                  : "WhatsApp / Phone (optional)"
+              }
+            >
+              <Input
+                id="lead-phone"
+                type="tel"
+                name="phone"
+                placeholder="+44 7447 488755"
+              />
+            </FormField>
+
+            <FormField
+              id="lead-companyName"
+              label={
+                isFr
+                  ? "Nom de la société (facultatif)"
+                  : "Company name (optional)"
+              }
+            >
+              <Input
+                id="lead-companyName"
+                type="text"
+                name="companyName"
+                placeholder={isFr ? "Votre société" : "Your company"}
+              />
+            </FormField>
+          </div>
+
+          <FormField
+            id="lead-message"
+            label={
+              isFr
+                ? "Comment pouvons-nous vous aider ? (facultatif)"
+                : "How can we help you? (optional)"
+            }
+          >
+            <Textarea
+              id="lead-message"
+              name="message"
+              rows={4}
+              placeholder={
+                isFr
+                  ? "Décrivez brièvement votre projet ou votre question..."
+                  : "Tell us briefly about your company or question..."
+              }
+            />
+          </FormField>
+
+          {children}
+
+          <Text variant="body-sm" muted>
+            {isFr
+              ? "En soumettant ce formulaire, vous acceptez notre politique de confidentialité et nos conditions de service."
+              : "By submitting this form, you agree to our privacy policy and terms of service."}
+          </Text>
+
+          <Button
+            type="submit"
+            size="lg"
+            disabled={status === "loading"}
+            className="w-full"
+          >
+            {status === "loading" ? (
+              <>
+                <Loader2 className="animate-spin" strokeWidth={1.75} />
+                <span>{isFr ? "Envoi..." : "Sending..."}</span>
+              </>
+            ) : (
+              <span>{buttonText || defaultBtnText}</span>
+            )}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
 }

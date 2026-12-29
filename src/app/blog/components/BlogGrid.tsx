@@ -1,430 +1,534 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import { Heading, Section, Text } from "@/components/ds";
+import { Button } from "@/components/ui/button";
 import {
-    FaCalendar,
-    FaArrowRight,
-    FaSearch,
-    FaArrowLeft,
-    FaTag,
-    FaClock,
-    FaTimes,
-    FaLayerGroup
-} from "react-icons/fa";
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 export type Post = {
-    _id: string;
-    title: string;
-    slug: string;
-    date: string;
-    excerpt: string;
-    tags?: string[];
-    keywords?: string[];
-    category?: string;
+  _id: string;
+  title: string;
+  slug: string;
+  date: string;
+  excerpt: string;
+  tags?: string[];
+  keywords?: string[];
+  category?: string;
+  imageUrl?: string | null;
 };
 
 export const DEFAULT_CATEGORIES = [
-    "Company Formation",
-    "Banking & Payments",
-    "Tax & Accounting",
-    "Compliance & Legal",
-    "Subsidiaries & Expansion",
-    "Guides en Français",
+  "Company Formation",
+  "Banking & Payments",
+  "Tax & Accounting",
+  "Compliance & Legal",
+  "Subsidiaries & Expansion",
+  "Guides en Français",
 ] as const;
 
-export const BLOG_CATEGORIES = [
-    "All",
-    ...DEFAULT_CATEGORIES,
-] as const;
+export const BLOG_CATEGORIES = ["All", ...DEFAULT_CATEGORIES] as const;
 
 export function getPostCategory(post: Post): string {
-    if (post.category && post.category.trim()) {
-        return post.category;
-    }
-    const title = (post.title || "").toLowerCase();
-    const slug = (post.slug || "").toLowerCase();
+  if (post.category && post.category.trim()) {
+    return post.category;
+  }
+  const title = (post.title || "").toLowerCase();
+  const slug = (post.slug || "").toLowerCase();
 
-    // 1. Guides en Français: French language titles / slugs
-    const frenchTerms = [
-        "en france", "depuis la france", "français", "francais", "sasu",
-        "fiscalité", "fiscalite", "société", "societe", "compte bancaire",
-        "angleterre", "dividendes", "tva uk", "adresse uk ltd", "prix et coûts",
-        "créer", "creer"
-    ];
-    if (frenchTerms.some(term => title.includes(term) || slug.includes(term))) {
-        return "Guides en Français";
-    }
+  const frenchTerms = [
+    "en france",
+    "depuis la france",
+    "français",
+    "francais",
+    "sasu",
+    "fiscalité",
+    "fiscalite",
+    "société",
+    "societe",
+    "compte bancaire",
+    "angleterre",
+    "dividendes",
+    "tva uk",
+    "adresse uk ltd",
+    "prix et coûts",
+    "créer",
+    "creer",
+  ];
+  if (frenchTerms.some((term) => title.includes(term) || slug.includes(term))) {
+    return "Guides en Français";
+  }
 
-    // 2. Banking & Payments: focused on bank accounts, EMI, payment processors
-    const bankingTerms = [
-        "bank", "banking", "wise", "stripe", "paypal", "revolut",
-        "payoneer", "payment provider", "payment gateway", "merchant account",
-        "airwallex", "emi", "fintech account", "tiktok shop"
-    ];
-    if (bankingTerms.some(term => title.includes(term) || slug.includes(term))) {
-        return "Banking & Payments";
-    }
+  const bankingTerms = [
+    "bank",
+    "banking",
+    "wise",
+    "stripe",
+    "paypal",
+    "revolut",
+    "payoneer",
+    "payment provider",
+    "payment gateway",
+    "merchant account",
+    "airwallex",
+    "emi",
+    "fintech account",
+    "tiktok shop",
+  ];
+  if (
+    bankingTerms.some((term) => title.includes(term) || slug.includes(term))
+  ) {
+    return "Banking & Payments";
+  }
 
-    // 3. Tax & Accounting: corporation tax, accounting, VAT, HMRC, UTR, tax treaties
-    const taxTerms = [
-        "tax", "corporation tax", "ct600", "vat", "accounting", "accountant",
-        "utr", "tin & crn", "tin, utr", "hmrc", "dtaa", "poem", "tax residence",
-        "tax residency", "double tax", "dormant"
-    ];
-    if (taxTerms.some(term => title.includes(term) || slug.includes(term))) {
-        return "Tax & Accounting";
-    }
+  const taxTerms = [
+    "tax",
+    "corporation tax",
+    "ct600",
+    "vat",
+    "accounting",
+    "accountant",
+    "utr",
+    "tin & crn",
+    "tin, utr",
+    "hmrc",
+    "dtaa",
+    "poem",
+    "tax residence",
+    "tax residency",
+    "double tax",
+    "dormant",
+  ];
+  if (taxTerms.some((term) => title.includes(term) || slug.includes(term))) {
+    return "Tax & Accounting";
+  }
 
-    // 4. Compliance & Legal: ID verification, strike off, closure, confirmation statement, PSC, apostille
-    const complianceTerms = [
-        "identity verification", "id verification", "companies house id",
-        "close a uk company", "strike-off", "strike off", "dissolution",
-        "closing a uk company", "confirmation statement", "psc register",
-        "authentication code", "apostille", "notarisation", "director duties",
-        "share capital", "sic code", "compliance"
-    ];
-    if (complianceTerms.some(term => title.includes(term) || slug.includes(term))) {
-        return "Compliance & Legal";
-    }
+  const complianceTerms = [
+    "identity verification",
+    "id verification",
+    "companies house id",
+    "close a uk company",
+    "strike-off",
+    "strike off",
+    "dissolution",
+    "closing a uk company",
+    "confirmation statement",
+    "psc register",
+    "authentication code",
+    "apostille",
+    "notarisation",
+    "director duties",
+    "share capital",
+    "sic code",
+    "compliance",
+  ];
+  if (
+    complianceTerms.some((term) => title.includes(term) || slug.includes(term))
+  ) {
+    return "Compliance & Legal";
+  }
 
-    // 5. Subsidiaries & Expansion: specific overseas corporate expansion / parent-sub / sponsor licence / FEMA
-    const expansionTerms = [
-        "subsidiary", "branch office", "sponsor licence", "expansion worker",
-        "fema & rbi", "fema", "overseas direct investment", "odi rules",
-        "pharma & medtech"
-    ];
-    if (expansionTerms.some(term => title.includes(term) || slug.includes(term))) {
-        return "Subsidiaries & Expansion";
-    }
+  const expansionTerms = [
+    "subsidiary",
+    "branch office",
+    "sponsor licence",
+    "expansion worker",
+    "fema & rbi",
+    "fema",
+    "overseas direct investment",
+    "odi rules",
+    "pharma & medtech",
+  ];
+  if (
+    expansionTerms.some((term) => title.includes(term) || slug.includes(term))
+  ) {
+    return "Subsidiaries & Expansion";
+  }
 
-    // 6. Company Formation (all incorporation, setup, cost, comparison, country guides)
-    return "Company Formation";
+  return "Company Formation";
 }
 
 function formatDate(dateStr: string) {
-    if (!dateStr) return "";
-    try {
-        const d = new Date(dateStr);
-        if (isNaN(d.getTime())) return dateStr;
-        return d.toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-        });
-    } catch {
-        return dateStr;
-    }
+  if (!dateStr) return "";
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  } catch {
+    return dateStr;
+  }
 }
 
 function getReadingTime(text?: string) {
-    if (!text) return 4;
-    const words = text.trim().split(/\s+/).length;
-    return Math.max(3, Math.min(8, Math.ceil(words / 35) + 2));
+  if (!text) return 4;
+  const words = text.trim().split(/\s+/).length;
+  return Math.max(3, Math.min(8, Math.ceil(words / 35) + 2));
 }
 
 export default function BlogGrid({ posts }: { posts: Post[] }) {
-    const [searchQuery, setSearchQuery] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-    // Dynamic list of categories from posts + defaults
-    const availableCategories = useMemo(() => {
-        const set = new Set<string>(["All", ...DEFAULT_CATEGORIES]);
-        posts.forEach((post) => {
-            const cat = getPostCategory(post);
-            if (cat) set.add(cat);
-        });
-        return Array.from(set);
-    }, [posts]);
+  const availableCategories = useMemo(() => {
+    const set = new Set<string>(["All", ...DEFAULT_CATEGORIES]);
+    posts.forEach((post) => {
+      const cat = getPostCategory(post);
+      if (cat) set.add(cat);
+    });
+    return Array.from(set);
+  }, [posts]);
 
-    // Precalculate counts per category
-    const categoryCounts = useMemo(() => {
-        const counts: Record<string, number> = { All: posts.length };
-        availableCategories.forEach((cat) => {
-            if (cat !== "All") counts[cat] = 0;
-        });
-        posts.forEach((post) => {
-            const cat = getPostCategory(post);
-            counts[cat] = (counts[cat] || 0) + 1;
-        });
-        return counts;
-    }, [posts, availableCategories]);
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: posts.length };
+    availableCategories.forEach((cat) => {
+      if (cat !== "All") counts[cat] = 0;
+    });
+    posts.forEach((post) => {
+      const cat = getPostCategory(post);
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return counts;
+  }, [posts, availableCategories]);
 
-    // Filter posts by category AND search query
-    const filteredPosts = useMemo(() => {
-        return posts.filter((post) => {
-            const cat = getPostCategory(post);
-            if (selectedCategory !== "All" && cat !== selectedCategory) {
-                return false;
-            }
-            if (!searchQuery.trim()) return true;
-            const query = searchQuery.toLowerCase().trim();
-            return (
-                post.title?.toLowerCase().includes(query) ||
-                post.excerpt?.toLowerCase().includes(query) ||
-                cat.toLowerCase().includes(query) ||
-                post.tags?.some((tag) => tag.toLowerCase().includes(query)) ||
-                post.keywords?.some((keyword) => keyword.toLowerCase().includes(query))
-            );
-        });
-    }, [posts, selectedCategory, searchQuery]);
+  const filteredPosts = useMemo(() => {
+    return posts.filter((post) => {
+      const cat = getPostCategory(post);
+      if (selectedCategory !== "All" && cat !== selectedCategory) {
+        return false;
+      }
+      if (!searchQuery.trim()) return true;
+      const query = searchQuery.toLowerCase().trim();
+      return (
+        post.title?.toLowerCase().includes(query) ||
+        post.excerpt?.toLowerCase().includes(query) ||
+        cat.toLowerCase().includes(query) ||
+        post.tags?.some((tag) => tag.toLowerCase().includes(query)) ||
+        post.keywords?.some((keyword) => keyword.toLowerCase().includes(query))
+      );
+    });
+  }, [posts, selectedCategory, searchQuery]);
 
-    const isFiltered = selectedCategory !== "All" || Boolean(searchQuery.trim());
+  const isFiltered = selectedCategory !== "All" || Boolean(searchQuery.trim());
 
-    const handleClearAll = () => {
-        setSelectedCategory("All");
-        setSearchQuery("");
-    };
+  const handleClearAll = () => {
+    setSelectedCategory("All");
+    setSearchQuery("");
+  };
 
-    return (
-        <>
-            {/* Header Section */}
-            <section className="section-dark relative px-4 py-16 sm:px-6 lg:px-8">
-                <div className="absolute inset-0 -z-10">
-                    <div className="absolute right-1/4 top-0 h-96 w-96 rounded-full bg-gold/5 blur-3xl" />
-                </div>
+  return (
+    <>
+      {/* 1. Forest Green Anchor Hero */}
+      <Section surface="forest" className="py-12 md:py-16">
+        <PageBreadcrumb
+          surface="forest"
+          className="mb-gutter-lg"
+          items={[{ label: "Home", href: "/" }, { label: "Blog" }]}
+        />
 
-                <div className="mx-auto max-w-7xl">
-                    {/* Back Button */}
-                    <Link
-                        href="/"
-                        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-gold"
-                    >
-                        <FaArrowLeft className="h-3 w-3" />
-                        Back to Home
-                    </Link>
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-gutter-md text-center">
+          <span className="eyebrow">Knowledge Base &amp; Editorial</span>
+          <Heading as="h1" variant="display-md">
+            UK Company Formation <span className="text-gold">Insights</span>{" "}
+            &amp; Business Guides
+          </Heading>
+          <Text variant="body-lg" muted className="max-w-2xl">
+            Practical guides on UK company formation, fintech banking,
+            international taxation, and cross-border corporate expansion.
+          </Text>
 
-                    <div className="text-center mb-10">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full border border-gold/30 bg-gold/10 text-xs font-semibold tracking-wider text-gold uppercase">
-                            <FaLayerGroup className="h-3 w-3" />
-                            Knowledge Base & Editorial
+          {/* Search bar on crisp white surface */}
+          <div
+            data-surface="white"
+            className="relative mt-2 w-full max-w-2xl rounded-md bg-transparent"
+          >
+            <Search
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="blog-search"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                selectedCategory === "All"
+                  ? "Search across all guides, topics, or keywords..."
+                  : `Search in ${selectedCategory}...`
+              }
+              className="h-12 pl-10 pr-10"
+            />
+            {searchQuery && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Clear search query"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-1.5 top-1/2 size-8 -translate-y-1/2 border-0"
+              >
+                <X className="size-4" strokeWidth={1.75} />
+              </Button>
+            )}
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            {availableCategories.map((category) => {
+              const isSelected = selectedCategory === category;
+              const count = categoryCounts[category] || 0;
+              return (
+                <Button
+                  key={category}
+                  type="button"
+                  size="sm"
+                  variant={isSelected ? "default" : "gold-outline"}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  <span>{category}</span>
+                  <span className="font-mono text-mono-sm opacity-80">
+                    ({count})
+                  </span>
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+      </Section>
+
+      {/* 2. Ivory Posts Grid */}
+      <Section surface="ivory" divider>
+        <div className="flex flex-col gap-gutter-lg">
+          {/* Results bar */}
+          <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+            <Text as="p" variant="body-sm" muted>
+              Showing{" "}
+              <strong className="font-mono font-semibold text-foreground">
+                {filteredPosts.length}
+              </strong>{" "}
+              {filteredPosts.length === 1 ? "guide" : "guides"}
+              {selectedCategory !== "All" && (
+                <>
+                  {" "}
+                  in{" "}
+                  <strong className="font-label text-primary">
+                    {selectedCategory}
+                  </strong>
+                </>
+              )}
+              {searchQuery && (
+                <>
+                  {" "}
+                  matching &ldquo;
+                  <strong className="font-label text-primary">
+                    {searchQuery}
+                  </strong>
+                  &rdquo;
+                </>
+              )}
+            </Text>
+            {isFiltered && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleClearAll}
+              >
+                <X strokeWidth={1.75} className="size-3.5" />
+                <span>Clear all filters</span>
+              </Button>
+            )}
+          </div>
+
+          {filteredPosts.length > 0 ? (
+            <div className="flex flex-col gap-gutter-xl">
+              {/* Featured Lead Story (shown when unfiltered) */}
+              {!isFiltered && filteredPosts[0] && (() => {
+                const lead = filteredPosts[0];
+                const leadDate = formatDate(lead.date);
+                const leadTime = getReadingTime(lead.excerpt);
+                return (
+                  <Card
+                    variant="interactive"
+                    className="group relative grid overflow-hidden lg:grid-cols-[1.2fr_0.8fr]"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-secondary lg:aspect-auto lg:min-h-[340px]">
+                      {lead.imageUrl ? (
+                        <img
+                          src={`${lead.imageUrl}?w=1200&h=750&fit=crop&auto=format`}
+                          alt={lead.title}
+                          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="flex h-full min-h-[260px] w-full items-center justify-center font-headline text-headline-sm text-primary/35">
+                          Seven Oak Prestige
                         </div>
-                        <h1 className="mb-6 text-4xl font-display font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                            UK Company Formation <span className="text-gold">Insights</span> & Business Guides
-                        </h1>
-                        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                            Expert guides on UK company formation, fintech banking, international taxation, and global corporate expansion.
-                        </p>
+                      )}
                     </div>
 
-                    {/* Search Bar */}
-                    <div className="mx-auto max-w-2xl relative mb-8">
-                        <div className="relative flex items-center w-full h-14 rounded-full border border-border/50 bg-card/60 backdrop-blur-md shadow-sm focus-within:ring-2 focus-within:ring-gold/50 focus-within:border-gold/50 overflow-hidden transition-all">
-                            <div className="grid place-items-center h-full w-12 text-muted-foreground shrink-0">
-                                <FaSearch className="h-4 w-4" />
-                            </div>
-                            <input
-                                className="peer h-full w-full outline-none text-sm bg-transparent text-foreground placeholder:text-muted-foreground/70 pr-3"
-                                type="text"
-                                id="search"
-                                placeholder={
-                                    selectedCategory === "All"
-                                        ? "Search across all guides, topics, or keywords..."
-                                        : `Search in ${selectedCategory}...`
-                                }
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
+                    <div className="flex flex-col justify-between p-gutter-lg md:p-gutter-xl">
+                      <div className="flex flex-col gap-gutter-md">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="eyebrow">Featured Guide</span>
+                          <span className="inline-flex items-center gap-1 font-body text-label-sm text-muted-foreground">
+                            <Clock strokeWidth={1.75} className="size-3.5" />
+                            {leadTime} min read
+                          </span>
+                        </div>
+
+                        <h2 className="font-body text-headline-sm font-bold leading-tight text-primary transition-colors group-hover:text-primary/80 md:text-headline-md">
+                          <Link
+                            href={`/blog/${lead.slug}`}
+                            className="focus:outline-none"
+                          >
+                            <span
+                              className="absolute inset-0"
+                              aria-hidden="true"
                             />
-                            {searchQuery && (
-                                <button
-                                    onClick={() => setSearchQuery("")}
-                                    className="mr-3 flex h-7 w-7 items-center justify-center rounded-full bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                                    aria-label="Clear search query"
-                                >
-                                    <FaTimes className="h-3 w-3" />
-                                </button>
-                            )}
-                        </div>
+                            {lead.title}
+                          </Link>
+                        </h2>
+
+                        <Text
+                          variant="body-md"
+                          muted
+                          className="line-clamp-3 leading-relaxed"
+                        >
+                          {lead.excerpt}
+                        </Text>
+                      </div>
+
+                      <div className="mt-gutter-lg flex items-center justify-between border-t border-border pt-gutter-md">
+                        <span className="inline-flex items-center gap-1.5 font-body text-label-sm text-muted-foreground">
+                          <Calendar strokeWidth={1.75} className="size-3.5" />
+                          <time dateTime={lead.date}>{leadDate}</time>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-label text-label-md text-primary">
+                          <span>Read Article</span>
+                          <ArrowRight strokeWidth={1.75} className="size-4" />
+                        </span>
+                      </div>
                     </div>
+                  </Card>
+                );
+              })()}
 
-                    {/* Category Filter Tabs */}
-                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-5xl mx-auto">
-                        {availableCategories.map((category) => {
-                            const isSelected = selectedCategory === category;
-                            const count = categoryCounts[category] || 0;
+              {/* Standard Editorial Blog Cards */}
+              <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
+                {(isFiltered ? filteredPosts : filteredPosts.slice(1)).map(
+                  (post) => {
+                    const { slug, date, title, excerpt, imageUrl } = post;
+                    const formattedDate = formatDate(date);
+                    const readingTime = getReadingTime(excerpt);
 
-                            return (
-                                <button
-                                    key={category}
-                                    type="button"
-                                    onClick={() => setSelectedCategory(category)}
-                                    className={`group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-                                        isSelected
-                                            ? "bg-gradient-to-r from-[#d4af37] to-[#e7cd70] text-[#0e1a2b] shadow-[0_4px_16px_rgba(212,175,55,0.32)] scale-[1.03] border border-[#e5c967]"
-                                            : "bg-[#142337]/80 text-[#9ba8b8] hover:text-white hover:border-[#d4af37]/50 hover:bg-[#1a2f4a] border border-border/40"
-                                    }`}
-                                >
-                                    <span>{category}</span>
-                                    <span
-                                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                                            isSelected
-                                                ? "bg-[#0e1a2b]/20 text-[#0e1a2b]"
-                                                : "bg-white/10 text-[#8596a8] group-hover:bg-white/20 group-hover:text-white"
-                                        }`}
-                                    >
-                                        {count}
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
-
-            {/* Parchment Grid Section */}
-            <section className="section-parchment px-4 py-12 sm:px-6 lg:px-8">
-                <div className="mx-auto max-w-7xl">
-                    {/* Results Counter / Filter Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-3.5 border-b border-[#e5dfd3]/80">
-                        <div className="text-sm font-medium text-muted-foreground">
-                            Showing <span className="font-bold text-foreground">{filteredPosts.length}</span> {filteredPosts.length === 1 ? "guide" : "guides"}
-                            {selectedCategory !== "All" && (
-                                <span> in <span className="font-semibold text-[#8a6814]">{selectedCategory}</span></span>
+                    return (
+                      <Card
+                        key={slug}
+                        variant="interactive"
+                        className="group relative flex h-full flex-col overflow-hidden bg-card transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                      >
+                        <div className="p-4 pb-0">
+                          <div className="aspect-[16/9] w-full shrink-0 overflow-hidden rounded-md bg-secondary">
+                            {imageUrl ? (
+                              <img
+                                src={`${imageUrl}?w=720&h=405&fit=crop&auto=format`}
+                                alt={title}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center font-headline text-title-lg text-primary/35">
+                                Seven Oak
+                              </div>
                             )}
-                            {searchQuery && (
-                                <span> matching &ldquo;<span className="text-[#8a6814] font-semibold">{searchQuery}</span>&rdquo;</span>
-                            )}
+                          </div>
                         </div>
-                        {isFiltered && (
-                            <button
-                                onClick={handleClearAll}
-                                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8a6814] hover:text-[#5a4209] hover:underline cursor-pointer"
+
+                        <div className="flex flex-1 flex-col gap-2.5 p-5 pt-4 sm:p-6 sm:pt-4">
+                          <h3 className="line-clamp-2 font-body text-[17px] font-bold leading-[1.35] text-foreground transition-colors duration-150 group-hover:text-primary">
+                            <Link
+                              href={`/blog/${slug}`}
+                              className="focus:outline-none"
                             >
-                                <FaTimes className="h-3 w-3" />
-                                Clear all filters
-                            </button>
-                        )}
-                    </div>
+                              <span
+                                className="absolute inset-0"
+                                aria-hidden="true"
+                              />
+                              {title}
+                            </Link>
+                          </h3>
 
-                    {/* Cards Grid */}
-                    {filteredPosts.length > 0 ? (
-                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                            {filteredPosts.map((post) => {
-                                const { slug, date, title, excerpt, tags, keywords } = post;
-                                const category = getPostCategory(post);
-                                const rawKeywords = (tags && tags.length > 0) ? tags : (keywords || []);
-                                const allKeywords = rawKeywords.map((k) => k.trim()).filter(Boolean);
-                                const primaryTag = allKeywords[0];
-                                const extraKeywords = allKeywords.slice(1);
-                                const extraCount = extraKeywords.length;
-                                const formattedDate = formatDate(date);
-                                const readingTime = getReadingTime(excerpt);
+                          <time
+                            dateTime={date}
+                            className="font-body text-label-sm text-muted-foreground"
+                          >
+                            {formattedDate}
+                          </time>
 
-                                return (
-                                    <article
-                                        key={slug}
-                                        className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#e5dfd3] bg-white text-card-foreground shadow-[0_4px_20px_-2px_rgba(22,39,61,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#d4af37] hover:shadow-[0_20px_35px_-8px_rgba(212,175,55,0.16),0_10px_20px_-5px_rgba(22,39,61,0.06)]"
-                                    >
-                                        {/* Top Brand Accent Line */}
-                                        <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#d4af37]/30 to-transparent transition-all duration-500 group-hover:via-[#d4af37]" />
+                          <p className="line-clamp-2 font-body text-body-sm leading-[1.6] text-muted-foreground">
+                            {excerpt}
+                          </p>
 
-                                        {/* SEGMENT 1: Category Shelf, Keywords & Reading Time */}
-                                        <div className="flex items-center justify-between gap-2 border-b border-[#f0ebe1] bg-[#faf8f5]/90 px-6 py-3.5">
-                                            <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
-                                                {/* Category Badge */}
-                                                <button
-                                                    type="button"
-                                                    title={`Filter by ${category}`}
-                                                    onClick={(e) => {
-                                                        e.preventDefault();
-                                                        e.stopPropagation();
-                                                        setSelectedCategory(category);
-                                                    }}
-                                                    className="relative z-10 inline-flex items-center gap-1 rounded-md border border-[#d4af37]/35 bg-[#d4af37]/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#8a6814] hover:bg-[#d4af37]/25 hover:border-[#d4af37]/60 transition-colors shrink-0 cursor-pointer"
-                                                >
-                                                    <FaTag className="h-2 w-2 text-[#d4af37] shrink-0" />
-                                                    <span className="truncate max-w-[110px] sm:max-w-[130px]">{category}</span>
-                                                </button>
-
-                                                {/* Primary Keyword Badge */}
-                                                {primaryTag && (
-                                                    <span
-                                                        title={primaryTag}
-                                                        className="inline-flex items-center rounded-md border border-[#e2dcd2] bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 whitespace-nowrap truncate max-w-[110px] sm:max-w-[130px]"
-                                                    >
-                                                        {primaryTag}
-                                                    </span>
-                                                )}
-
-                                                {/* Extra Keywords Counter (+4, +6) */}
-                                                {extraCount > 0 && (
-                                                    <span
-                                                        title={extraKeywords.join(", ")}
-                                                        className="inline-flex items-center rounded-md border border-border/40 bg-muted/60 px-1.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-muted-foreground whitespace-nowrap shrink-0"
-                                                    >
-                                                        +{extraCount}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            <div className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground shrink-0 pl-2">
-                                                <FaClock className="h-2.5 w-2.5 text-[#d4af37]/80" />
-                                                <span className="whitespace-nowrap">{readingTime} min</span>
-                                            </div>
-                                        </div>
-
-                                        {/* SEGMENT 2 & 3: Title & Description Body */}
-                                        <div className="flex flex-1 flex-col p-6">
-                                            {/* Title */}
-                                            <h2 className="text-xl font-display font-bold leading-snug text-[#0e1a2b] transition-colors duration-200 group-hover:text-[#96741d] line-clamp-2 min-h-[3.25rem]">
-                                                <Link href={`/blog/${slug}`} className="focus:outline-none">
-                                                    <span className="absolute inset-0" aria-hidden="true" />
-                                                    {title}
-                                                </Link>
-                                            </h2>
-
-                                            {/* Visual Segment Accent: gold rule that expands on hover */}
-                                            <div className="my-3.5 h-[2px] w-8 rounded-full bg-[#d4af37]/40 transition-all duration-300 group-hover:w-16 group-hover:bg-[#d4af37]" />
-
-                                            {/* Excerpt / Description */}
-                                            <p className="flex-1 text-sm leading-relaxed text-[#5b6472] line-clamp-3">
-                                                {excerpt}
-                                            </p>
-                                        </div>
-
-                                        {/* SEGMENT 4: Read Blog / Footer Shelf */}
-                                        <div className="mt-auto flex items-center justify-between border-t border-[#ede8df] bg-[#fbf9f5] px-6 py-4 text-xs">
-                                            <div className="flex items-center gap-2 font-medium text-muted-foreground">
-                                                <FaCalendar className="h-3 w-3 text-[#d4af37]" />
-                                                <time dateTime={date}>{formattedDate}</time>
-                                            </div>
-                                            <div className="flex items-center gap-2 font-semibold text-[#8a6814] transition-colors group-hover:text-[#5a4209]">
-                                                <span>Read Article</span>
-                                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#d4af37]/15 text-[#8a6814] transition-all duration-300 group-hover:bg-[#d4af37] group-hover:text-[#0e1a2b]">
-                                                    <FaArrowRight className="h-2.5 w-2.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </article>
-                                );
-                            })}
+                          <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+                            <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary">
+                              <span>Read Article</span>
+                              <ArrowRight
+                                strokeWidth={1.75}
+                                className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                              />
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-body text-label-sm text-muted-foreground">
+                              <Clock strokeWidth={1.75} className="size-3.5" />
+                              {readingTime} min read
+                            </span>
+                          </div>
                         </div>
-                    ) : (
-                        /* Empty State */
-                        <div className="py-20 text-center max-w-md mx-auto">
-                            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#d4af37]/15 text-[#8a6814] border border-[#d4af37]/30">
-                                <FaSearch className="h-6 w-6" />
-                            </div>
-                            <h3 className="text-xl font-display font-bold text-[#0e1a2b] mb-2">
-                                No matching guides found
-                            </h3>
-                            <p className="text-sm text-muted-foreground mb-6">
-                                We couldn&rsquo;t find any guides
-                                {searchQuery ? <span> matching &ldquo;<span className="text-[#8a6814] font-medium">{searchQuery}</span>&rdquo;</span> : null}
-                                {selectedCategory !== "All" ? <span> in <span className="font-medium text-foreground">{selectedCategory}</span></span> : null}.
-                                Try adjusting your keywords or clearing the category filter.
-                            </p>
-                            <button
-                                type="button"
-                                onClick={handleClearAll}
-                                className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-6 py-2.5 text-xs font-bold text-[#0e1a2b] shadow-md transition-all hover:bg-[#c29d2b] cursor-pointer"
-                            >
-                                <FaTimes className="h-3 w-3" />
-                                Clear all filters
-                            </button>
-                        </div>
-                    )}
-                </div>
-            </section>
-        </>
-    );
+                      </Card>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+          ) : (
+            <Card className="mx-auto max-w-md text-center">
+              <CardContent className="flex flex-col items-center gap-gutter-sm py-12">
+                <span className="inline-flex size-12 items-center justify-center rounded-full border border-border bg-secondary text-primary">
+                  <Search strokeWidth={1.75} className="size-5" />
+                </span>
+                <Heading as="h3" variant="headline-sm">
+                  No matching guides found
+                </Heading>
+                <Text variant="body-sm" muted>
+                  Try adjusting your search keywords or clearing the category
+                  filter.
+                </Text>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleClearAll}
+                  className="mt-2"
+                >
+                  <X strokeWidth={1.75} className="size-4" />
+                  <span>Clear all filters</span>
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </Section>
+    </>
+  );
 }

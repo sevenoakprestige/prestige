@@ -24,8 +24,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FatfNotice } from "./FatfNotice";
+import { OakRings3D } from "./OakRings3D";
 import {
   buildWhatsAppUrl,
   cleanCompanyBaseName,
@@ -68,8 +68,6 @@ export function OakConfiguratorSection({
   const svgDisplayName = (cleanedBase || "YOUR COMPANY")
     .slice(0, 32)
     .toUpperCase();
-  const svgFontSize =
-    svgDisplayName.length > 22 ? 10 : svgDisplayName.length > 15 ? 12 : 14.5;
 
   const includedCount = OAK_RING_SERVICES.filter(
     (s) => s.tier <= pkg.tier
@@ -94,12 +92,13 @@ export function OakConfiguratorSection({
             </Heading>
             <Text variant="body-md" muted>
               Enter a proposed name and choose Starter, Prestige or Elite. Each
-              gold ring represents a service included in your chosen package.
+              highlighted ring represents a service included in your chosen
+              package.
             </Text>
           </div>
           <p className="max-w-xs font-body text-body-sm text-muted-foreground">
             A clearer way to compare your first-year setup.{" "}
-            <strong className="font-label text-gold">
+            <strong className="font-label text-white">
               Prices include the £100 Companies House filing fee.
             </strong>
           </p>
@@ -107,105 +106,30 @@ export function OakConfiguratorSection({
 
         {/* Workspace Grid */}
         <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
-          {/* Left: Concentric 9-Ring Oak Diagram (Static architectural lines, calm transitions) */}
-          <div className="flex flex-col items-center gap-gutter-md rounded-lg border border-border bg-card p-gutter-lg lg:sticky lg:top-24 lg:col-span-5">
-            <div className="w-full max-w-[420px]">
-              <svg
-                role="img"
-                aria-labelledby="oak-rings-title oak-rings-desc"
-                viewBox="0 0 420 420"
-                className="block h-auto w-full"
-              >
-                <title id="oak-rings-title">
-                  Interactive company formation inclusions
-                </title>
-                <desc id="oak-rings-desc">
-                  Concentric oval oak growth rings showing which of the 9
-                  formation services are included in the selected package.
-                </desc>
-
-                <g>
-                  {OAK_RING_SERVICES.map((service, index) => {
-                    const radius = 58 + index * 17.5;
-                    const active = service.tier <= pkg.tier;
-                    return (
-                      <ellipse
-                        key={service.title}
-                        cx={210}
-                        cy={210}
-                        rx={radius * 1.06}
-                        ry={radius * 0.8}
-                        transform="rotate(-12 210 210)"
-                        fill="none"
-                        strokeWidth={active ? 2.5 : 1.25}
-                        opacity={active ? 1 : 0.25}
-                        className={cn(
-                          "transition-opacity duration-state-change ease-state-change",
-                          active ? "stroke-champagne-gold" : "stroke-ivory"
-                        )}
-                      />
-                    );
-                  })}
-                </g>
-
-                <text
-                  x="210"
-                  y="206"
-                  textAnchor="middle"
-                  fontSize={svgFontSize}
-                  className="fill-white font-headline font-semibold"
-                >
-                  {svgDisplayName}
-                </text>
-                <text
-                  x="210"
-                  y="227"
-                  textAnchor="middle"
-                  fontSize="11"
-                  letterSpacing="2.5"
-                  className="fill-champagne-gold font-mono font-medium"
-                >
-                  {entitySuffix}
-                </text>
-              </svg>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-gutter-md font-body text-label-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="inline-block size-3 rounded-full border-2 border-gold"
-                />
-                <span>Included in {pkg.name}</span>
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="inline-block size-3 rounded-full border-2 border-border"
-                />
-                <span>Available in a higher package</span>
-              </span>
-            </div>
-
-            <Text variant="label-sm" muted className="text-center">
-              Gold rings show package inclusions, not Companies House name
-              availability.
-            </Text>
+          {/* Left: Interactive Growth Readiness Trajectory (Seamless on Forest Green) */}
+          <div className="flex flex-col gap-gutter-md lg:sticky lg:top-24 lg:col-span-5">
+            <OakRings3D
+              companyName={svgDisplayName}
+              entitySuffix={entitySuffix}
+              selectedTier={pkg.tier}
+              includedCount={includedCount}
+              onSelectPlan={onSelectedPlanChange}
+            />
           </div>
 
-          {/* Right: White Surface Interactive Controls Card */}
+          {/* Right: Crisp White Interactive Controls Card */}
           <div data-surface="white" className="lg:col-span-7">
-            <Card variant="elevated">
-              <CardContent className="flex flex-col gap-gutter-lg p-gutter-lg">
-                {/* 1. Live Name Check Input */}
-                <div className="flex flex-col gap-gutter-sm">
+            <Card className="overflow-hidden rounded-2xl border border-white/10 bg-card shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+              <CardContent className="flex flex-col gap-6 p-6 sm:p-8">
+                {/* 01. Live Name Check Input */}
+                <div className="flex flex-col gap-3">
                   <label
                     htmlFor="oak-company-name"
-                    className="font-label text-label-md text-foreground"
+                    className="font-body text-[15px] font-semibold leading-tight text-foreground"
                   >
                     Your proposed company name
                   </label>
-                  <div className="flex flex-col gap-gutter-xs sm:flex-row">
+                  <div className="flex flex-col gap-2 sm:flex-row">
                     <div className="flex flex-1 items-center gap-gutter-xs">
                       <Input
                         id="oak-company-name"
@@ -273,10 +197,7 @@ export function OakConfiguratorSection({
                   )}
 
                   {/* Name Check Result Status */}
-                  <NameCheckAlert
-                    nameCheck={nameCheck}
-                    hasTypedName={Boolean(cleanedBase)}
-                  />
+                  <NameCheckAlert nameCheck={nameCheck} />
 
                   <Text variant="label-sm" muted>
                     Results come from the public Companies House register and
@@ -285,40 +206,78 @@ export function OakConfiguratorSection({
                   </Text>
                 </div>
 
-                {/* 2. Package Selector Tabs */}
-                <div className="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
+                {/* 02. Package Selector Cards */}
+                <div className="flex flex-col gap-3 border-t border-border pt-6">
                   <div className="flex items-center justify-between gap-gutter-sm">
-                    <span className="font-label text-label-md text-foreground">
+                    <span className="font-body text-[15px] font-semibold leading-tight text-foreground">
                       Choose your formation package
                     </span>
-                    <span className="font-mono text-mono-sm tabular-nums text-muted-foreground">
-                      {includedCount} of {OAK_RING_SERVICES.length} services
-                      included
+                    <span className="font-mono text-[12px] font-medium tabular-nums text-muted-foreground">
+                      {includedCount} of {OAK_RING_SERVICES.length} included
                     </span>
                   </div>
 
-                  <Tabs
-                    value={selectedPlan}
-                    onValueChange={(v) => onSelectedPlanChange(v as PlanId)}
+                  <div
+                    role="radiogroup"
+                    aria-label="Formation package"
+                    className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
                   >
-                    <TabsList className="grid w-full grid-cols-3">
-                      {PLAN_ORDER.map((planId) => {
-                        const p = FORMATION_PACKAGES[planId];
-                        return (
-                          <TabsTrigger
-                            key={planId}
-                            value={planId}
-                            className="flex flex-col gap-0.5 py-2 sm:flex-row sm:gap-2"
-                          >
-                            <span>{p.name}</span>
-                            <span className="font-mono text-mono-sm font-semibold tabular-nums">
+                    {PLAN_ORDER.map((planId) => {
+                      const p = FORMATION_PACKAGES[planId];
+                      const active = selectedPlan === planId;
+                      return (
+                        <button
+                          key={planId}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => onSelectedPlanChange(planId)}
+                          className={cn(
+                            "group flex flex-col justify-between gap-2 rounded-xl border p-3.5 text-left transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4",
+                            active
+                              ? "border-primary bg-primary/[0.04] ring-1 ring-primary/20 shadow-sm"
+                              : "border-border bg-card hover:border-primary/40 hover:bg-secondary/40"
+                          )}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={cn(
+                                "font-body text-[14px] font-semibold leading-tight",
+                                active ? "text-primary" : "text-foreground"
+                              )}
+                            >
+                              {p.name}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "inline-flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
+                                active
+                                  ? "border-primary bg-primary text-primary-foreground"
+                                  : "border-border bg-card group-hover:border-primary/50"
+                              )}
+                            >
+                              {active && <Check strokeWidth={2.75} className="size-2.5" />}
+                            </span>
+                          </div>
+
+                          <div className="flex items-baseline justify-between gap-1">
+                            <span
+                              className={cn(
+                                "font-mono text-[20px] font-semibold leading-none tabular-nums",
+                                active ? "text-primary" : "text-foreground"
+                              )}
+                            >
                               £{p.price}
                             </span>
-                          </TabsTrigger>
-                        );
-                      })}
-                    </TabsList>
-                  </Tabs>
+                            <span className="font-body text-[11px] text-muted-foreground">
+                              incl. £100 fee
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
 
                   <Text variant="body-sm" muted>
                     {pkg.configuratorSummary}
@@ -326,7 +285,7 @@ export function OakConfiguratorSection({
                 </div>
 
                 {/* 3. 9-Row Service Inclusion Grid (2-col compact on desktop) */}
-                <div className="grid grid-cols-1 gap-x-gutter-lg gap-y-2 border-y border-border py-gutter-md sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-gutter-lg gap-y-2 border-t border-border pt-5 sm:grid-cols-2">
                   {OAK_RING_SERVICES.map((service) => {
                     const included = service.tier <= pkg.tier;
                     const upgradeHint =
@@ -366,7 +325,7 @@ export function OakConfiguratorSection({
                 </div>
 
                 {/* 4. CTA Row */}
-                <div className="flex flex-col gap-gutter-sm sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-gutter-sm border-t border-border pt-5 sm:flex-row sm:items-center">
                   <Button
                     type="button"
                     size="lg"
@@ -374,7 +333,7 @@ export function OakConfiguratorSection({
                     onClick={() => onProceedToOrder(pkg.id)}
                   >
                     <span>
-                      Choose {pkg.name} —{" "}
+                      Choose {pkg.name}{" "}
                       <span className="font-mono tabular-nums">
                         £{pkg.price}
                       </span>
@@ -401,8 +360,8 @@ export function OakConfiguratorSection({
         </div>
 
         {/* Footer Renewal Note */}
-        <div className="border-t border-gold/25 pt-gutter-md font-body text-body-sm text-muted-foreground">
-          <strong className="font-label text-gold">
+        <div className="border-t border-white/15 pt-gutter-md font-body text-body-sm text-white/75">
+          <strong className="font-label text-white">
             Clear year-two address pricing:
           </strong>{" "}
           Registered Office{" "}
@@ -425,25 +384,9 @@ export function OakConfiguratorSection({
   );
 }
 
-function NameCheckAlert({
-  nameCheck,
-  hasTypedName,
-}: {
-  nameCheck: NameCheckState;
-  hasTypedName: boolean;
-}) {
+function NameCheckAlert({ nameCheck }: { nameCheck: NameCheckState }) {
   if (nameCheck.status === "not_checked") {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="rounded-md border border-border bg-secondary px-gutter-md py-2.5 font-body text-body-sm text-muted-foreground"
-      >
-        {hasTypedName
-          ? "Name not checked yet. Select Check name availability to search the register."
-          : "Enter your proposed name and check it against the Companies House register."}
-      </div>
-    );
+    return null;
   }
 
   if (nameCheck.status === "checking") {

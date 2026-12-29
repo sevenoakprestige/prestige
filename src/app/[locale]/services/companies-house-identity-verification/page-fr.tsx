@@ -287,7 +287,7 @@ export default function CompaniesHouseVerificationPageFr() {
                   href={CHECKOUT}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold inline-flex items-center justify-center"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center"
                 >
                   Obtenir l’Assistance Vérification — {PRICE}
                 </a>
@@ -295,7 +295,7 @@ export default function CompaniesHouseVerificationPageFr() {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center"
                 >
                   Poser une question
                 </a>
@@ -647,7 +647,7 @@ export default function CompaniesHouseVerificationPageFr() {
                   href={CHECKOUT}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold inline-flex items-center justify-center"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center"
                 >
                   Obtenir l’Assistance Vérification — {PRICE}
                 </a>
@@ -655,7 +655,7 @@ export default function CompaniesHouseVerificationPageFr() {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-ghost inline-flex items-center justify-center"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center"
                 >
                   Poser une question
                 </a>

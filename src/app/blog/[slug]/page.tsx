@@ -1,221 +1,365 @@
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import Image from 'next/image';
-import { client, urlFor } from '@/sanity/client';
-import { defineQuery, type SanityDocument } from 'next-sanity';
-import { PortableText } from '@portabletext/react';
-import { FaArrowLeft, FaCalendar, FaUser, FaTag } from 'react-icons/fa';
-import Footer from '@/components/Footer';
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Calendar, Clock, MessageCircle, User } from "lucide-react";
+import { client, urlFor } from "@/sanity/client";
+import { defineQuery, type SanityDocument } from "next-sanity";
+import { PortableText } from "@portabletext/react";
+import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import { Heading, Section, Text } from "@/components/ds";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 const POST_QUERY = defineQuery(
-    `*[_type == "post" && slug.current == $slug][0]{ title, "slug": slug.current, excerpt, date, author, tags, keywords, mainImage, body }`
+  `*[_type == "post" && slug.current == $slug][0]{ title, "slug": slug.current, excerpt, date, author, tags, keywords, mainImage, body }`
 );
 
 const POSTS_SLUG_QUERY = defineQuery(
-    `*[_type == "post" && defined(slug.current) && slug.current != "uk-company-formation-from-abroad"]{ "slug": slug.current }`
+  `*[_type == "post" && defined(slug.current) && slug.current != "uk-company-formation-from-abroad"]{ "slug": slug.current }`
 );
 
-export async function generateStaticParams() {
-    const posts = await client.fetch<SanityDocument[]>(POSTS_SLUG_QUERY, {}, { next: { tags: ['post'] } });
-    return posts.map((post) => ({
-        slug: post.slug,
-    }));
+const WA_ARTICLE =
+  "https://wa.me/447447488755?text=Hello%20Seven%20Oak%20Prestige%2C%20I%20read%20your%20guide%20and%20have%20a%20question.";
+
+function formatDate(dateStr?: string) {
+  if (!dateStr) return "";
+  try {
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  } catch {
+    return dateStr;
+  }
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-    const post = await client.fetch<SanityDocument>(POST_QUERY, { slug });
+function getReadingTime(body: unknown[] | undefined, excerpt?: string) {
+  if (Array.isArray(body) && body.length > 0) {
+    const text = body
+      .map((block) => {
+        if (
+          block &&
+          typeof block === "object" &&
+          "children" in block &&
+          Array.isArray((block as { children?: Array<{ text?: string }> }).children)
+        ) {
+          return (block as { children: Array<{ text?: string }> }).children
+            .map((c) => c.text || "")
+            .join(" ");
+        }
+        return "";
+      })
+      .join(" ");
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    if (words > 0) return Math.max(2, Math.ceil(words / 200));
+  }
+  const fallbackWords = (excerpt || "").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(3, Math.ceil(fallbackWords / 35) + 2);
+}
 
-    if (!post) {
-        return { title: 'Post Not Found' };
-    }
+export async function generateStaticParams() {
+  const posts = await client.fetch<SanityDocument[]>(
+    POSTS_SLUG_QUERY,
+    {},
+    { next: { tags: ["post"] } }
+  );
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
 
-    return {
-        title: post.title,
-        description: post.excerpt,
-        keywords: post.keywords || [],
-        openGraph: {
-            title: post.title,
-            description: post.excerpt,
-            type: 'article',
-            publishedTime: post.date,
-            authors: post.author ? [post.author] : [],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: post.title,
-            description: post.excerpt,
-        },
-        alternates: {
-            canonical: `https://www.sevenoakprestige.com/blog/${slug}`,
-        },
-    };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = await client.fetch<SanityDocument>(POST_QUERY, { slug });
+
+  if (!post) {
+    return { title: "Post Not Found" };
+  }
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    keywords: post.keywords || [],
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.date,
+      authors: post.author ? [post.author] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+    },
+    alternates: {
+      canonical: `https://www.sevenoakprestige.com/blog/${slug}`,
+    },
+  };
 }
 
 const portableTextComponents = {
-    block: {
-        h1: ({ children }: any) => <h1 className="mb-4 mt-8 text-3xl font-bold">{children}</h1>,
-        h2: ({ children }: any) => <h2 className="mb-3 mt-6 text-2xl font-display font-bold text-gold">{children}</h2>,
-        h3: ({ children }: any) => <h3 className="mb-2 mt-4 text-xl font-semibold">{children}</h3>,
-        normal: ({ children }: any) => <p className="mb-4 leading-relaxed text-foreground/90">{children}</p>,
-        blockquote: ({ children }: any) => (
-            <blockquote className="border-l-4 border-gold pl-4 italic text-muted-foreground">{children}</blockquote>
-        ),
+  block: {
+    h1: ({ children }: any) => (
+      <h1 className="mb-4 mt-10 font-body text-headline-sm font-bold leading-tight text-primary">
+        {children}
+      </h1>
+    ),
+    h2: ({ children }: any) => (
+      <h2 className="mb-3 mt-10 border-t border-border pt-6 font-body text-title-lg font-bold leading-snug text-primary first:mt-0 first:border-t-0 first:pt-0 sm:text-headline-sm">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }: any) => (
+      <h3 className="mb-2 mt-7 font-body text-title-md font-semibold leading-snug text-foreground">
+        {children}
+      </h3>
+    ),
+    normal: ({ children }: any) => (
+      <p className="mb-5 font-body text-[16.5px] leading-[1.75] text-foreground/90">
+        {children}
+      </p>
+    ),
+    blockquote: ({ children }: any) => (
+      <blockquote className="my-7 rounded-r-md border-l-4 border-primary bg-secondary px-6 py-4 font-body text-body-md italic leading-relaxed text-foreground">
+        {children}
+      </blockquote>
+    ),
+  },
+  list: {
+    bullet: ({ children }: any) => (
+      <ul className="mb-5 ml-6 list-disc space-y-2.5 font-body text-[16.5px] leading-[1.7] text-foreground/90 marker:text-primary">
+        {children}
+      </ul>
+    ),
+    number: ({ children }: any) => (
+      <ol className="mb-5 ml-6 list-decimal space-y-2.5 font-body text-[16.5px] leading-[1.7] text-foreground/90 marker:font-semibold marker:text-primary">
+        {children}
+      </ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }: any) => <li className="pl-1">{children}</li>,
+    number: ({ children }: any) => <li className="pl-1">{children}</li>,
+  },
+  marks: {
+    strong: ({ children }: any) => (
+      <strong className="font-semibold text-foreground">{children}</strong>
+    ),
+    link: ({ children, value }: any) => (
+      <a
+        href={value?.href}
+        className="font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+        target={value?.blank ? "_blank" : undefined}
+        rel={value?.blank ? "noopener noreferrer" : undefined}
+      >
+        {children}
+      </a>
+    ),
+    code: ({ children }: any) => (
+      <code className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-mono-sm text-primary">
+        {children}
+      </code>
+    ),
+  },
+  types: {
+    image: ({ value }: any) => {
+      if (!value?.asset?._ref) return null;
+      return (
+        <figure className="my-8 overflow-hidden rounded-lg border border-border bg-secondary">
+          <div className="relative aspect-[16/9] w-full">
+            <Image
+              src={urlFor(value).url()}
+              alt={value.alt || "Article illustration"}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 768px"
+            />
+          </div>
+          {value.caption && (
+            <figcaption className="border-t border-border bg-card px-4 py-2.5 text-center font-body text-body-sm text-muted-foreground">
+              {value.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
     },
-    list: {
-        bullet: ({ children }: any) => <ul className="mb-4 ml-6 list-disc space-y-2">{children}</ul>,
-        number: ({ children }: any) => <ol className="mb-4 ml-6 list-decimal space-y-2">{children}</ol>,
-    },
-    listItem: {
-        bullet: ({ children }: any) => <li className="leading-relaxed">{children}</li>,
-        number: ({ children }: any) => <li className="leading-relaxed">{children}</li>,
-    },
-    marks: {
-        link: ({ children, value }: any) => (
-            <a
-                href={value.href}
-                className="font-medium text-gold underline decoration-gold/30 underline-offset-2 transition-colors hover:decoration-gold"
-                target={value.blank ? '_blank' : undefined}
-                rel={value.blank ? 'noopener noreferrer' : undefined}
-            >
-                {children}
-            </a>
-        ),
-        code: ({ children }: any) => (
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">{children}</code>
-        ),
-    },
-    types: {
-        image: ({ value }: any) => {
-            if (!value?.asset?._ref) return null;
-            return (
-                <div className="relative my-8 aspect-video w-full overflow-hidden rounded-xl bg-muted/10 border border-border/20">
-                    <Image
-                        src={urlFor(value).url()}
-                        alt={value.alt || 'Blog Image'}
-                        fill
-                        className="object-contain"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 896px"
-                    />
-                </div>
-            );
-        },
-    },
+  },
 };
 
-export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-    const post = await client.fetch<SanityDocument>(POST_QUERY, { slug }, { next: { tags: ['post'] } });
+export default async function BlogPost({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = await client.fetch<SanityDocument>(
+    POST_QUERY,
+    { slug },
+    { next: { tags: ["post"] } }
+  );
 
-    if (!post) {
-        notFound();
-    }
+  if (!post) {
+    notFound();
+  }
 
-    const articleJsonLd = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": post.title,
-        "description": post.excerpt,
-        "datePublished": post.date,
-        "author": {
-            "@type": "Person",
-            "name": post.author || "Seven Oak Prestige"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "Seven Oak Prestige",
-            "url": "https://www.sevenoakprestige.com"
-        },
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `https://www.sevenoakprestige.com/blog/${post.slug}`
-        }
-    };
+  const formattedDate = formatDate(post.date);
+  const readingTime = getReadingTime(post.body, post.excerpt);
 
-    return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: {
+      "@type": "Person",
+      name: post.author || "Seven Oak Prestige",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Seven Oak Prestige",
+      url: "https://www.sevenoakprestige.com",
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://www.sevenoakprestige.com/blog/${post.slug}`,
+    },
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+
+      <main>
+        {/* 1. Forest Green Article Header */}
+        <Section surface="forest" className="py-10 md:py-14">
+          <div className="mx-auto max-w-3xl">
+            <PageBreadcrumb
+              surface="forest"
+              className="mb-gutter-lg"
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                { label: post.title },
+              ]}
             />
-            <main className="section-parchment min-h-screen pt-24 pb-16">
-                {/* Header Section */}
-                <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-                    {/* Back Button */}
-                    <Link
-                        href="/blog"
-                        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-gold"
-                    >
-                        <FaArrowLeft className="h-3 w-3" />
-                        Back to Blog
-                    </Link>
 
-                    {/* Tags */}
-                    {post.tags && post.tags.length > 0 && (
-                        <div className="mb-4 flex flex-wrap gap-2">
-                            {post.tags.map((tag: string, idx: number) => (
-                                <span
-                                    key={`${tag}-${idx}`}
-                                    className="inline-flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1 text-xs font-medium text-gold"
-                                >
-                                    <FaTag className="h-2.5 w-2.5" />
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
-                    )}
+            <div className="flex flex-col gap-gutter-md">
+              <h1 className="font-body text-display-md-mobile font-bold leading-tight text-foreground md:text-headline-lg">
+                {post.title}
+              </h1>
 
-                    {/* Title */}
-                    <h1 className="mb-6 text-4xl font-display font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                        {post.title}
-                    </h1>
+              {post.excerpt && (
+                <Text variant="body-lg" muted className="leading-relaxed">
+                  {post.excerpt}
+                </Text>
+              )}
 
-                    {/* Meta Information */}
-                    <div className="mb-8 flex flex-wrap items-center gap-4 border-b pb-6 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                            <FaCalendar className="h-3.5 w-3.5" />
-                            <time dateTime={post.date}>{post.date}</time>
-                        </div>
-                        {post.author && (
-                            <div className="flex items-center gap-2">
-                                <FaUser className="h-3.5 w-3.5" />
-                                <span>{post.author}</span>
-                            </div>
-                        )}
-                    </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-body text-label-sm text-ivory/85">
+                {formattedDate && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar strokeWidth={1.75} className="size-3.5" />
+                    <time dateTime={post.date}>{formattedDate}</time>
+                  </span>
+                )}
+                {post.author && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <User strokeWidth={1.75} className="size-3.5" />
+                    <span>{post.author}</span>
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock strokeWidth={1.75} className="size-3.5" />
+                  <span>{readingTime} min read</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </Section>
 
-                    {/* Hero Image */}
-                    {post.mainImage?.asset && (
-                        <div className="relative mb-10 aspect-video w-full overflow-hidden rounded-2xl shadow-lg border border-border/50 bg-muted/20">
-                            <Image 
-                                src={urlFor(post.mainImage).url()} 
-                                alt={post.title} 
-                                fill 
-                                className="object-cover object-center" 
-                                priority 
-                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 896px"
-                            />
-                        </div>
-                    )}
+        {/* 2. White Reading Canvas */}
+        <Section surface="white" divider className="py-10 md:py-16">
+          <article className="mx-auto max-w-3xl">
+            {post.mainImage?.asset && (
+              <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-secondary">
+                <Image
+                  src={urlFor(post.mainImage).url()}
+                  alt={post.title}
+                  fill
+                  className="object-cover object-center"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+              </div>
+            )}
 
-                    {/* Content */}
-                    <div className="prose prose-lg dark:prose-invert max-w-none">
-                        <PortableText value={post.body} components={portableTextComponents} />
-                    </div>
+            <div className="max-w-none">
+              <PortableText
+                value={post.body}
+                components={portableTextComponents}
+              />
+            </div>
 
-                    {/* Back to Blog Link */}
-                    <div className="mt-12 border-t pt-8">
-                        <Link
-                            href="/blog"
-                            className="btn-gold"
-                        >
-                            <FaArrowLeft className="h-4 w-4 mr-2 inline-block" />
-                            Back to All Articles
-                        </Link>
-                    </div>
-                </article>
-            </main>
-            <Footer />
-        </>
-    );
+            <Separator className="my-10" />
+
+            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+              <Button asChild variant="outline">
+                <Link href="/blog">
+                  <ArrowLeft strokeWidth={1.75} />
+                  <span>Back to all guides</span>
+                </Link>
+              </Button>
+              <Button asChild>
+                <a
+                  href={WA_ARTICLE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Ask our team a question</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+            </div>
+          </article>
+        </Section>
+
+        {/* 3. Ivory Closing Help Band */}
+        <Section surface="ivory" divider className="py-12 md:py-16">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-gutter-sm text-center">
+            <span className="eyebrow">Need UK setup support?</span>
+            <Heading as="h2" variant="headline-sm">
+              Form your UK company with clear guidance from day one.
+            </Heading>
+            <Text variant="body-sm" muted className="max-w-xl">
+              Explore fixed-price UK company formation, London addresses,
+              identity verification, VAT, EORI and accounting services.
+            </Text>
+            <div className="pt-2">
+              <Button asChild variant="outline">
+                <Link href="/services/uk-company-formation-for-non-residents">
+                  <span>View formation packages</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </Section>
+      </main>
+
+      <Footer />
+    </div>
+  );
 }

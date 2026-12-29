@@ -50,7 +50,7 @@ export default function FintechBankingGuidance() {
                         </p>
 
                         <div className="flex flex-col gap-4 sm:flex-row">
-                            <Link href="https://wa.me/447447488755" className="btn-ghost">
+                            <Link href="https://wa.me/447447488755" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10">
                                 {data.hero.btn1}
                             </Link>
                         </div>
@@ -207,7 +207,7 @@ export default function FintechBankingGuidance() {
                     <h2 className="font-display mb-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-foreground">{data.cta.title}</h2>
                     <p className="mb-10 text-lg leading-relaxed text-foreground/80 sm:text-xl lg:text-2xl">{data.cta.subtitle}</p>
                     <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-                        <Link href="https://wa.me/447447488755" className="btn-gold">
+                        <Link href="https://wa.me/447447488755" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                             <FaWhatsapp className="h-5 w-5" />
                             <span>{data.cta.btn}</span>
                         </Link>

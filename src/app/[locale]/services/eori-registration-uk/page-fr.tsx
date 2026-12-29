@@ -325,7 +325,7 @@ function ServiceOrderActions() {
           rel="noopener noreferrer"
           data-service-order="eori"
           data-payment="true"
-          className="btn-gold w-full sm:w-auto gap-2.5"
+          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 w-full sm:w-auto gap-2.5"
         >
           <CreditCard aria-hidden="true" className="h-4 w-4 shrink-0" />
           <span>Payer £60 — Démarrer l’enregistrement EORI GB</span>
