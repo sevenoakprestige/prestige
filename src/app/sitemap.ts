@@ -138,6 +138,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.85,
             lastModified: now,
         }),
+        ...entry('/services/ico-registration', {
+            frPath: '/fr/services/ico-registration',
+            changeFrequency: 'weekly',
+            priority: 0.85,
+            lastModified: now,
+        }),
         ...entry('/services/confirmation-statement', {
             frPath: '/fr/services/confirmation-statement',
             changeFrequency: 'weekly',

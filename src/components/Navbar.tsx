@@ -249,6 +249,14 @@ export default function Navbar() {
             : "Change your UK Ltd name (NM01) for £100, fee included.",
         },
         {
+          name: isFr ? "Enregistrement ICO" : "ICO Registration",
+          href: `${prefix}/services/ico-registration`,
+          image: "/assets/documents-640.webp",
+          description: isFr
+            ? "Enregistrez votre société UK auprès de l'ICO pour 94 £ tout compris."
+            : "Register your UK company with the ICO for £94, fee included.",
+        },
+        {
           name: isFr
             ? "TVA & EORI (sociétés étrangères)"
             : "UK VAT & EORI (Overseas)",
