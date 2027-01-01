@@ -245,7 +245,7 @@ export default function IraqCountryPage() {
               <span className="eyebrow">تأسيس شركة في بريطانيا من العراق</span>
               <Heading as="h1" variant="display-md">
                 تأسيس شركة بريطانية من العراق — تسجيل شركة{" "}
-                <bdi dir="ltr" className="text-gold">
+                <bdi dir="ltr" className="text-primary">
                   LTD
                 </bdi>{" "}
                 عن بُعد
@@ -262,7 +262,7 @@ export default function IraqCountryPage() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a
                     href={WHATSAPP_FORMATION}
                     target="_blank"
@@ -291,7 +291,7 @@ export default function IraqCountryPage() {
                   height={725}
                   loading="eager"
                   alt="تأسيس شركة بريطانية من العراق"
-                  className="aspect-[4/3] w-full rounded-lg border border-gold/30 object-cover"
+                  className="aspect-[4/3] w-full rounded-lg border border-border object-cover"
                 />
               </picture>
             </div>
@@ -464,7 +464,7 @@ export default function IraqCountryPage() {
                   <div>
                     <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
                       <Badge
-                        variant={p.featured ? "gold" : "secondary"}
+                        variant={p.featured ? "forest" : "ghost"}
                         className="w-fit"
                       >
                         {p.tag}
@@ -484,7 +484,7 @@ export default function IraqCountryPage() {
                         {p.features.map((f) => (
                           <li key={f} className="flex items-start gap-2">
                             <Check
-                              strokeWidth={2}
+                              strokeWidth={1.75}
                               className="mt-0.5 size-4 shrink-0 text-primary"
                             />
                             <span>{f}</span>
@@ -527,7 +527,7 @@ export default function IraqCountryPage() {
               {POST_PURCHASE_STEPS.map(([num, title, desc]) => (
                 <Card key={num} variant="ivory" className="h-full">
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {num}
                     </Badge>
                     <CardTitle className="text-title-md">{title}</CardTitle>
@@ -638,7 +638,7 @@ export default function IraqCountryPage() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a
                   href={WHATSAPP_FORMATION}
                   target="_blank"

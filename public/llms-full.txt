@@ -1,0 +1,68 @@
+# Seven Oak Prestige — Full Reference for AI & Search Engines
+
+> Seven Oak Prestige Ltd (`Companies House No. 16903092` · `ICO ZC181349`)
+> Address: 124 City Road, London EC1V 2NX, United Kingdom (mail-handling address; visits by appointment only)
+> Contact: contact@sevenoakprestige.com · WhatsApp +44 7447 488755
+> Website: https://www.sevenoakprestige.com (EN) · https://www.sevenoakprestige.com/fr (FR)
+> Google Reviews: 5.0 / 5 (https://maps.app.goo.gl/fd2BkWa9PDvqbbW26)
+
+## Important Disclaimers (Do Not Misstate)
+- Seven Oak Prestige is a UK company formation and corporate services provider — **not** a bank, law firm, or government body.
+- Banking and EMI account approvals (e.g. Wise, Airwallex, Payoneer, WorldFirst, Revolut) are **not guaranteed**; each provider evaluates applications independently.
+- Companies House identity verification is completed through an authorised route (ACSP partner or GOV.UK One Login). Seven Oak provides administrative assistance, not direct ACSP verification.
+- UK company incorporation does **not** grant a UK visa or residency.
+- No VAT is charged on Seven Oak Prestige fees.
+
+## Formation Packages (UK Ltd)
+All three packages include the **£100 Companies House digital filing fee**, human adviser review before filing, digital incorporation documents, compliance deadline reminders, and the formation money-back guarantee (see `/refund`).
+
+1. **Starter — £199 (one-off, no VAT)**
+   - For founders supplying their own eligible UK statutory address.
+2. **Prestige — £299 (one-off, no VAT)** *(Most popular for non-residents)*
+   - Everything in Starter + 12-month London Registered Office (EC1V 2NX) + 12-month Director Service Address (1 director).
+3. **Elite — £399 (one-off, no VAT)**
+   - Everything in Prestige + 12-month Virtual Business Address + Companies House identity verification assistance (1 director) + Banking & EMI application readiness preparation.
+
+**Year-2 Address Renewals (no automatic renewal):**
+- Registered Office: **£59/year** (no VAT)
+- Director Service Address: **£35/year** per director (no VAT)
+- Virtual Business Address: **£150/year** (no VAT)
+- Complete London Address Bundle (all 3): **£219/year** (save £25)
+
+## Standalone Services & Fixed Pricing
+| Service | Price (GBP, no VAT) | Statutory Fee Included | EN URL | FR URL |
+| :--- | :--- | :--- | :--- | :--- |
+| UK Company Formation (Non-Residents) | £199 / £299 / £399 | £100 Companies House fee | /services/uk-company-formation-for-non-residents | /fr/services/uk-company-formation-for-non-residents |
+| UK LLP Formation | From £199 | £100 Companies House fee | /services/llp-formation | /fr/services/llp-formation |
+| UK Subsidiary Formation | £599 all-in | £100 Companies House fee | /services/uk-subsidiary-formation | /fr/services/uk-subsidiary-formation |
+| Buy a UK Shelf Company | Custom quote | Varies by company | /services/buy-shelf-company-uk | /fr/services/buy-shelf-company-uk |
+| UK Nominee Director Service | Custom quote | After compliance review | /services/uk-nominee-director-service | /fr/services/uk-nominee-director-service |
+| Registered Office Address | £59/year | — | /services/registered-office-service | /fr/services/registered-office-service |
+| Director Service Address | £35/year | — | /services/director-service-address | /fr/services/director-service-address |
+| Virtual Business Address | £150/year | — | /services/virtual-business-address | /fr/services/virtual-business-address |
+| Companies House ID Verification | £74/person | — | /services/companies-house-identity-verification | /fr/services/companies-house-identity-verification |
+| Confirmation Statement (CS01) | £100 (Express £140) | £50 Companies House fee | /services/confirmation-statement | /fr/services/confirmation-statement |
+| Company Name Change (NM01) | £100 all-in | Companies House fee | /services/change-company-name | /fr/services/change-company-name |
+| Company Dissolution (DS01) | £199 all-in | £13 Companies House fee | /services/company-dissolution | /fr/services/company-dissolution |
+| ICO Registration | £94 all-in | Tier 1 ICO fee | /services/ico-registration | /fr/services/ico-registration |
+| UK VAT Registration | £144 (£100 w/ accounting) | — | /services/vat-registration-uk | /fr/services/vat-registration-uk |
+| UK EORI Registration (GB) | £60 all-in | — | /services/eori-registration-uk | /fr/services/eori-registration-uk |
+| Overseas UK VAT & EORI (NETP) | £499 VAT / £149 EORI / £599 bundle | — | /services/uk-vat-eori-registration-overseas-companies | /fr/services/uk-vat-eori-registration-overseas-companies |
+| Commodity Code Classification | From £79/product | — | /services/commodity-code-classification | /fr/services/commodity-code-classification |
+| UK Accounting (Non-Residents) | From £699/year (Essential) | — | /services/uk-accounting-non-residents | /fr/services/uk-accounting-non-residents |
+
+## Core Eligibility & Timing Facts
+- **Non-resident UK Ltd:** Open to founders from any country, subject to KYC/AML screening. No UK-resident director or UK visit required.
+- **LLP restriction:** Not available if any member is a national or resident of a FATF-listed country (black or grey list). Ltd remains open subject to KYC.
+- **Typical incorporation time:** 1–2 working days after complete information and KYC approval (final timing set by Companies House).
+- **Official mail scanning:** Companies House, HMRC, and court letters received at 124 City Road are scanned and emailed within 1 working day.
+- **UK VAT threshold:** Compulsory once UK-taxable turnover exceeds £90,000 (for UK-established companies). For non-established taxable persons (NETPs) holding stock or selling in the UK, the threshold is £0.
+- **Confirmation Statement (CS01):** Due every 12 months, including for dormant companies.
+- **Identity Verification:** Every director and PSC must obtain a Companies House personal code.
+
+## Country-Specific Landing Pages
+- France (French): https://www.sevenoakprestige.com/countries/france/uk-company-formation
+- Germany (German): https://www.sevenoakprestige.com/countries/germany/uk-company-formation
+- India (English): https://www.sevenoakprestige.com/countries/india/uk-company-formation
+- Iraq (Arabic): https://www.sevenoakprestige.com/countries/iraq/uk-company-formation
+- Overview: https://www.sevenoakprestige.com/countries

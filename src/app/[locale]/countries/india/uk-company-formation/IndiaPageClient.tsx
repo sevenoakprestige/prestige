@@ -159,7 +159,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
                     <Check
-                      strokeWidth={2}
+                      strokeWidth={1.75}
                       className="mt-0.5 size-4 shrink-0 text-primary"
                     />
                     <span>{item}</span>
@@ -174,7 +174,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_INDIA} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Ask a question on WhatsApp</span>
@@ -293,7 +293,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
               </span>
               <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
                 <span>Excellent on Google</span>
-                <ArrowUpRight strokeWidth={1.75} className="size-4 text-gold" />
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-primary" />
               </span>
             </a>
           </div>
@@ -331,7 +331,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
                       ].map((i) => (
                         <li key={i} className="flex items-start gap-2">
                           <Check
-                            strokeWidth={2}
+                            strokeWidth={1.75}
                             className="mt-0.5 size-4 shrink-0 text-primary"
                           />
                           <span>{i}</span>
@@ -357,7 +357,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
               <Card variant="selected" className="flex flex-col justify-between">
                 <div>
                   <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
-                    <Badge variant="gold" className="w-fit">
+                    <Badge variant="forest" className="w-fit">
                       Includes banking support
                     </Badge>
                     <CardTitle>Elite</CardTitle>
@@ -379,7 +379,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
                       ].map((i) => (
                         <li key={i} className="flex items-start gap-2">
                           <Check
-                            strokeWidth={2}
+                            strokeWidth={1.75}
                             className="mt-0.5 size-4 shrink-0 text-primary"
                           />
                           <span>{i}</span>
@@ -595,7 +595,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_INDIA} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   <span>Message us on WhatsApp</span>
@@ -603,7 +603,7 @@ export default function IndiaPageClient({ inrRate }: { inrRate: number }) {
               </Button>
             </div>
             <Text variant="body-sm" muted className="max-w-xl">
-              <ShieldCheck className="mr-1.5 inline size-4 text-gold" />
+              <ShieldCheck className="mr-1.5 inline size-4 text-primary" />
               Seven Oak Prestige is not a law firm, accountancy practice or
               bank. Confirm Indian tax and FEMA obligations with your CA.
             </Text>

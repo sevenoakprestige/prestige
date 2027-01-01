@@ -28,6 +28,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { CrossBorderFlowAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
@@ -183,7 +184,7 @@ export default function UKSubsidiaryClient() {
                 </span>
                 <Heading as="h1" variant="display-md">
                   Your overseas company,{" "}
-                  <span className="text-gold">your British subsidiary.</span>
+                  <span className="text-primary">your British subsidiary.</span>
                 </Heading>
                 <Text variant="body-lg" muted prose>
                   Establish a wholly-owned UK limited company for your group. We
@@ -209,7 +210,7 @@ export default function UKSubsidiaryClient() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -222,7 +223,7 @@ export default function UKSubsidiaryClient() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a
                     href={WA_ADVISER}
                     target="_blank"
@@ -240,7 +241,7 @@ export default function UKSubsidiaryClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rated Excellent on Google, read our reviews"
-                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-gold/60"
+                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-primary/30"
                 >
                   <GoogleLogo className="size-5" />
                   <span className="font-label text-label-md font-semibold">
@@ -248,7 +249,7 @@ export default function UKSubsidiaryClient() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center gap-0.5 text-gold"
+                    className="inline-flex items-center gap-0.5 text-primary"
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -263,7 +264,7 @@ export default function UKSubsidiaryClient() {
                   </span>
                   <ArrowUpRight
                     strokeWidth={1.75}
-                    className="size-4 text-gold"
+                    className="size-4 text-primary"
                   />
                 </a>
                 <Text variant="body-sm" muted>
@@ -484,7 +485,7 @@ export default function UKSubsidiaryClient() {
                 <Card key={item} variant="ivory">
                   <CardContent className="flex items-start gap-2.5 p-gutter-md font-body text-body-sm text-foreground">
                     <Check
-                      strokeWidth={2}
+                      strokeWidth={1.75}
                       className="mt-0.5 size-4 shrink-0 text-primary"
                     />
                     <span>{item}</span>
@@ -645,11 +646,12 @@ export default function UKSubsidiaryClient() {
               eyebrow="How it works"
               title="From order to incorporation."
             />
+            <CrossBorderFlowAnimation locale="en" variant="subsidiary" />
             <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
               {HOW_IT_WORKS.map((item) => (
                 <Card key={item.step} variant="ivory" className="h-full">
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {item.step}
                     </Badge>
                     <CardTitle className="text-title-md">{item.title}</CardTitle>
@@ -748,7 +750,7 @@ export default function UKSubsidiaryClient() {
                 {
                   title: "Business banking support",
                   desc: "Readiness guidance for UK companies with overseas directors.",
-                  href: "/services/fintech-banking-guidance",
+                  href: "/resources/uk-business-banking-readiness-assessment",
                 },
                 {
                   title: "Accounting and tax",
@@ -863,7 +865,7 @@ export default function UKSubsidiaryClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_ADVISER} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Speak to an adviser

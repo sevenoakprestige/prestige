@@ -7,8 +7,8 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-border bg-secondary text-foreground [&>svg]:text-gold",
-        gold: "border-border bg-card text-foreground [&>svg]:text-gold",
+        default: "border-border bg-secondary text-foreground [&>svg]:text-primary",
+        gold: "border-border bg-card text-foreground [&>svg]:text-primary",
         forest:
           "border-primary/20 bg-primary-container/50 text-primary-container-foreground [&>svg]:text-primary",
         destructive:

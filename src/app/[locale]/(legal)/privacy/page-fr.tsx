@@ -1,155 +1,172 @@
-import Link from 'next/link';
-import { FaArrowLeft } from 'react-icons/fa';
+import {
+  RefundPolicyView,
+  type RefundPolicyContent,
+} from "../refund/refund-policy-view";
+import { buildWhatsAppUrl } from "@/components/home/home-data";
+
+const CONTENT: RefundPolicyContent = {
+  isFr: true,
+  homeHref: "/fr",
+  homeLabel: "Accueil",
+  termsHref: "/fr/terms",
+  eyebrow: "Conforme au RGPD",
+  title: "Politique de confidentialité",
+  lastUpdated: "Dernière mise à jour : 2025",
+  introParagraphs: [
+    "Cette politique de confidentialité explique comment Seven Oak Prestige Ltd collecte, utilise, stocke et protège vos données personnelles conformément au RGPD britannique, à la loi sur la protection des données de 2018 et au RGPD de l'UE, le cas échéant.",
+  ],
+  backLabel: "Retour à l'accueil",
+  termsButtonLabel: "Conditions générales",
+  tocLabel: "Sommaire",
+  highlights: [
+    {
+      value: "RGPD UK",
+      label: "Conformité légale",
+      detail:
+        "Traitement conforme au RGPD britannique, au Data Protection Act 2018 et au RGPD de l'UE.",
+      icon: "building",
+    },
+    {
+      value: "5 ans",
+      label: "Conservation minimale",
+      detail:
+        "Les données sont conservées au minimum 5 ans ou selon la durée légale requise.",
+      icon: "clock",
+    },
+    {
+      value: "Jamais",
+      label: "Vendues à des tiers",
+      detail:
+        "Partagées uniquement avec les autorités, processeurs de paiement et partenaires de conformité.",
+      icon: "percent",
+    },
+    {
+      value: "18+",
+      label: "Âge minimum",
+      detail: "Nos services sont destinés aux personnes âgées de 18 ans ou plus.",
+      icon: "card",
+    },
+  ],
+  sections: [
+    {
+      id: "section-1",
+      number: "01",
+      title: "Introduction",
+      paragraphs: [
+        "Cette politique de confidentialité explique comment nous collectons, utilisons, stockons et protégeons vos données personnelles conformément au RGPD britannique, à la loi sur la protection des données de 2018 et au RGPD de l'UE, le cas échéant.",
+      ],
+    },
+    {
+      id: "section-2",
+      number: "02",
+      title: "Données que nous collectons",
+      paragraphs: [
+        "Nous pouvons collecter des informations personnelles et professionnelles, y compris des documents d'identification à des fins de conformité.",
+      ],
+    },
+    {
+      id: "section-3",
+      number: "03",
+      title: "Comment nous utilisons vos données",
+      paragraphs: [
+        "Vos données sont utilisées pour fournir des services, vérifier l'identité, traiter les paiements et améliorer notre site web.",
+      ],
+    },
+    {
+      id: "section-4",
+      number: "04",
+      title: "Base légale du traitement",
+      paragraphs: [
+        "Nous traitons les données sur la base de la nécessité du contrat, des obligations légales, des intérêts légitimes et du consentement.",
+      ],
+    },
+    {
+      id: "section-5",
+      number: "05",
+      title: "Partage des données",
+      paragraphs: [
+        "Nous pouvons partager des données avec les autorités, les processeurs de paiement et nos partenaires de conformité. Nous ne vendons jamais de données.",
+      ],
+    },
+    {
+      id: "section-6",
+      number: "06",
+      title: "Transferts internationaux",
+      paragraphs: [
+        "Les transferts de données en dehors du Royaume-Uni / de l'UE sont sécurisés et conformes au RGPD.",
+      ],
+    },
+    {
+      id: "section-7",
+      number: "07",
+      title: "Sécurité des données",
+      paragraphs: [
+        "Nous appliquons le chiffrement, des serveurs sécurisés et des contrôles d'accès.",
+      ],
+    },
+    {
+      id: "section-8",
+      number: "08",
+      title: "Conservation des données",
+      paragraphs: [
+        "Les données sont conservées pour un minimum de 5 ans ou tel que requis par la loi.",
+      ],
+    },
+    {
+      id: "section-9",
+      number: "09",
+      title: "Vos droits",
+      paragraphs: [
+        "Vous pouvez accéder, corriger, supprimer ou vous opposer au traitement de vos données.",
+      ],
+    },
+    {
+      id: "section-10",
+      number: "10",
+      title: "Cookies",
+      paragraphs: [
+        "Les cookies sont utilisés pour l'analyse et les fonctionnalités du site web. Si vous acceptez les cookies, nous chargeons également le widget de chat en direct tawk.to, qui utilise des cookies et traite les messages que vous envoyez ainsi que des informations de base sur le visiteur (page consultée et langue) afin d'assurer l'assistance client. Si vous refusez les cookies, le widget de chat n'est pas chargé.",
+      ],
+    },
+    {
+      id: "section-11",
+      number: "11",
+      title: "Âge minimum",
+      paragraphs: [
+        "Les services sont destinés aux personnes âgées de 18 ans ou plus.",
+      ],
+    },
+    {
+      id: "section-12",
+      number: "12",
+      title: "Modifications de cette politique",
+      paragraphs: ["Les mises à jour seront publiées sur cette page."],
+    },
+  ],
+  contact: {
+    eyebrow: "Contact & droits",
+    title: "Des questions sur cette politique de confidentialité ?",
+    lead: "Contactez notre équipe londonienne pour accéder, corriger, supprimer ou vous opposer au traitement de vos données personnelles.",
+    officeTitle: "Seven Oak Prestige Ltd",
+    addressLines: ["124 City Road", "London EC1V 2NX", "Royaume-Uni"],
+    phoneLabel: "Téléphone",
+    phone: "+44 20 4578 0726",
+    emailLabel: "E-mail",
+    email: "contact@sevenoakprestige.com",
+    subjectsTitle: "Objets d'e-mail recommandés",
+    subjects: [
+      { label: "Données", value: "Data Request" },
+      { label: "Réclamations", value: "Complaint" },
+    ],
+    ctaEmailLabel: "Envoyer un e-mail",
+    ctaWhatsAppLabel: "Écrire sur WhatsApp",
+    whatsAppHref: buildWhatsAppUrl(
+      "Bonjour l'équipe Seven Oak Prestige, j'ai une question sur votre politique de confidentialité."
+    ),
+    copyright: "© 2026 Seven Oak Prestige Ltd. Tous droits réservés.",
+  },
+};
 
 export default function PrivacyPolicyFr() {
-    return (
-        <div className="min-h-screen">
-            {/* Header */}
-            <div className="mx-auto max-w-4xl px-4 pt-32 pb-4 sm:px-6 lg:px-8">
-                <Link
-                    href="/fr"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground/70 transition-colors hover:text-[#d4af37]"
-                >
-                    <FaArrowLeft className="h-4 w-4" />
-                    Retour à l'accueil
-                </Link>
-            </div>
-
-            {/* Content */}
-            <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-                <div className="space-y-8">
-                    {/* Title */}
-                    <div className="text-center">
-                        <h1 className="mb-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                            Politique de confidentialité
-                        </h1>
-                        <p className="text-lg text-foreground/70">Conforme au RGPD</p>
-                        <div className="mx-auto mt-4 h-1 w-24 bg-gradient-to-r from-[#d4af37] to-[#f3d066]"></div>
-                    </div>
-
-                    {/* Company Info */}
-                    <div className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                        <p className="font-semibold text-foreground">Seven Oak Prestige Ltd</p>
-                        <p className="text-sm text-foreground/70">Dernière mise à jour : 2025</p>
-                        <p className="text-sm text-foreground/70">
-                            Email :{' '}
-                            <a href="mailto:contact@sevenoakprestige.com" className="text-[#d4af37] hover:underline">
-                                contact@sevenoakprestige.com
-                            </a>
-                        </p>
-                    </div>
-
-                    {/* Policy Sections */}
-                    <div className="space-y-6">
-                        {/* Section 1 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">1. Introduction</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Cette politique de confidentialité explique comment nous collectons, utilisons, stockons et protégeons vos données personnelles conformément au RGPD britannique, à la loi sur la protection des données de 2018 et au RGPD de l'UE, le cas échéant.
-                            </p>
-                        </section>
-
-                        {/* Section 2 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">2. Données que nous collectons</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Nous pouvons collecter des informations personnelles et professionnelles, y compris des documents d'identification à des fins de conformité.
-                            </p>
-                        </section>
-
-                        {/* Section 3 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">3. Comment nous utilisons vos données</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Vos données sont utilisées pour fournir des services, vérifier l'identité, traiter les paiements et améliorer notre site web.
-                            </p>
-                        </section>
-
-                        {/* Section 4 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">4. Base légale du traitement</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Nous traitons les données sur la base de la nécessité du contrat, des obligations légales, des intérêts légitimes et du consentement.
-                            </p>
-                        </section>
-
-                        {/* Section 5 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">5. Partage des données</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Nous pouvons partager des données avec les autorités, les processeurs de paiement et nos partenaires de conformité. Nous ne vendons jamais de données.
-                            </p>
-                        </section>
-
-                        {/* Section 6 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">6. Transferts internationaux</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Les transferts de données en dehors du Royaume-Uni / de l'UE sont sécurisés et conformes au RGPD.
-                            </p>
-                        </section>
-
-                        {/* Section 7 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">7. Sécurité des données</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Nous appliquons le chiffrement, des serveurs sécurisés et des contrôles d'accès.
-                            </p>
-                        </section>
-
-                        {/* Section 8 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">8. Conservation des données</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Les données sont conservées pour un minimum de 5 ans ou tel que requis par la loi.
-                            </p>
-                        </section>
-
-                        {/* Section 9 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">9. Vos droits</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Vous pouvez accéder, corriger, supprimer ou vous opposer au traitement de vos données.
-                            </p>
-                        </section>
-
-                        {/* Section 10 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">10. Cookies</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Les cookies sont utilisés pour l'analyse et les fonctionnalités du site web. Si vous acceptez les cookies, nous chargeons également le widget de chat en direct tawk.to, qui utilise des cookies et traite les messages que vous envoyez ainsi que des informations de base sur le visiteur (page consultée et langue) afin d'assurer l'assistance client. Si vous refusez les cookies, le widget de chat n'est pas chargé.
-                            </p>
-                        </section>
-
-                        {/* Section 11 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">11. Âge minimum</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Les services sont destinés aux personnes âgées de 18 ans ou plus.
-                            </p>
-                        </section>
-
-                        {/* Section 12 */}
-                        <section className="group relative overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">12. Modifications de cette politique</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Les mises à jour seront publiées sur cette page.
-                            </p>
-                        </section>
-
-                        {/* Contact */}
-                        <section className="rounded-xl border border-[#d4af37]/40 bg-gradient-to-br from-[#d4af37]/5 to-transparent p-6 backdrop-blur-sm">
-                            <h2 className="mb-3 text-2xl font-bold text-foreground">Contact</h2>
-                            <p className="leading-relaxed text-foreground/80">
-                                Pour toute question concernant cette politique de confidentialité, veuillez nous contacter à l'adresse suivante :{' '}
-                                <a href="mailto:contact@sevenoakprestige.com" className="font-semibold text-[#d4af37] hover:underline">
-                                    contact@sevenoakprestige.com
-                                </a>
-                            </p>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+  return <RefundPolicyView content={CONTENT} />;
 }

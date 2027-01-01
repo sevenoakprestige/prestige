@@ -91,7 +91,7 @@ export function Heading({
   return (
     <Tag
       className={cn(
-        "text-primary [[data-surface='forest']_&]:text-foreground",
+        "text-primary",
         headingStyles[variant],
         className
       )}
@@ -218,7 +218,7 @@ export function BrandLogo({
       />
       {wordmark && (
         <span className="flex flex-col">
-          <span className="font-headline text-title-lg leading-tight text-primary [[data-surface='forest']_&]:text-foreground">
+          <span className="font-headline text-title-lg leading-tight text-primary">
             {wordmark}
           </span>
           {tagline && (
@@ -246,26 +246,26 @@ export function BrandIcon({
   className,
 }: BrandIconProps) {
   const iconDims =
-    size === "sm" ? "size-4" : size === "lg" ? "size-6" : "size-5";
+    size === "sm" ? "size-5" : size === "lg" ? "size-7" : "size-6";
 
   if (!framed) {
     return (
       <Icon
         strokeWidth={1.75}
         aria-hidden="true"
-        className={cn(iconDims, "shrink-0 text-gold", className)}
+        className={cn(iconDims, "shrink-0 text-primary", className)}
       />
     );
   }
 
   const boxDims =
-    size === "sm" ? "size-8" : size === "lg" ? "size-12" : "size-10";
+    size === "sm" ? "size-10" : size === "lg" ? "size-14" : "size-12";
 
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-gold",
+        "inline-flex shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-primary",
         boxDims,
         className
       )}
@@ -290,7 +290,7 @@ export function Metric({
 }: MetricProps) {
   return (
     <div className={cn("flex flex-col gap-gutter-xs", className)} {...props}>
-      <span className="font-mono text-headline-md font-semibold tabular-nums text-primary [[data-surface='forest']_&]:text-gold">
+      <span className="font-mono text-headline-md font-semibold tabular-nums text-primary">
         {value}
       </span>
       <span className="font-label text-label-md text-foreground">{label}</span>

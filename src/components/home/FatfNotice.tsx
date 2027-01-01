@@ -6,6 +6,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FATF_LIST } from "./home-data";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n/TranslationContext";
 
 export interface FatfNoticeProps {
   warn?: boolean;
@@ -20,6 +21,8 @@ export function FatfNotice({
   defaultOpen = false,
   className,
 }: FatfNoticeProps) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   const [open, setOpen] = React.useState(defaultOpen);
 
   return (
@@ -39,12 +42,15 @@ export function FatfNotice({
         <div className="space-y-2.5">
           <p className="font-body text-body-sm leading-relaxed text-foreground">
             <strong className="font-semibold text-foreground">
-              LLP eligibility notice:
+              {isFr ? "Avis d’éligibilité LLP :" : "LLP eligibility notice:"}
             </strong>{" "}
-            LLPs are not available if any member is a national or resident of a
-            FATF-listed country.{" "}
+            {isFr
+              ? "Les LLP ne sont pas disponibles si un associé est ressortissant ou résident d’un pays listé par le GAFI (FATF)."
+              : "LLPs are not available if any member is a national or resident of a FATF-listed country."}{" "}
             <span className="text-muted-foreground">
-              LTD is open to founders from every country, subject to KYC.
+              {isFr
+                ? "La LTD reste ouverte à tous les pays, sous réserve de KYC."
+                : "LTD is open to founders from every country, subject to KYC."}
             </span>
           </p>
 
@@ -55,7 +61,7 @@ export function FatfNotice({
               onClick={onSwitchToLtd}
               className="w-full justify-center sm:w-auto"
             >
-              Choose LTD instead
+              {isFr ? "Choisir LTD à la place" : "Choose LTD instead"}
             </Button>
             <Button
               type="button"
@@ -66,9 +72,9 @@ export function FatfNotice({
               className="h-auto min-h-9 w-full max-w-full justify-between whitespace-normal bg-card py-2 text-left sm:w-auto sm:justify-center"
             >
               <span className="leading-snug">
-                See the FATF list{" "}
+                {isFr ? "Voir la liste GAFI" : "See the FATF list"}{" "}
                 <span className="font-normal text-muted-foreground">
-                  (updated {FATF_LIST.updated})
+                  ({isFr ? "mis à jour" : "updated"} {FATF_LIST.updated})
                 </span>
               </span>
               <ChevronDown

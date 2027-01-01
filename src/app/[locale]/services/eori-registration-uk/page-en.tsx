@@ -24,6 +24,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { CrossBorderFlowAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
@@ -229,7 +230,7 @@ export default function EoriRegistrationPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -242,7 +243,7 @@ export default function EoriRegistrationPageEn() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_EORI} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Message us on WhatsApp</span>
@@ -328,6 +329,7 @@ export default function EoriRegistrationPageEn() {
               eyebrow="GB or XI"
               title="Which EORI number your company needs."
             />
+            <CrossBorderFlowAnimation locale="en" variant="eori" />
             <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
               {[
                 {
@@ -353,7 +355,7 @@ export default function EoriRegistrationPageEn() {
                   <CardHeader className="gap-gutter-sm">
                     <div className="flex items-center justify-between">
                       <BrandIcon icon={item.icon} framed size="sm" />
-                      <Badge variant="mono">{item.code}</Badge>
+                      <Badge variant="ghost" className="font-mono tabular-nums">{item.code}</Badge>
                     </div>
                     <CardTitle className="text-title-md">{item.title}</CardTitle>
                   </CardHeader>
@@ -426,7 +428,7 @@ export default function EoriRegistrationPageEn() {
                       key={item}
                       className="flex items-start gap-2.5 font-body text-body-sm"
                     >
-                      <ShieldCheck className="mt-0.5 size-4 shrink-0 text-gold" />
+                      <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -499,7 +501,7 @@ export default function EoriRegistrationPageEn() {
                   title: "Overseas VAT & EORI",
                   desc: "Register your existing foreign company with no UK company needed.",
                   price: "£599 bundle",
-                  href: "/services/uk-vat-eori-overseas-companies",
+                  href: "/services/uk-vat-eori-registration-overseas-companies",
                 },
               ].map((item) => (
                 <Card
@@ -519,7 +521,7 @@ export default function EoriRegistrationPageEn() {
                     </CardContent>
                   </div>
                   <CardFooter>
-                    <Badge variant="mono">{item.price}</Badge>
+                    <Badge variant="ghost" className="font-mono tabular-nums">{item.price}</Badge>
                     <Button asChild variant="outline" size="sm">
                       <Link href={item.href}>
                         Explore
@@ -587,7 +589,7 @@ export default function EoriRegistrationPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_EORI} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Message us on WhatsApp
@@ -607,7 +609,7 @@ export default function EoriRegistrationPageEn() {
                 ))}
               </span>
               <span>Verified client reviews on Google</span>
-              <ArrowUpRight className="size-4 text-gold" />
+              <ArrowUpRight className="size-4 text-primary" />
             </a>
           </div>
         </Section>

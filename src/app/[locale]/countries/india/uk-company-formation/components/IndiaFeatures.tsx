@@ -68,7 +68,7 @@ export default function IndiaFeatures() {
                                     "Companies House identity verification applies to relevant directors and PSCs"
                                 ].map((item, i) => (
                                     <li key={i} className="flex items-start gap-3">
-                                        <FaCheckCircle className="mt-1 h-5 w-5 text-[#d4af37] shrink-0" />
+                                        <FaCheckCircle className="mt-1 size-5 text-[#d4af37] shrink-0" />
                                         <span className="font-medium text-foreground">{item}</span>
                                     </li>
                                 ))}

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaWhatsapp, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaStar } from "react-icons/fa";
+import { Linkedin, Mail, MapPin, MessageCircle, Star } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import { Button } from "./ui/button";
 import { useTranslation } from '@/i18n/TranslationContext';
@@ -22,7 +22,7 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer data-surface="forest" className="section-dark border-t border-gold/30 px-6 py-16 scroll-mt-20">
+        <footer data-surface="forest" className="bg-background text-foreground border-t border-white/15 px-6 py-16 scroll-mt-20">
             {/* Main Footer */}
             <div>
                 <div className="mx-auto max-w-container grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.8fr_1fr]">
@@ -53,16 +53,16 @@ export default function Footer() {
 
                         {/* Contact Info */}
                         <div className="mt-6 space-y-3 text-muted-foreground">
-                            <a href="mailto:contact@sevenoakprestige.com" className="flex items-center gap-3 hover:text-gold-soft transition-colors">
-                                <FaEnvelope className="text-gold shrink-0 text-base" />
+                            <a href="mailto:contact@sevenoakprestige.com" className="flex items-center gap-3 hover:text-white transition-colors">
+                                <Mail strokeWidth={1.75} className="size-4 shrink-0 text-white/80" />
                                 <span>contact@sevenoakprestige.com</span>
                             </a>
-                            <a href="https://wa.me/447447488755" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-gold-soft transition-colors">
-                                <FaWhatsapp className="text-gold shrink-0 text-base" />
+                            <a href="https://wa.me/447447488755" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
+                                <MessageCircle strokeWidth={1.75} className="size-4 shrink-0 text-white/80" />
                                 <span>+44 7447 488755</span>
                             </a>
-                            <div className="flex items-center gap-3 hover:text-gold-soft transition-colors">
-                                <FaMapMarkerAlt className="text-gold shrink-0 text-base" />
+                            <div className="flex items-center gap-3 hover:text-white transition-colors">
+                                <MapPin strokeWidth={1.75} className="size-4 shrink-0 text-white/80" />
                                 <span className="italic">{t.nav.visitsByAppointment}</span>
                             </div>
                         </div>
@@ -73,37 +73,34 @@ export default function Footer() {
                         <p className="eyebrow">{t.nav.services}</p>
                         <ul className="mt-5 space-y-3 text-muted-foreground">
                             <li>
-                                <Link href={`${prefix}/services/uk-company-formation-for-non-residents`} className="transition-colors hover:text-gold-soft">{t.nav.nonResidentsPackage}</Link>
+                                <Link href={`${prefix}/services/uk-company-formation-for-non-residents`} className="transition-colors hover:text-white">{t.nav.nonResidentsPackage}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/buy-shelf-company-uk`} className="transition-colors hover:text-gold-soft">{t.nav.shelfCompany}</Link>
+                                <Link href={`${prefix}/services/buy-shelf-company-uk`} className="transition-colors hover:text-white">{t.nav.shelfCompany}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/uk-nominee-director-service`} className="transition-colors hover:text-gold-soft">{t.nav.nomineeDirector}</Link>
+                                <Link href={`${prefix}/services/uk-nominee-director-service`} className="transition-colors hover:text-white">{t.nav.nomineeDirector}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/uk-accounting-non-residents`} className="transition-colors hover:text-gold-soft">{t.nav.accounting}</Link>
+                                <Link href={`${prefix}/services/uk-accounting-non-residents`} className="transition-colors hover:text-white">{t.nav.accounting}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/registered-office-service`} className="transition-colors hover:text-gold-soft">{t.nav.registeredOffice}</Link>
+                                <Link href={`${prefix}/services/registered-office-service`} className="transition-colors hover:text-white">{t.nav.registeredOffice}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/director-service-address`} className="transition-colors hover:text-gold-soft">{t.nav.serviceAddress}</Link>
+                                <Link href={`${prefix}/services/director-service-address`} className="transition-colors hover:text-white">{t.nav.serviceAddress}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/virtual-business-address`} className="transition-colors hover:text-gold-soft">{t.nav.businessAddress}</Link>
+                                <Link href={`${prefix}/services/virtual-business-address`} className="transition-colors hover:text-white">{t.nav.businessAddress}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/fintech-banking-guidance`} className="transition-colors hover:text-gold-soft">{t.nav.fintechGuidance}</Link>
+                                <Link href={`${prefix}/services/companies-house-identity-verification`} className="transition-colors hover:text-white">{t.nav.chVerification}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/companies-house-identity-verification`} className="transition-colors hover:text-gold-soft">{t.nav.chVerification}</Link>
+                                <Link href={`${prefix}/services/vat-registration-uk`} className="transition-colors hover:text-white">{t.nav.vatRegistration}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/services/vat-registration-uk`} className="transition-colors hover:text-gold-soft">{t.nav.vatRegistration}</Link>
-                            </li>
-                            <li>
-                                <Link href={`${prefix}/services/eori-registration-uk`} className="transition-colors hover:text-gold-soft">{t.nav.eoriRegistration}</Link>
+                                <Link href={`${prefix}/services/eori-registration-uk`} className="transition-colors hover:text-white">{t.nav.eoriRegistration}</Link>
                             </li>
                         </ul>
                     </div>
@@ -113,35 +110,35 @@ export default function Footer() {
                         <p className="eyebrow">{t.nav.legal}</p>
                         <ul className="mt-5 space-y-3 text-muted-foreground">
                             <li>
-                                <Link href={`${prefix}/terms`} className="transition-colors hover:text-gold-soft">{t.nav.termsAndConditions}</Link>
+                                <Link href={`${prefix}/terms`} className="transition-colors hover:text-white">{t.nav.termsAndConditions}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/refund`} className="transition-colors hover:text-gold-soft">{t.nav.refundPolicy}</Link>
+                                <Link href={`${prefix}/refund`} className="transition-colors hover:text-white">{t.nav.refundPolicy}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/privacy`} className="transition-colors hover:text-gold-soft">{t.nav.privacyPolicy}</Link>
+                                <Link href={`${prefix}/privacy`} className="transition-colors hover:text-white">{t.nav.privacyPolicy}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/security`} className="transition-colors hover:text-gold-soft">{t.nav.trustAndSecurity}</Link>
+                                <Link href={`${prefix}/security`} className="transition-colors hover:text-white">{t.nav.trustAndSecurity}</Link>
                             </li>
                         </ul>
 
                         <p className="eyebrow mt-8">{t.nav.useful}</p>
                         <ul className="mt-5 space-y-3 text-muted-foreground">
                             <li>
-                                <Link href={`${prefix}/about`} className="transition-colors hover:text-gold-soft">{t.nav.about}</Link>
+                                <Link href={`${prefix}/about`} className="transition-colors hover:text-white">{t.nav.about}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/partners`} className="transition-colors hover:text-gold-soft">{t.nav.partners}</Link>
+                                <Link href={`${prefix}/partners`} className="transition-colors hover:text-white">{t.nav.partners}</Link>
                             </li>
                             <li>
-                                <Link href={`/blog`} className="transition-colors hover:text-gold-soft">{t.nav.blogs}</Link>
+                                <Link href={`/blog`} className="transition-colors hover:text-white">{t.nav.blogs}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/consultation`} className="transition-colors hover:text-gold-soft">{t.nav.bookConsultation}</Link>
+                                <Link href={`${prefix}/consultation`} className="transition-colors hover:text-white">{t.nav.bookConsultation}</Link>
                             </li>
                             <li>
-                                <Link href={`${prefix}/site-map`} className="transition-colors hover:text-gold-soft">{t.nav.sitemap}</Link>
+                                <Link href={`${prefix}/site-map`} className="transition-colors hover:text-white">{t.nav.sitemap}</Link>
                             </li>
                         </ul>
                     </div>
@@ -156,7 +153,7 @@ export default function Footer() {
                             onClick={handleWhatsAppClick}
                             className="w-full"
                         >
-                            <FaWhatsapp size={18} />
+                            <MessageCircle strokeWidth={1.75} className="size-[18px]" />
                             {t.nav.whatsappNow}
                         </Button>
 
@@ -171,7 +168,7 @@ export default function Footer() {
                                     className="footer-social-link"
                                     aria-label="LinkedIn"
                                 >
-                                    <FaLinkedin size={22} />
+                                    <Linkedin strokeWidth={1.75} className="size-5" />
                                 </Link>
                             </div>
                         </div>
@@ -197,11 +194,11 @@ export default function Footer() {
                                     <div className="flex items-center gap-2">
                                         <span className="text-2xl font-bold text-white leading-none">5.00</span>
                                         <div className="flex text-[#FBBC05] gap-0.5">
-                                            <FaStar size={16} />
-                                            <FaStar size={16} />
-                                            <FaStar size={16} />
-                                            <FaStar size={16} />
-                                            <FaStar size={16} />
+                                            <Star strokeWidth={1.75} className="size-4 fill-[#FBBC05]" />
+                                            <Star strokeWidth={1.75} className="size-4 fill-[#FBBC05]" />
+                                            <Star strokeWidth={1.75} className="size-4 fill-[#FBBC05]" />
+                                            <Star strokeWidth={1.75} className="size-4 fill-[#FBBC05]" />
+                                            <Star strokeWidth={1.75} className="size-4 fill-[#FBBC05]" />
                                         </div>
                                         <span className="text-sm text-gray-300 ml-1"></span>
                                     </div>

@@ -50,7 +50,13 @@ export async function generateMetadata({
     };
 }
 
-export default function Page() {
+export default async function Page({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    const isFr = locale === 'fr';
     const faqLd = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -63,7 +69,7 @@ export default function Page() {
     const serviceLd = {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'UK company formation',
+        name: isFr ? 'Création de société au Royaume-Uni' : 'UK company formation',
         provider: { '@type': 'Organization', name: 'Seven Oak Prestige Ltd' },
         areaServed: 'Worldwide',
         offers: PLAN_ORDER.map((id) => ({

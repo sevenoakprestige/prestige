@@ -28,6 +28,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { CrossBorderFlowAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
@@ -159,7 +160,7 @@ export default function OverseasVatClient() {
                 </span>
                 <Heading as="h1" variant="display-md">
                   UK VAT & EORI registration{" "}
-                  <span className="text-gold">for overseas companies.</span>
+                  <span className="text-primary">for overseas companies.</span>
                 </Heading>
                 <Text variant="body-lg" muted prose>
                   Importing goods or selling from UK stock? Register your
@@ -178,7 +179,7 @@ export default function OverseasVatClient() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -191,7 +192,7 @@ export default function OverseasVatClient() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Message us on WhatsApp</span>
@@ -205,7 +206,7 @@ export default function OverseasVatClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rated Excellent on Google, read our reviews"
-                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-gold/60"
+                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-primary/30"
                 >
                   <GoogleLogo className="size-5" />
                   <span className="font-label text-label-md font-semibold">
@@ -213,7 +214,7 @@ export default function OverseasVatClient() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center gap-0.5 text-gold"
+                    className="inline-flex items-center gap-0.5 text-primary"
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -228,7 +229,7 @@ export default function OverseasVatClient() {
                   </span>
                   <ArrowUpRight
                     strokeWidth={1.75}
-                    className="size-4 text-gold"
+                    className="size-4 text-primary"
                   />
                 </a>
               </div>
@@ -240,7 +241,7 @@ export default function OverseasVatClient() {
                 <CardHeader className="gap-gutter-xs pb-gutter-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="eyebrow">Recommended bundle</span>
-                    <Badge variant="gold">Save £49</Badge>
+                    <Badge variant="forest">Save £49</Badge>
                   </div>
                   <CardTitle className="font-headline text-headline-sm">
                     UK VAT & EORI package
@@ -377,6 +378,7 @@ export default function OverseasVatClient() {
               title="Two numbers, two different jobs."
               description="Most overseas companies that import and sell goods in the UK need both."
             />
+            <CrossBorderFlowAnimation locale="en" variant="overseas" />
             <Card className="overflow-hidden">
               <Table>
                 <TableHeader>
@@ -460,7 +462,7 @@ export default function OverseasVatClient() {
                     <div>
                       <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
                         {pkg.badge && (
-                          <Badge variant="gold" className="w-fit">
+                          <Badge variant="forest" className="w-fit">
                             {pkg.badge}
                           </Badge>
                         )}
@@ -483,7 +485,7 @@ export default function OverseasVatClient() {
                               className="flex items-start gap-2 font-body text-body-sm text-foreground"
                             >
                               <Check
-                                strokeWidth={2}
+                                strokeWidth={1.75}
                                 className="mt-0.5 size-4 shrink-0 text-primary"
                               />
                               <span>{f}</span>
@@ -529,7 +531,7 @@ export default function OverseasVatClient() {
               {HOW_IT_WORKS.map((item) => (
                 <Card key={item.step} className="h-full">
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {item.step}
                     </Badge>
                     <CardTitle className="text-title-md">{item.title}</CardTitle>
@@ -689,8 +691,8 @@ export default function OverseasVatClient() {
         {/* Client reviews (shared landing page carousel) */}
         <ReviewsSection surface="white" divider />
 
-        {/* 11. White — Standard FAQ Section */}
-        <Section id="faq" surface="white" divider>
+        {/* 11. Ivory — Standard FAQ Section */}
+        <Section id="faq" surface="ivory" divider>
           <div className="flex flex-col gap-gutter-xl">
             <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
               <div className="flex flex-col gap-gutter-sm">
@@ -701,6 +703,12 @@ export default function OverseasVatClient() {
                 <Text variant="body-md" muted>
                   Clear answers on NETP rules, thresholds, Amazon FBA, Shopify
                   and postponed VAT accounting.
+                </Text>
+                <Text variant="body-sm" muted className="pt-2">
+                  Seven Oak Prestige prepares and manages your registration
+                  applications. HMRC alone decides whether to register your
+                  business and how long it takes. Not tax or customs advice for
+                  your specific transactions.
                 </Text>
               </div>
               <Accordion type="single" collapsible defaultValue="faq-0">
@@ -742,7 +750,7 @@ export default function OverseasVatClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Message us on WhatsApp

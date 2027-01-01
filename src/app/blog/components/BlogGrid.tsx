@@ -295,7 +295,7 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
                   key={category}
                   type="button"
                   size="sm"
-                  variant={isSelected ? "default" : "gold-outline"}
+                  variant={isSelected ? "default" : "outline"}
                   onClick={() => setSelectedCategory(category)}
                 >
                   <span>{category}</span>

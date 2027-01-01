@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-reac
 import { Section, SectionHeader } from "@/components/ds";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useTranslation } from "@/i18n/TranslationContext";
 
 export interface GuideItem {
   title: string;
@@ -35,7 +36,7 @@ export const HOME_GUIDES: GuideItem[] = [
   {
     title: "After UK company formation checklist",
     href: "/blog/what-to-do-after-uk-company-formation-non-resident",
-    image: "/assets/documents-640.webp",
+    image: "/assets/shelf-hero-640.webp",
     excerpt:
       "Banking readiness, HMRC registrations, accounting deadlines and key compliance steps for your first year.",
     readingTime: "5 min read",
@@ -51,6 +52,41 @@ export const HOME_GUIDES: GuideItem[] = [
 ];
 
 export const NON_RESIDENT_GUIDES: GuideItem[] = HOME_GUIDES;
+
+const HOME_GUIDES_FR: GuideItem[] = [
+  {
+    title: "Création de société au Royaume-Uni pour non-résidents",
+    href: "/blog/uk-company-formation-for-non-residents",
+    image: "/assets/nr-hero-skyline-640.webp",
+    excerpt:
+      "Guide complet pour enregistrer une société britannique à responsabilité limitée depuis l'étranger, incluant les frais et les délais.",
+    readingTime: "6 min de lecture",
+  },
+  {
+    title: "Siège social vs adresse de service du dirigeant",
+    href: "/blog/registered-office-vs-director-service-address-uk",
+    image: "/assets/address-registered-640.webp",
+    excerpt:
+      "Comprenez quelle adresse britannique apparaît au registre public et comment protéger votre vie privée résidentielle.",
+    readingTime: "5 min de lecture",
+  },
+  {
+    title: "Checklist après la création d'une société britannique",
+    href: "/blog/what-to-do-after-uk-company-formation-non-resident",
+    image: "/assets/shelf-hero-640.webp",
+    excerpt:
+      "Préparation bancaire, immatriculations HMRC, échéances comptables et étapes clés de conformité pour votre première année.",
+    readingTime: "5 min de lecture",
+  },
+  {
+    title: "Compte bancaire professionnel au Royaume-Uni pour non-résidents",
+    href: "/blog/uk-business-bank-account-indian-residents",
+    image: "/assets/banking-readiness-640.webp",
+    excerpt:
+      "Ce que les banques et les établissements fintech vérifient avant d'approuver un compte pour des sociétés britanniques détenues depuis l'étranger.",
+    readingTime: "5 min de lecture",
+  },
+];
 
 export const INDIA_GUIDES: GuideItem[] = [
   {
@@ -88,7 +124,7 @@ export const INDIA_GUIDES: GuideItem[] = [
   {
     title: "FEMA & RBI rules for UK companies",
     href: "/blog/fema-rbi-rules-uk-company-indian-founders",
-    image: "/assets/documents-640.webp",
+    image: "/assets/shelf-hero-640.webp",
     excerpt:
       "Key overseas direct investment (ODI) compliance points for Indian founders incorporating abroad.",
     readingTime: "5 min read",
@@ -147,7 +183,7 @@ export const FRANCE_GUIDES: GuideItem[] = [
   {
     title: "Vérification d'identité Companies House (France)",
     href: "/blog/companies-house-identity-verification-france",
-    image: "/assets/documents-640.webp",
+    image: "/assets/shelf-hero-640.webp",
     excerpt:
       "Comment valider votre identité de dirigeant depuis la France avec les nouvelles exigences britanniques.",
     readingTime: "4 min de lecture",
@@ -190,7 +226,7 @@ export const GERMANY_GUIDES: GuideItem[] = [
   {
     title: "After UK company formation checklist",
     href: "/blog/what-to-do-after-uk-company-formation-non-resident",
-    image: "/assets/documents-640.webp",
+    image: "/assets/shelf-hero-640.webp",
     excerpt:
       "Geschäftskonto, HMRC-Registrierung und erste Compliance-Fristen nach der Gründung.",
     readingTime: "5 Min. Lesezeit",
@@ -225,7 +261,7 @@ export const IRAQ_GUIDES: GuideItem[] = [
   {
     title: "التحقق من الهوية في Companies House",
     href: "/blog/companies-house-identity-verification-iraqi-residents",
-    image: "/assets/documents-640.webp",
+    image: "/assets/shelf-hero-640.webp",
     excerpt:
       "خطوات إكمال التحقق من الهوية الإلزامي للمديرين المقيمين في العراق.",
     readingTime: "٤ دقائق قراءة",
@@ -248,18 +284,53 @@ interface RelatedGuidesSectionProps {
 
 export function RelatedGuidesSection({
   guides = HOME_GUIDES,
-  title = "Practical guides for international founders",
-  description = "Clear, plain-English guides on UK company formation, addresses, banking readiness and ongoing compliance.",
+  title,
+  description,
   surface = "white",
   divider = true,
-  viewAllLabel = "View all guides",
+  viewAllLabel,
   viewAllHref = "/blog",
-  readMoreLabel = "Read Article",
-  prevLabel = "Scroll guides left",
-  nextLabel = "Scroll guides right",
+  readMoreLabel,
+  prevLabel,
+  nextLabel,
   dir,
 }: RelatedGuidesSectionProps) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
+
+  const resolveHref = (href: string) =>
+    isFr &&
+    href.startsWith("/") &&
+    !href.startsWith("/blog") &&
+    href !== "/fr" &&
+    !href.startsWith("/fr/")
+      ? `/fr${href}`
+      : href;
+
+  const resolvedGuides =
+    isFr && guides === HOME_GUIDES ? HOME_GUIDES_FR : guides;
+  const resolvedTitle =
+    title ??
+    (isFr
+      ? "Guides pratiques pour fondateurs internationaux"
+      : "Practical guides for international founders");
+  const resolvedDescription =
+    description ??
+    (isFr
+      ? "Guides clairs sur la création de société au Royaume-Uni, les adresses, la préparation bancaire et la conformité continue."
+      : "Clear, plain-English guides on UK company formation, addresses, banking readiness and ongoing compliance.");
+  const resolvedViewAllLabel =
+    viewAllLabel ?? (isFr ? "Voir tous les guides" : "View all guides");
+  const resolvedViewAllHref = resolveHref(viewAllHref);
+  const resolvedReadMoreLabel =
+    readMoreLabel ?? (isFr ? "Lire l'article" : "Read Article");
+  const resolvedPrevLabel =
+    prevLabel ??
+    (isFr ? "Faire défiler les guides vers la gauche" : "Scroll guides left");
+  const resolvedNextLabel =
+    nextLabel ??
+    (isFr ? "Faire défiler les guides vers la droite" : "Scroll guides right");
 
   const scrollByCard = (direction: "prev" | "next") => {
     const el = scrollRef.current;
@@ -277,15 +348,15 @@ export function RelatedGuidesSection({
     <Section id="guides" surface={surface} divider={divider} dir={dir}>
       <div className="flex flex-col gap-gutter-lg">
         <SectionHeader
-          title={title}
-          description={description}
+          title={resolvedTitle}
+          description={resolvedDescription}
           actions={
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label={prevLabel}
+                aria-label={resolvedPrevLabel}
                 onClick={() => scrollByCard("prev")}
                 className="shrink-0 bg-card"
               >
@@ -295,15 +366,15 @@ export function RelatedGuidesSection({
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label={nextLabel}
+                aria-label={resolvedNextLabel}
                 onClick={() => scrollByCard("next")}
                 className="shrink-0 bg-card"
               >
                 <ChevronRight strokeWidth={1.75} className="size-4" />
               </Button>
               <Button variant="outline" size="sm" asChild>
-                <Link href={viewAllHref}>
-                  <span>{viewAllLabel}</span>
+                <Link href={resolvedViewAllHref}>
+                  <span>{resolvedViewAllLabel}</span>
                   <ArrowUpRight strokeWidth={1.75} />
                 </Link>
               </Button>
@@ -313,11 +384,11 @@ export function RelatedGuidesSection({
 
         <div
           ref={scrollRef}
-          aria-label="Helpful guides carousel"
+          aria-label={isFr ? "Carrousel de guides pratiques" : "Helpful guides carousel"}
           tabIndex={0}
           className="flex snap-x snap-mandatory gap-gutter-md overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
-          {guides.map((guide) => (
+          {resolvedGuides.map((guide) => (
             <Card
               key={guide.href}
               variant="interactive"
@@ -336,7 +407,7 @@ export function RelatedGuidesSection({
 
               <div className="flex flex-1 flex-col gap-2.5 p-5 pt-4 sm:p-6 sm:pt-4">
                 <h3 className="line-clamp-2 font-body text-[17px] font-bold leading-[1.35] text-foreground transition-colors duration-150 group-hover:text-primary">
-                  <Link href={guide.href} className="focus:outline-none">
+                  <Link href={resolveHref(guide.href)} className="focus:outline-none">
                     <span className="absolute inset-0" aria-hidden="true" />
                     {guide.title}
                   </Link>
@@ -348,7 +419,7 @@ export function RelatedGuidesSection({
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                   <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-primary">
-                    <span>{readMoreLabel}</span>
+                    <span>{resolvedReadMoreLabel}</span>
                     <ArrowRight
                       strokeWidth={1.75}
                       className="size-4 transition-transform duration-150 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"

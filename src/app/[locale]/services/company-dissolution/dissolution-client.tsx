@@ -21,7 +21,10 @@ import {
 import Footer from "@/components/Footer";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { BrandIcon, Heading, Section, SectionHeader, Text } from "@/components/ds";
+import { FilingStampAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import { PaymentLogos } from "@/components/home/PaymentLogos";
 import {
   buildWhatsAppUrl,
   CHECKOUT_WORKER_ENDPOINT,
@@ -501,7 +504,7 @@ export default function CompanyDissolutionClient() {
                 </span>
                 <Heading as="h1" variant="display-md">
                   Dissolve your UK company properly.{" "}
-                  <span className="text-gold">£199 all-in, done for you.</span>
+                  <span className="text-primary">£199 all-in, done for you.</span>
                 </Heading>
                 <Text variant="body-lg" muted prose>
                   Closing a company is more than filing a form. We check it{" "}
@@ -525,7 +528,7 @@ export default function CompanyDissolutionClient() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -538,7 +541,7 @@ export default function CompanyDissolutionClient() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_CLOSE} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Ask us</span>
@@ -552,7 +555,7 @@ export default function CompanyDissolutionClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rated Excellent on Google, read our reviews"
-                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-gold/60"
+                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-primary/30"
                 >
                   <GoogleLogo className="size-5" />
                   <span className="font-label text-label-md font-semibold">
@@ -560,7 +563,7 @@ export default function CompanyDissolutionClient() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center gap-0.5 text-gold"
+                    className="inline-flex items-center gap-0.5 text-primary"
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -575,7 +578,7 @@ export default function CompanyDissolutionClient() {
                   </span>
                   <ArrowUpRight
                     strokeWidth={1.75}
-                    className="size-4 text-gold"
+                    className="size-4 text-primary"
                   />
                 </a>
               </div>
@@ -623,7 +626,7 @@ export default function CompanyDissolutionClient() {
                           <Button
                             type="button"
                             size="sm"
-                            variant={val === "1" ? "destructive" : "outline"}
+                            variant={val === "1" ? "default" : "outline"}
                             aria-pressed={val === "1"}
                             onClick={() =>
                               setAnswers((prev) => ({ ...prev, [q.id]: "1" }))
@@ -736,7 +739,7 @@ export default function CompanyDissolutionClient() {
             >
               <span className="inline-flex items-center gap-2">
                 <GoogleLogo className="size-5" />
-                <span className="inline-flex items-center gap-0.5 text-gold">
+                <span className="inline-flex items-center gap-0.5 text-primary">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
@@ -748,7 +751,7 @@ export default function CompanyDissolutionClient() {
               </span>
               <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
                 <span>Excellent on Google</span>
-                <ArrowUpRight strokeWidth={1.75} className="size-4 text-gold" />
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-primary" />
               </span>
             </a>
           </div>
@@ -773,7 +776,7 @@ export default function CompanyDissolutionClient() {
               <ul className="space-y-2.5 font-body text-body-sm text-ivory/90">
                 <li className="flex items-start gap-2.5">
                   <Check
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                     className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
@@ -785,7 +788,7 @@ export default function CompanyDissolutionClient() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                     className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
@@ -797,7 +800,7 @@ export default function CompanyDissolutionClient() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                     className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
@@ -809,7 +812,7 @@ export default function CompanyDissolutionClient() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                     className="mt-0.5 size-4 shrink-0 text-primary"
                   />
                   <span>
@@ -830,7 +833,7 @@ export default function CompanyDissolutionClient() {
               </div>
             </div>
 
-            <div className="rounded-lg border border-gold/35 bg-white/5 p-gutter-lg lg:col-span-5">
+            <div className="rounded-lg border border-primary/30/35 bg-white/5 p-gutter-lg lg:col-span-5">
               <div className="flex items-center justify-between gap-2 border-b border-white/15 py-3 text-body-sm">
                 <span className="text-ivory/85">
                   Dormant accounts, every year
@@ -856,8 +859,8 @@ export default function CompanyDissolutionClient() {
                 </strong>
               </div>
               <div className="flex items-center justify-between gap-2 pt-4 text-title-md font-semibold">
-                <span className="text-gold">Closing it properly, once</span>
-                <strong className="font-mono font-bold tabular-nums text-gold">
+                <span className="text-primary">Closing it properly, once</span>
+                <strong className="font-mono font-bold tabular-nums text-primary">
                   £199
                 </strong>
               </div>
@@ -871,14 +874,14 @@ export default function CompanyDissolutionClient() {
             <SectionHeader
               eyebrow="How to dissolve a limited company"
               title="From application to dissolved, in about 90 days."
-              description="A solvent company that has stopped trading can apply to Companies House for voluntary strike-off. The application is form DS01, signed by a majority of the directors, with a £13 fee. Within 7 days a copy must go to everyone with an interest in the company. Companies House then publishes a notice in The Gazette and, if nobody objects, the company is dissolved."
+              description="A solvent, non-trading company can apply for voluntary strike-off using form DS01 (£13 statutory fee), signed by a majority of directors. Notify interested parties within 7 days; if no one objects after The Gazette notice, the company is dissolved."
             />
 
             <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3 lg:grid-cols-5">
               {TIMELINE_STEPS.map((step) => (
                 <Card key={step.time} variant="elevated">
                   <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-md">
-                    <Badge variant="gold" className="w-fit font-mono tabular-nums">
+                    <Badge variant="forest" className="w-fit font-mono tabular-nums">
                       {step.time}
                     </Badge>
                     <h3 className="font-title text-title-md text-primary">
@@ -896,7 +899,7 @@ export default function CompanyDissolutionClient() {
               data-surface="forest"
               className="flex flex-col items-start gap-gutter-md rounded-xl bg-background p-gutter-lg text-foreground sm:flex-row sm:items-center md:p-gutter-xl"
             >
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white/10 text-gold">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white">
                 <PoundSterling strokeWidth={1.75} className="size-6" />
               </span>
               <div className="space-y-1">
@@ -922,6 +925,8 @@ export default function CompanyDissolutionClient() {
               title="Your closing-down checklist."
               description="GOV.UK requires the business to be closed down legally before strike-off. Tick each step as you complete it."
             />
+
+            <FilingStampAnimation locale="en" variant="dissolution" />
 
             <div className="grid grid-cols-1 gap-gutter-sm md:grid-cols-3">
               {CLOSING_CHECKLIST.map((label, idx) => {
@@ -961,7 +966,7 @@ export default function CompanyDissolutionClient() {
                 : ""}
             </Text>
 
-            <Card variant="ivory" className="border border-dashed border-gold">
+            <Card variant="ivory" className="border border-dashed border-primary/40">
               <CardContent className="flex flex-col items-start justify-between gap-gutter-md p-gutter-lg sm:flex-row sm:items-center">
                 <p className="font-body text-body-sm text-foreground">
                   <strong className="font-label text-primary">
@@ -1172,10 +1177,10 @@ export default function CompanyDissolutionClient() {
 
               <Card
                 data-surface="forest"
-                className="overflow-hidden border border-gold/30 bg-background text-foreground shadow-xl"
+                className="overflow-hidden border border-border bg-background text-foreground shadow-xl"
               >
-                <div className="flex items-center justify-between border-b border-gold/30 px-gutter-lg py-2.5">
-                  <Badge variant="gold">One fixed price</Badge>
+                <div className="flex items-center justify-between border-b border-border px-gutter-lg py-2.5">
+                  <Badge variant="forest">One fixed price</Badge>
                   <span className="font-mono text-label-sm text-ivory/80">
                     No VAT added
                   </span>
@@ -1204,7 +1209,7 @@ export default function CompanyDissolutionClient() {
                         className="flex items-start gap-2.5 font-body text-body-sm text-ivory/90"
                       >
                         <Check
-                          strokeWidth={2}
+                          strokeWidth={1.75}
                           className="mt-0.5 size-4 shrink-0 text-primary"
                         />
                         <span>{feat}</span>
@@ -1236,15 +1241,13 @@ export default function CompanyDissolutionClient() {
                         {submitMsg}
                       </div>
                     )}
-                    <p className="text-center font-body text-label-sm text-ivory/75">
-                      Secure card checkout by Stripe · no VAT added
-                    </p>
+                    <PaymentLogos variant="forest" locale="en" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Card variant="elevated" className="border border-dashed border-gold">
+            <Card variant="elevated" className="border border-dashed border-primary/40">
               <CardContent className="flex flex-col items-start justify-between gap-gutter-md p-gutter-lg sm:flex-row sm:items-center">
                 <p className="font-body text-body-sm text-foreground">
                   <strong className="font-label text-primary">
@@ -1292,7 +1295,7 @@ export default function CompanyDissolutionClient() {
                     <TableHead className="text-foreground">
                       Typical low-cost filing
                     </TableHead>
-                    <TableHead className="text-gold">
+                    <TableHead className="text-primary">
                       Seven Oak Prestige
                     </TableHead>
                   </TableRow>
@@ -1331,7 +1334,7 @@ export default function CompanyDissolutionClient() {
                   <CardContent className="flex h-full flex-col gap-gutter-sm p-gutter-lg">
                     <div className="flex items-center justify-between gap-2">
                       <BrandIcon icon={FileCheck2} framed size="sm" />
-                      <Badge variant="mono">{item.step}</Badge>
+                      <Badge variant="ghost" className="font-mono tabular-nums">{item.step}</Badge>
                     </div>
                     <h3 className="font-title text-title-md text-primary">
                       {item.title}
@@ -1347,95 +1350,7 @@ export default function CompanyDissolutionClient() {
         </Section>
 
         {/* Reviews */}
-        <Section id="reviews" surface="white" divider>
-          <div className="flex flex-col gap-gutter-xl">
-            <div className="flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between">
-              <SectionHeader
-                eyebrow="Client reviews"
-                title="What clients think about Seven Oak Prestige."
-              />
-              <a
-                href={GOOGLE_REVIEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-secondary px-4 py-2 transition-colors duration-state-change hover:border-primary/40"
-              >
-                <GoogleLogo className="size-5" />
-                <span className="font-label text-label-md font-semibold text-primary">
-                  Excellent
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-center gap-0.5 text-gold"
-                >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      strokeWidth={1.75}
-                      className="size-3.5 fill-gold text-gold"
-                    />
-                  ))}
-                </span>
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
-              {DISSOLUTION_REVIEWS.map((review) => (
-                <Card key={review.name} variant="ivory">
-                  <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex items-center gap-0.5 text-gold"
-                        >
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              strokeWidth={1.75}
-                              className="size-4 fill-gold text-gold"
-                            />
-                          ))}
-                        </span>
-                        <GoogleLogo className="size-4" />
-                      </div>
-                      <p className="font-body text-body-sm leading-relaxed text-foreground">
-                        “{review.quote}”
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 border-t border-border pt-3">
-                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-label text-label-sm font-semibold text-primary-foreground">
-                        {review.initials}
-                      </span>
-                      <div>
-                        <p className="font-label text-label-md font-semibold text-primary">
-                          {review.name}
-                        </p>
-                        <p className="font-body text-label-sm text-muted-foreground">
-                          {review.role}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <div>
-              <Button asChild variant="outline" size="sm">
-                <a
-                  href={GOOGLE_REVIEWS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GoogleLogo className="size-4" />
-                  <span>Read every review on our Google Business Profile</span>
-                  <ArrowUpRight strokeWidth={1.75} className="size-3.5" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </Section>
+        <ReviewsSection surface="white" divider />
 
         {/* FAQ */}
         <Section id="faq" surface="ivory" divider>
@@ -1488,7 +1403,7 @@ export default function CompanyDissolutionClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button variant="gold-outline" size="lg" asChild>
+              <Button variant="outline" size="lg" asChild>
                 <a href={WA_CLOSE} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   <span>Ask us</span>

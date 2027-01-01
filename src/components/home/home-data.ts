@@ -64,12 +64,9 @@ export const FORMATION_PACKAGES: Record<PlanId, FormationPackage> = {
     name: "Starter",
     subtitle: "Essential incorporation",
     price: 199,
-    summary:
-      "For founders who already have their own suitable UK statutory address.",
-    shortFunnelSummary:
-      "Incorporation, digital documents, reminders and adviser review. For founders with suitable UK address arrangements.",
-    configuratorSummary:
-      "For founders with their own eligible UK statutory address arrangements.",
+    summary: "For founders using their own UK address.",
+    shortFunnelSummary: "Incorporation, documents, reminders & review.",
+    configuratorSummary: "Use your own eligible UK statutory address.",
     features: [
       "UK limited company incorporation",
       "£100 Companies House filing fee",
@@ -88,12 +85,9 @@ export const FORMATION_PACKAGES: Record<PlanId, FormationPackage> = {
     price: 299,
     featured: true,
     badge: "Popular for overseas founders",
-    summary:
-      "A practical setup for founders who need UK statutory address services.",
-    shortFunnelSummary:
-      "Starter plus UK registered office and director service address for 12 months.",
-    configuratorSummary:
-      "Includes a London registered office and director service address for 12 months.",
+    summary: "For founders needing London statutory addresses.",
+    shortFunnelSummary: "Starter + 12-month registered office & director address.",
+    configuratorSummary: "London registered office & director address (12 months).",
     features: [
       "Everything in Starter",
       "Registered office — 12 months",
@@ -110,12 +104,11 @@ export const FORMATION_PACKAGES: Record<PlanId, FormationPackage> = {
     name: "Elite",
     subtitle: "Formation + broader support",
     price: 399,
-    summary:
-      "For international founders who want additional business address and application preparation.",
+    summary: "Full setup with virtual address, IDV & banking prep.",
     shortFunnelSummary:
-      "Prestige plus virtual business address, identity-verification assistance for one director and banking-readiness preparation.",
+      "Prestige + virtual address, 1 director IDV & banking prep.",
     configuratorSummary:
-      "Our most comprehensive package: London address services, virtual business address, identity-verification assistance and banking application preparation.",
+      "All London addresses, 1 director IDV & banking application prep.",
     features: [
       "Everything in Prestige",
       "Virtual business address — 12 months",
@@ -282,7 +275,7 @@ export const PREREQUISITE_ITEMS = [
     step: "01",
     title: "A company name",
     description:
-      "It must meet Companies House naming rules and end in Ltd or Limited, or LLP for a limited liability partnership.",
+      "Meets Companies House rules and ends in Ltd, Limited or LLP.",
     actionLabel: "Try your name above",
     actionHref: "#oak-configurator",
   },
@@ -290,19 +283,19 @@ export const PREREQUISITE_ITEMS = [
     step: "02",
     title: "Identity and address documents",
     description:
-      "A valid passport for each director and shareholder, plus recent proof of residential address. Some applicants may be asked for additional documents during KYC.",
+      "Valid passport and recent proof of address for each director and shareholder.",
   },
   {
     step: "03",
     title: "A UK registered office",
     description:
-      "Your registered office must be in the UK jurisdiction where your company is registered. Prestige and Elite include a London address for 12 months, or use your own with Starter.",
+      "Included for 12 months in Prestige and Elite, or use your own with Starter.",
   },
   {
     step: "04",
     title: "Director and shareholder details",
     description:
-      "Names, dates of birth, nationality, service address and shareholdings. Forming an LLP? You need at least two designated members instead. We guide you through it during secure onboarding.",
+      "Names, DOB, nationality and shareholdings (or 2+ members for an LLP).",
   },
 ] as const;
 
@@ -310,26 +303,22 @@ export const PROCESS_STEPS = [
   {
     number: "01",
     title: "Choose a package",
-    description:
-      "Select your service level and provide the proposed company name and activity.",
+    description: "Pick a plan and enter your company name and activity.",
   },
   {
     number: "02",
-    title: "Complete secure onboarding",
-    description:
-      "Provide director, shareholder and PSC details, plus identity and address evidence as required.",
+    title: "Complete onboarding",
+    description: "Submit director, shareholder and ID details securely.",
   },
   {
     number: "03",
     title: "We review and submit",
-    description:
-      "Our team checks the application before submitting it to Companies House, subject to completed checks.",
+    description: "Adviser review before filing with Companies House.",
   },
   {
     number: "04",
-    title: "Receive your company documents",
-    description:
-      "Following approval, receive digital documentation and guidance on next steps.",
+    title: "Receive your documents",
+    description: "Get digital certificates and next-step guidance.",
   },
 ] as const;
 
@@ -448,37 +437,33 @@ export const TWO_YEAR_TIMELINE = [
   {
     step: "01",
     when: "Day 1",
-    title: "Your company exists",
-    description:
-      "Your certificate of incorporation and company documents are emailed to you.",
+    title: "Company incorporated",
+    description: "Digital certificate and company documents emailed to you.",
   },
   {
     step: "02",
     when: "Weeks 1–4",
-    title: "Banking and tax reference",
+    title: "Banking & tax reference",
     description:
-      "Apply for your business account (Elite includes application preparation). HMRC posts your Corporation Tax reference to your registered office, which we scan and email to Prestige and Elite clients.",
+      "Apply for banking. HMRC posts your UTR to your registered office (scanned in Prestige & Elite).",
   },
   {
     step: "03",
     when: "Month 12",
     title: "Confirmation Statement",
-    description:
-      "Due within 14 days of your review date, with a £50 Companies House fee.",
+    description: "Due within 14 days of review date (£50 statutory fee).",
   },
   {
     step: "04",
     when: "Month 21",
     title: "First annual accounts",
-    description:
-      "Your first accounts are due at Companies House 21 months after incorporation.",
+    description: "Due at Companies House 21 months after incorporation.",
   },
   {
     step: "05",
     when: "Each year",
     title: "Corporation Tax",
-    description:
-      "Pay within 9 months and 1 day of your accounting period end, and file your CT600 within 12 months.",
+    description: "Pay in 9 months + 1 day; file CT600 within 12 months.",
   },
 ] as const;
 
@@ -501,7 +486,7 @@ export const HOME_FAQS = [
   {
     question: "Do you also form LLPs and companies limited by guarantee?",
     answer:
-      "Yes. Choose LLP in the name search. A limited liability partnership is formed on the same packages and prices as a limited company, with the £100 Companies House LLP registration fee included. An LLP needs at least two designated members instead of directors and shareholders, and each member must verify their identity with Companies House. LLPs and companies limited by guarantee are only available when no member is a national or resident of a FATF black- or grey-list country; a limited company (Ltd) is open to founders from every country.",
+      "Yes — select LLP in the name search. Same packages and prices, £100 fee included. Requires 2+ designated members with ID verification. Unavailable if any member is from a FATF black- or grey-list country; Ltd is open globally.",
   },
   {
     question: "Is the Companies House incorporation fee included?",
@@ -521,7 +506,7 @@ export const HOME_FAQS = [
   {
     question: "Do directors need to verify their identity with Companies House?",
     answer:
-      "Yes. Companies House identity verification applies to directors and people with significant control. We coordinate it for you through our authorised identity-verification partner, an ACSP registered with Companies House, and Elite includes it for one director. Directors who prefer can verify independently through GOV.UK. Seven Oak Prestige is not itself an ACSP; verification is carried out by our authorised partner.",
+      "Yes. Verification applies to all directors and PSCs. We coordinate it through our authorised ACSP partner (1 director included in Elite), or you can verify directly on GOV.UK.",
   },
   {
     question: "How does Elite support a UK business banking application?",
@@ -536,6 +521,6 @@ export const HOME_FAQS = [
   {
     question: "Do you offer a money-back guarantee?",
     answer:
-      "Yes. If we cannot accept your application following our identity and compliance checks, we refund your payment in full. If you cancel before we submit your application to Companies House, we also refund your payment in full. Once your application has been submitted to Companies House, statutory filing fees are non-refundable. Decisions by banks and payment providers are made independently and are not covered. Your statutory consumer rights remain unaffected.",
+      "Yes. Full refund if we can't accept your application after compliance checks, or if you cancel before filing. Statutory fees and independent bank decisions are not covered. Your consumer rights remain unaffected.",
   },
 ] as const;

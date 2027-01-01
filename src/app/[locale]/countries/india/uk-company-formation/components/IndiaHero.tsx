@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { FaUserTie, FaBuilding, FaGlobe, FaShieldAlt, FaLock } from "react-icons/fa";
 import Image from "next/image";
 import LeadForm from "@/components/forms/LeadForm";
@@ -56,19 +63,19 @@ export default function IndiaHero() {
 
                         <div className="flex flex-wrap gap-x-8 gap-y-4 pt-8 border-t border-white/10">
                             <div className="flex items-center gap-3 w-[calc(50%-1rem)]">
-                                <div className="text-[#d4af37]"><FaUserTie className="w-5 h-5" /></div>
+                                <div className="text-[#d4af37]"><FaUserTie className="size-5" /></div>
                                 <span className="text-sm font-medium text-gray-300">No UK-resident director generally required</span>
                             </div>
                             <div className="flex items-center gap-3 w-[calc(50%-1rem)]">
-                                <div className="text-[#d4af37]"><FaBuilding className="w-5 h-5" /></div>
+                                <div className="text-[#d4af37]"><FaBuilding className="size-5" /></div>
                                 <span className="text-sm font-medium text-gray-300">UK registered office required</span>
                             </div>
                             <div className="flex items-center gap-3 w-[calc(50%-1rem)]">
-                                <div className="text-[#d4af37]"><FaGlobe className="w-5 h-5" /></div>
+                                <div className="text-[#d4af37]"><FaGlobe className="size-5" /></div>
                                 <span className="text-sm font-medium text-gray-300">Remote formation support</span>
                             </div>
                             <div className="flex items-center gap-3 w-[calc(50%-1rem)]">
-                                <div className="text-[#d4af37]"><FaShieldAlt className="w-5 h-5" /></div>
+                                <div className="text-[#d4af37]"><FaShieldAlt className="size-5" /></div>
                                 <span className="text-sm font-medium text-gray-300">Banking support available</span>
                             </div>
                         </div>
@@ -80,15 +87,19 @@ export default function IndiaHero() {
                             <h3 className="text-2xl font-bold text-gray-900 mb-6">Check Your UK Company Setup</h3>
                             <LeadForm source="India UK Company Formation Landing Page" buttonText="Check My Setup">
                                 <div>
-                                    <select name="businessActivity" aria-label="Business activity" defaultValue="" className="w-full px-4 py-3 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#001328] focus:border-transparent text-gray-900 placeholder-gray-500 appearance-none">
-                                        <option value="" disabled>Business activity</option>
-                                        <option value="saas">SaaS & Technology</option>
-                                        <option value="services">IT Services & Agency</option>
-                                        <option value="ecommerce">E-Commerce</option>
-                                        <option value="trade">Import, Export & Trade</option>
-                                        <option value="professional">Professional Services</option>
-                                        <option value="other">Other</option>
-                                    </select>
+                                    <Select name="businessActivity">
+                                        <SelectTrigger aria-label="Business activity">
+                                            <SelectValue placeholder="Business activity" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="saas">SaaS &amp; Technology</SelectItem>
+                                            <SelectItem value="services">IT Services &amp; Agency</SelectItem>
+                                            <SelectItem value="ecommerce">E-Commerce</SelectItem>
+                                            <SelectItem value="trade">Import, Export &amp; Trade</SelectItem>
+                                            <SelectItem value="professional">Professional Services</SelectItem>
+                                            <SelectItem value="other">Other</SelectItem>
+                                        </SelectContent>
+                                    </Select>
                                 </div>
                             </LeadForm>
                         </div>

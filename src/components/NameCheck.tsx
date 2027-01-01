@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   evaluateCompanyNameCheck,
   isActiveCompanyStatus,
@@ -93,18 +95,17 @@ export function NameCheck({ lang = "en" }: { lang?: "en" | "fr" }) {
         <label htmlFor="company-name" className="sr-only">
           {t.label}
         </label>
-        <input
+        <Input
           id="company-name"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t.placeholder}
           autoComplete="organization"
-          className="w-full border border-border bg-background px-4 py-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold"
         />
-        <button type="submit" className="btn-gold shrink-0" disabled={status === "loading"}>
+        <Button type="submit" className="shrink-0" disabled={status === "loading"}>
           {status === "loading" ? t.loading : t.submit}
-        </button>
+        </Button>
       </form>
 
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t.note}</p>

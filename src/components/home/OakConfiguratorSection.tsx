@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { FatfNotice } from "./FatfNotice";
 import { OakRings3D } from "./OakRings3D";
+import { VerifiedShieldDraw } from "@/components/ds/TrustAnimations";
 import {
   buildWhatsAppUrl,
   cleanCompanyBaseName,
@@ -37,6 +38,25 @@ import {
   type PlanId,
 } from "./home-data";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n/TranslationContext";
+
+const FR_OAK_SERVICES = [
+  { title: "Vérification du nom", detail: "Avant le dépôt" },
+  { title: "Création UK et dépôt Companies House", detail: "Frais officiels de 100 £ inclus" },
+  { title: "Documents constitutifs numériques", detail: "Après l’immatriculation" },
+  { title: "Rappels de conformité clés", detail: "Toute l’année" },
+  { title: "Siège social à Londres", detail: "12 premiers mois" },
+  { title: "Adresse de service dirigeant", detail: "12 premiers mois" },
+  { title: "Adresse commerciale virtuelle", detail: "12 premiers mois" },
+  { title: "Aide à la vérification d’identité", detail: "Un dirigeant inclus" },
+  { title: "Préparation bancaire et EMI", detail: "Montage du dossier ; décision indépendante des banques" },
+] as const;
+
+const FR_CONFIG_SUMMARIES: Record<PlanId, string> = {
+  Starter: "Utilisez votre propre adresse statutaire éligible au Royaume-Uni.",
+  Prestige: "Siège social et adresse dirigeant à Londres (12 mois).",
+  Elite: "Toutes les adresses à Londres, 1 IDV dirigeant et préparation bancaire.",
+};
 
 export interface OakConfiguratorSectionProps {
   companyName: string;
@@ -63,9 +83,11 @@ export function OakConfiguratorSection({
   isFatfCountry,
   onProceedToOrder,
 }: OakConfiguratorSectionProps) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   const pkg = FORMATION_PACKAGES[selectedPlan];
   const cleanedBase = cleanCompanyBaseName(companyName);
-  const svgDisplayName = (cleanedBase || "YOUR COMPANY")
+  const svgDisplayName = (cleanedBase || (isFr ? "VOTRE SOCIÉTÉ" : "YOUR COMPANY"))
     .slice(0, 32)
     .toUpperCase();
 
@@ -86,21 +108,23 @@ export function OakConfiguratorSection({
         {/* Header */}
         <div className="flex flex-col justify-between gap-gutter-md lg:flex-row lg:items-end">
           <div className="flex max-w-prose flex-col gap-gutter-sm">
-            <span className="eyebrow">Explore what your company receives</span>
+            <span className="eyebrow">
+              {isFr ? "Construisez votre préparation" : "Build your readiness"}
+            </span>
             <Heading as="h2" variant="headline-lg">
-              Your company, ring by ring
+              {isFr ? "Votre société, étape par étape" : "Your company, stage by stage"}
             </Heading>
             <Text variant="body-md" muted>
-              Enter a proposed name and choose Starter, Prestige or Elite. Each
-              highlighted ring represents a service included in your chosen
-              package.
+              {isFr
+                ? "Saisissez un nom envisagé et choisissez une formule pour voir votre niveau de préparation évoluer."
+                : "Enter a proposed name and pick a package to watch your launch readiness grow from registered to built for scale."}
             </Text>
           </div>
           <p className="max-w-xs font-body text-body-sm text-muted-foreground">
-            A clearer way to compare your first-year setup.{" "}
             <strong className="font-label text-white">
-              Prices include the £100 Companies House filing fee.
-            </strong>
+              {isFr ? "Frais Companies House de 100 £" : "£100 Companies House fee"}
+            </strong>{" "}
+            {isFr ? "inclus dans chaque formule." : "included in every tier."}
           </p>
         </div>
 
@@ -127,7 +151,7 @@ export function OakConfiguratorSection({
                     htmlFor="oak-company-name"
                     className="font-body text-[15px] font-semibold leading-tight text-foreground"
                   >
-                    Your proposed company name
+                    {isFr ? "Nom de société envisagé" : "Your proposed company name"}
                   </label>
                   <div className="flex flex-col gap-2 sm:flex-row">
                     <div className="flex flex-1 items-center gap-gutter-xs">
@@ -150,7 +174,7 @@ export function OakConfiguratorSection({
                           }
                         >
                           <SelectTrigger
-                            aria-label="Company suffix"
+                            aria-label={isFr ? "Suffixe de société" : "Company suffix"}
                             className="font-mono text-mono-sm font-medium text-primary"
                           >
                             <SelectValue />
@@ -177,13 +201,17 @@ export function OakConfiguratorSection({
                             strokeWidth={1.75}
                             className="animate-spin"
                           />
-                          <span>Checking…</span>
+                          <span>{isFr ? "Vérification…" : "Checking…"}</span>
                         </>
                       ) : (
                         <span>
                           {nameCheck.status === "not_checked"
-                            ? "Check name availability"
-                            : "Check again"}
+                            ? isFr
+                              ? "Vérifier la disponibilité"
+                              : "Check name availability"
+                            : isFr
+                              ? "Vérifier à nouveau"
+                              : "Check again"}
                         </span>
                       )}
                     </Button>
@@ -200,9 +228,9 @@ export function OakConfiguratorSection({
                   <NameCheckAlert nameCheck={nameCheck} />
 
                   <Text variant="label-sm" muted>
-                    Results come from the public Companies House register and
-                    are indicative only. Some names need extra approval, and
-                    final acceptance rests with Companies House.
+                    {isFr
+                      ? "Les résultats proviennent du registre public Companies House à titre indicatif. La validation finale dépend de Companies House."
+                      : "Results come from the public Companies House register and are indicative only. Some names need extra approval, and final acceptance rests with Companies House."}
                   </Text>
                 </div>
 
@@ -210,10 +238,12 @@ export function OakConfiguratorSection({
                 <div className="flex flex-col gap-3 border-t border-border pt-6">
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <span className="font-body text-[15px] font-semibold leading-tight text-foreground">
-                      Choose your formation package
+                      {isFr ? "Choisissez votre formule de création" : "Choose your formation package"}
                     </span>
                     <span className="font-mono text-[12px] font-medium tabular-nums text-muted-foreground">
-                      {includedCount} of {OAK_RING_SERVICES.length} included
+                      {isFr
+                        ? `${includedCount} sur ${OAK_RING_SERVICES.length} inclus`
+                        : `${includedCount} of ${OAK_RING_SERVICES.length} included`}
                     </span>
                   </div>
 
@@ -257,7 +287,7 @@ export function OakConfiguratorSection({
                                   : "border-border bg-card group-hover:border-primary/50"
                               )}
                             >
-                              {active && <Check strokeWidth={2.75} className="size-2.5" />}
+                              {active && <Check strokeWidth={1.75} className="size-2.5" />}
                             </span>
                           </div>
 
@@ -268,10 +298,10 @@ export function OakConfiguratorSection({
                                 active ? "text-primary" : "text-foreground"
                               )}
                             >
-                              £{p.price}
+                              {isFr ? `${p.price} £` : `£${p.price}`}
                             </span>
                             <span className="font-body text-[11px] text-muted-foreground">
-                              incl. £100 fee
+                              {isFr ? "frais 100 £ incl." : "incl. £100 fee"}
                             </span>
                           </div>
                         </button>
@@ -280,18 +310,23 @@ export function OakConfiguratorSection({
                   </div>
 
                   <Text variant="body-sm" muted>
-                    {pkg.configuratorSummary}
+                    {isFr ? FR_CONFIG_SUMMARIES[pkg.id] : pkg.configuratorSummary}
                   </Text>
                 </div>
 
                 {/* 3. 9-Row Service Inclusion Grid (2-col compact on desktop) */}
                 <div className="grid grid-cols-1 gap-x-gutter-lg gap-y-2 border-t border-border pt-5 sm:grid-cols-2">
-                  {OAK_RING_SERVICES.map((service) => {
+                  {OAK_RING_SERVICES.map((service, idx) => {
                     const included = service.tier <= pkg.tier;
-                    const upgradeHint =
-                      service.tier === 1
+                    const upgradeHint = isFr
+                      ? service.tier === 1
+                        ? "Disponible avec Prestige ou Elite"
+                        : "Disponible avec Elite"
+                      : service.tier === 1
                         ? "Available with Prestige or Elite"
                         : "Available with Elite";
+                    const title = isFr ? FR_OAK_SERVICES[idx].title : service.title;
+                    const detail = isFr ? FR_OAK_SERVICES[idx].detail : service.detail;
                     return (
                       <div
                         key={service.title}
@@ -302,7 +337,7 @@ export function OakConfiguratorSection({
                       >
                         {included ? (
                           <Check
-                            strokeWidth={2}
+                            strokeWidth={1.75}
                             className="mt-0.5 size-4 shrink-0 text-primary"
                           />
                         ) : (
@@ -313,10 +348,10 @@ export function OakConfiguratorSection({
                         )}
                         <div className="min-w-0 flex-1">
                           <p className="font-label text-label-md text-foreground">
-                            {service.title}
+                            {title}
                           </p>
                           <p className="font-body text-label-sm text-muted-foreground">
-                            {included ? service.detail : upgradeHint}
+                            {included ? detail : upgradeHint}
                           </p>
                         </div>
                       </div>
@@ -333,9 +368,9 @@ export function OakConfiguratorSection({
                     onClick={() => onProceedToOrder(pkg.id)}
                   >
                     <span>
-                      Choose {pkg.name}{" "}
+                      {isFr ? "Choisir" : "Choose"} {pkg.name}{" "}
                       <span className="font-mono tabular-nums">
-                        £{pkg.price}
+                        {isFr ? `${pkg.price} £` : `£${pkg.price}`}
                       </span>
                     </span>
                     <ArrowRight strokeWidth={1.75} />
@@ -350,7 +385,7 @@ export function OakConfiguratorSection({
                       rel="noopener noreferrer"
                     >
                       <MessageCircle strokeWidth={1.75} />
-                      <span>Ask an adviser</span>
+                      <span>{isFr ? "Demander conseil" : "Ask an adviser"}</span>
                     </a>
                   </Button>
                 </div>
@@ -362,22 +397,24 @@ export function OakConfiguratorSection({
         {/* Footer Renewal Note */}
         <div className="border-t border-white/15 pt-gutter-md font-body text-body-sm text-white/75">
           <strong className="font-label text-white">
-            Clear year-two address pricing:
+            {isFr ? "Tarifs clairs dès la 2e année :" : "Clear year-two address pricing:"}
           </strong>{" "}
-          Registered Office{" "}
+          {isFr ? "Siège social " : "Registered Office "}
           <span className="font-mono tabular-nums text-foreground">
-            £59/year
+            {isFr ? "59 £/an" : "£59/year"}
           </span>{" "}
-          · Director Service Address{" "}
+          · {isFr ? "Adresse dirigeant " : "Director Service Address "}
           <span className="font-mono tabular-nums text-foreground">
-            £35/year
+            {isFr ? "35 £/an" : "£35/year"}
           </span>{" "}
-          · Virtual Business Address{" "}
+          · {isFr ? "Adresse commerciale virtuelle " : "Virtual Business Address "}
           <span className="font-mono tabular-nums text-foreground">
-            £150/year
+            {isFr ? "150 £/an" : "£150/year"}
           </span>
-          . Accounting and statutory filings are separate unless expressly
-          included.
+          .{" "}
+          {isFr
+            ? "Comptabilité et dépôts légaux séparés sauf mention expresse."
+            : "Accounting and statutory filings are separate unless expressly included."}
         </div>
       </div>
     </Section>
@@ -385,6 +422,8 @@ export function OakConfiguratorSection({
 }
 
 function NameCheckAlert({ nameCheck }: { nameCheck: NameCheckState }) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   if (nameCheck.status === "not_checked") {
     return null;
   }
@@ -394,7 +433,7 @@ function NameCheckAlert({ nameCheck }: { nameCheck: NameCheckState }) {
       <Alert variant="default" className="py-3">
         <Loader2 strokeWidth={1.75} className="animate-spin" />
         <AlertDescription className="text-foreground">
-          Checking the Companies House register for{" "}
+          {isFr ? "Vérification sur Companies House pour " : "Checking the Companies House register for "}
           <strong className="font-label text-primary">{nameCheck.query}</strong>
           …
         </AlertDescription>
@@ -405,24 +444,27 @@ function NameCheckAlert({ nameCheck }: { nameCheck: NameCheckState }) {
   if (nameCheck.status === "clear") {
     return (
       <Alert variant="forest" className="py-3">
-        <CheckCircle2 strokeWidth={1.75} />
+        <VerifiedShieldDraw size={18} />
         <AlertDescription className="space-y-1 text-foreground">
           <p>
             <strong className="font-label text-primary">
-              Name appears available.
+              {isFr ? "Nom apparemment disponible." : "Name appears available."}
             </strong>{" "}
-            No active company called{" "}
+            {isFr ? "Aucune société active nommée " : "No active company called "}
             <strong className="font-label text-primary">
               {nameCheck.query}
             </strong>{" "}
-            is on the Companies House register.
+            {isFr
+              ? "ne figure sur le registre Companies House."
+              : "is on the Companies House register."}
           </p>
           {nameCheck.similar.length > 0 && (
             <p className="text-label-sm text-muted-foreground">
-              Similar names already registered:{" "}
-              {nameCheck.similar.slice(0, 4).join(", ")}. Companies House can
-              refuse names that are too alike; our team checks this before
-              filing.
+              {isFr ? "Noms similaires déjà enregistrés : " : "Similar names already registered: "}
+              {nameCheck.similar.slice(0, 4).join(", ")}.{" "}
+              {isFr
+                ? "Notre équipe vérifie les ressemblances avant tout dépôt."
+                : "Companies House can refuse names that are too alike; our team checks this before filing."}
             </p>
           )}
         </AlertDescription>
@@ -435,10 +477,13 @@ function NameCheckAlert({ nameCheck }: { nameCheck: NameCheckState }) {
       <Alert variant="destructive" className="py-3">
         <XCircle strokeWidth={1.75} />
         <AlertDescription>
-          <strong className="font-label">This name is already registered</strong>
-          {nameCheck.matchName ? `: ${nameCheck.matchName}` : ""}. Try a
-          variation, for example by adding a word that describes your business,
-          then check again.
+          <strong className="font-label">
+            {isFr ? "Ce nom est déjà enregistré" : "This name is already registered"}
+          </strong>
+          {nameCheck.matchName ? `: ${nameCheck.matchName}` : ""}.{" "}
+          {isFr
+            ? "Essayez une variante puis vérifiez à nouveau."
+            : "Try a variation, for example by adding a word that describes your business, then check again."}
         </AlertDescription>
       </Alert>
     );
@@ -459,10 +504,13 @@ function NameCheckAlert({ nameCheck }: { nameCheck: NameCheckState }) {
     <Alert variant="gold" className="py-3">
       <AlertTriangle strokeWidth={1.75} />
       <AlertDescription className="text-foreground">
-        We could not reach the Companies House register just now. You can
-        continue with{" "}
-        <strong className="font-label text-primary">{nameCheck.query}</strong>:
-        our team checks every name before anything is filed.
+        {isFr
+          ? "Impossible de joindre le registre Companies House pour le moment. Vous pouvez continuer avec "
+          : "We could not reach the Companies House register just now. You can continue with "}
+        <strong className="font-label text-primary">{nameCheck.query}</strong>
+        {isFr
+          ? " : notre équipe vérifie chaque nom avant tout dépôt."
+          : ": our team checks every name before anything is filed."}
       </AlertDescription>
     </Alert>
   );

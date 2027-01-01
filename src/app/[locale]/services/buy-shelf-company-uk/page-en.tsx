@@ -197,7 +197,7 @@ export default function BuyShelfCompanyPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -210,7 +210,7 @@ export default function BuyShelfCompanyPageEn() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Message us on WhatsApp</span>
@@ -355,7 +355,7 @@ export default function BuyShelfCompanyPageEn() {
                   <div>
                     <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
                       {pkg.badge && (
-                        <Badge variant="gold" className="w-fit">
+                        <Badge variant="forest" className="w-fit">
                           {pkg.badge}
                         </Badge>
                       )}
@@ -484,6 +484,14 @@ export default function BuyShelfCompanyPageEn() {
               eyebrow="Scope & ongoing costs"
               title="What’s included, and what isn’t."
             />
+            <img
+              src="/assets/shelf-hero-1280.webp"
+              srcSet="/assets/shelf-hero-640.webp 640w, /assets/shelf-hero-1280.webp 1280w"
+              sizes="100vw"
+              alt="Ready-made UK shelf company documents and corporate office setting in London"
+              className="aspect-[21/9] max-h-[300px] w-full rounded-xl border border-border object-cover"
+              loading="lazy"
+            />
             <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
               <Card>
                 <CardHeader className="border-b border-border pb-gutter-md">
@@ -599,7 +607,7 @@ export default function BuyShelfCompanyPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Message us on WhatsApp
@@ -619,7 +627,7 @@ export default function BuyShelfCompanyPageEn() {
                 ))}
               </span>
               <span>Verified client reviews on Google</span>
-              <ArrowUpRight className="size-4 text-gold" />
+              <ArrowUpRight className="size-4 text-primary" />
             </a>
           </div>
         </Section>

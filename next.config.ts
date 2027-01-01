@@ -99,6 +99,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/services/fintech-banking-guidance',
+        destination: '/resources/uk-business-banking-readiness-assessment',
+        permanent: true,
+      },
+      {
+        source: '/fr/services/fintech-banking-guidance',
+        destination: '/fr/resources/uk-business-banking-readiness-assessment',
+        permanent: true,
+      },
+      {
         source: '/uk-nominee-director-service',
         destination: '/services/uk-nominee-director-service',
         permanent: true,

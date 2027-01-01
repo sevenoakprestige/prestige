@@ -4,27 +4,27 @@ import { FaSitemap, FaUniversity, FaChartLine, FaGlobeAmericas, FaExpand } from 
 
 const advisoryServices = [
     {
-        icon: <FaSitemap className="h-10 w-10" />,
+        icon: <FaSitemap className="size-10" />,
         title: "Business Structuring",
         description: "Legal & operational structuring for international businesses",
     },
     {
-        icon: <FaUniversity className="h-10 w-10" />,
+        icon: <FaUniversity className="size-10" />,
         title: "FinTech & Banking Readiness",
         description: "Wise, Stripe, Revolut, Payoneer — done right, not forced",
     },
     {
-        icon: <FaChartLine className="h-10 w-10" />,
+        icon: <FaChartLine className="size-10" />,
         title: "Fundraising Readiness",
         description: "Before speaking to investors, your structure, governance and metrics must be solid",
     },
     {
-        icon: <FaGlobeAmericas className="h-10 w-10" />,
+        icon: <FaGlobeAmericas className="size-10" />,
         title: "Market Entry Strategy",
         description: "U/K, Europe, Africa, Middle East",
     },
     {
-        icon: <FaExpand className="h-10 w-10" />,
+        icon: <FaExpand className="size-10" />,
         title: "International Expansion",
         description: "Cross-border growth with compliance & scalability in mind",
     },
@@ -35,9 +35,8 @@ export default function AdvisoryServices() {
         <section className="section-parchment relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
             {/* Background decoration */}
             <div className="absolute inset-0 -z-10">
-                <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-gold/5 blur-3xl"></div>
-                <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-gold/5 blur-3xl"></div>
-            </div>
+
+</div>
 
             <div className="mx-auto max-w-7xl">
                 {/* Header */}
@@ -81,8 +80,7 @@ export default function AdvisoryServices() {
                             </p>
 
                             {/* Decorative corner accent */}
-                            <div className="absolute right-0 top-0 h-16 w-16 translate-x-8 -translate-y-8 rounded-full bg-gold/10 blur-2xl transition-transform duration-300 group-hover:translate-x-4 group-hover:-translate-y-4"></div>
-                        </div>
+</div>
                     ))}
                 </div>
             </div>

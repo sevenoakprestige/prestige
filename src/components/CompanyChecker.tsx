@@ -3,6 +3,15 @@
 import { useState } from 'react';
 import { FaCheckCircle, FaTimesCircle, FaExclamationTriangle, FaSpinner, FaTimes } from 'react-icons/fa';
 import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "./ui/select";
+import { Separator } from "./ui/separator";
 
 interface CompanyResult {
     title: string;
@@ -610,7 +619,7 @@ export default function CompanyChecker({
 
                                 {result.companies && result.companies.length > 0 && (
                                     <div className="mt-6">
-                                        <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-gold">
+                                        <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-primary">
                                             {t.similarNames}
                                         </p>
                                         <ul className="mt-4 divide-y divide-border border-y border-border">
@@ -620,7 +629,7 @@ export default function CompanyChecker({
                                                         href={`https://find-and-update.company-information.service.gov.uk/company/${c.company_number}`}
                                                         target="_blank"
                                                         rel="noreferrer"
-                                                        className="text-sm font-medium transition-colors hover:text-gold-soft"
+                                                        className="text-sm font-medium transition-colors hover:text-white"
                                                     >
                                                         {c.title}
                                                     </a>
@@ -663,7 +672,7 @@ export default function CompanyChecker({
                         <p className="max-w-[17rem] text-sm text-muted-foreground">
                             {rc.sideNote}
                             <br />
-                            <strong className="text-gold-soft">{rc.sideNoteStrong}</strong>
+                            <strong className="text-primary-soft">{rc.sideNoteStrong}</strong>
                         </p>
                     </div>
 
@@ -729,8 +738,8 @@ export default function CompanyChecker({
                                 {rc.nameLabel}
                             </label>
                             <div className="flex flex-col gap-3 sm:flex-row">
-                                <div className="relative flex flex-1">
-                                    <input
+                                <div className="flex flex-1 items-center rounded border border-input bg-card transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/15">
+                                    <Input
                                         id="company-name"
                                         type="text"
                                         maxLength={65}
@@ -743,25 +752,27 @@ export default function CompanyChecker({
                                         disabled={isLoading}
                                         placeholder={t.placeholder}
                                         autoComplete="organization"
-                                        className="w-full border border-border bg-background px-4 py-3.5 pr-[85px] text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold"
+                                        className="border-0 bg-transparent focus:border-0 focus:ring-0"
                                     />
-                                    <div className="absolute bottom-0 right-0 top-0 flex w-[85px] items-center justify-center border-l border-border">
-                                        <select
+                                    <Separator orientation="vertical" className="h-6 shrink-0" />
+                                    <div className="w-[104px] shrink-0">
+                                        <Select
                                             value={suffix}
-                                            aria-label={rc.suffixLabel}
-                                            onChange={(e) => setSuffix(e.target.value)}
-                                            className="h-full w-full cursor-pointer appearance-none bg-transparent px-3 text-sm font-medium text-foreground outline-none transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                                            onValueChange={setSuffix}
                                             disabled={isLoading}
                                         >
-                                            <option value="LTD" className="bg-background text-foreground">LTD</option>
-                                            <option value="Limited" className="bg-background text-foreground">Limited</option>
-                                            <option value="PLC" className="bg-background text-foreground">PLC</option>
-                                        </select>
-                                        <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
-                                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                            </svg>
-                                        </div>
+                                            <SelectTrigger
+                                                aria-label={rc.suffixLabel}
+                                                className="border-0 bg-transparent font-mono text-mono-sm font-medium text-primary focus:border-0 focus:ring-0"
+                                            >
+                                                <SelectValue />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="LTD">LTD</SelectItem>
+                                                <SelectItem value="Limited">Limited</SelectItem>
+                                                <SelectItem value="PLC">PLC</SelectItem>
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                 </div>
                                 <Button onClick={handleCheckAvailability} className="shrink-0" disabled={isLoading}>
@@ -785,7 +796,7 @@ export default function CompanyChecker({
                                             className={`rounded-md border px-1 py-3 text-xs font-bold transition-colors sm:text-sm ${
                                                 selected
                                                     ? 'border-[#d9b64e] text-[#102037] shadow-[0_0_0_2px_#d9b64e55]'
-                                                    : 'border-border bg-background text-foreground hover:border-gold'
+                                                    : 'border-border bg-background text-foreground hover:border-primary/30'
                                             }`}
                                             style={selected ? { background: '#d9b64e' } : undefined}
                                         >
@@ -856,7 +867,7 @@ export default function CompanyChecker({
                                     href={whatsappHref}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-sm font-bold text-gold-soft underline underline-offset-4 hover:no-underline"
+                                    className="text-sm font-bold text-primary-soft underline underline-offset-4 hover:no-underline"
                                 >
                                     {rc.ask}
                                 </a>
@@ -865,7 +876,7 @@ export default function CompanyChecker({
                     </div>
 
                     <p className="mt-8 border-t border-border pt-5 text-sm text-muted-foreground">
-                        <strong className="text-gold-soft">{rc.renewal}</strong> {rc.renewalText}
+                        <strong className="text-primary-soft">{rc.renewal}</strong> {rc.renewalText}
                     </p>
                 </div>
             </section>
@@ -896,8 +907,8 @@ export default function CompanyChecker({
                                 {t.label}
                             </label>
                             
-                            <div className="flex flex-1 relative">
-                                <input
+                            <div className="flex flex-1 items-center rounded border border-input bg-card transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/15">
+                                <Input
                                     id="company-name"
                                     type="text"
                                     value={companyName}
@@ -909,26 +920,27 @@ export default function CompanyChecker({
                                     disabled={isLoading}
                                     placeholder={t.placeholder}
                                     autoComplete="organization"
-                                    className="w-full border border-border bg-background px-4 py-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold pr-[85px]"
+                                    className="border-0 bg-transparent focus:border-0 focus:ring-0"
                                 />
-                                {/* Suffix Select */}
-                                <div className="absolute right-0 top-0 bottom-0 w-[85px] border-l border-border flex items-center justify-center">
-                                    <select
+                                <Separator orientation="vertical" className="h-6 shrink-0" />
+                                <div className="w-[104px] shrink-0">
+                                    <Select
                                         value={suffix}
-                                        aria-label="Company name suffix"
-                                        onChange={(e) => setSuffix(e.target.value)}
-                                        className="appearance-none bg-transparent h-full w-full px-3 text-sm font-medium text-foreground outline-none cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                                        onValueChange={setSuffix}
                                         disabled={isLoading}
                                     >
-                                        <option value="LTD" className="text-foreground bg-background">LTD</option>
-                                        <option value="Limited" className="text-foreground bg-background">Limited</option>
-                                        <option value="PLC" className="text-foreground bg-background">PLC</option>
-                                    </select>
-                                    <div className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
-                                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </div>
+                                        <SelectTrigger
+                                            aria-label="Company name suffix"
+                                            className="border-0 bg-transparent font-mono text-mono-sm font-medium text-primary focus:border-0 focus:ring-0"
+                                        >
+                                            <SelectValue />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="LTD">LTD</SelectItem>
+                                            <SelectItem value="Limited">Limited</SelectItem>
+                                            <SelectItem value="PLC">PLC</SelectItem>
+                                        </SelectContent>
+                                    </Select>
                                 </div>
                             </div>
                             

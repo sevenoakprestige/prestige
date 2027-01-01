@@ -7,7 +7,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const isFr = locale === "fr";
-  const path = "/services/uk-vat-eori-overseas-companies";
+  const path = "/services/uk-vat-eori-registration-overseas-companies";
   const canonical = isFr
     ? `https://www.sevenoakprestige.com/fr${path}`
     : `https://www.sevenoakprestige.com${path}`;

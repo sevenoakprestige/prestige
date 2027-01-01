@@ -42,7 +42,7 @@ export function BreadcrumbSeparator({
     <li
       role="presentation"
       aria-hidden="true"
-      className={cn("text-gold [&>svg]:size-3.5", className)}
+      className={cn("text-primary/60 [&>svg]:size-3.5", className)}
       {...props}
     >
       {children ?? <ChevronRight strokeWidth={1.75} />}

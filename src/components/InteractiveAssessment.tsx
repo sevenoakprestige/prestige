@@ -107,7 +107,7 @@ export default function InteractiveAssessment() {
                             ].map((feature, idx) => (
                                 <div key={idx} className="flex items-center gap-3">
                                     <div className="flex-shrink-0 w-6 h-6 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]">
-                                        <FaCheck className="w-3 h-3" />
+                                        <FaCheck className="size-3" />
                                     </div>
                                     <span className="text-foreground/90 font-medium text-sm">{feature}</span>
                                 </div>

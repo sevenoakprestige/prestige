@@ -24,8 +24,12 @@ import {
   Users,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { BrandIcon, Heading, Section, SectionHeader, Text } from "@/components/ds";
+import { IdentityVerifyAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import { PaymentLogos } from "@/components/home/PaymentLogos";
 import {
   buildWhatsAppUrl,
   CHECKOUT_WORKER_ENDPOINT,
@@ -708,10 +712,7 @@ function IdentityVerificationOrderCard() {
           </div>
         )}
 
-        <p className="text-center font-body text-label-sm text-muted-foreground">
-          Secure checkout by Stripe · Visa, Mastercard, Amex, Apple Pay, Google
-          Pay
-        </p>
+        <PaymentLogos variant="light" locale="en" />
 
         <Button asChild variant="outline" size="sm" className="w-full">
           <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer">
@@ -741,6 +742,15 @@ export default function CompaniesHouseVerificationPageEn() {
       <main>
         {/* Hero Section */}
         <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/#services" },
+              { label: "Companies House Identity Verification" },
+            ]}
+          />
           <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-xl">
             <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pt-4">
               <div className="flex flex-col gap-gutter-sm">
@@ -749,7 +759,7 @@ export default function CompaniesHouseVerificationPageEn() {
                 </span>
                 <Heading as="h1" variant="display-md">
                   Companies House Identity Verification.{" "}
-                  <span className="text-gold">
+                  <span className="text-primary">
                     Get your personal code without the app.
                   </span>
                 </Heading>
@@ -778,7 +788,7 @@ export default function CompaniesHouseVerificationPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -790,7 +800,7 @@ export default function CompaniesHouseVerificationPageEn() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rated Excellent on Google, read our reviews"
-                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-gold/60"
+                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-primary/30"
                 >
                   <GoogleLogo className="size-5" />
                   <span className="font-label text-label-md font-semibold">
@@ -798,7 +808,7 @@ export default function CompaniesHouseVerificationPageEn() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center gap-0.5 text-gold"
+                    className="inline-flex items-center gap-0.5 text-primary"
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -813,7 +823,7 @@ export default function CompaniesHouseVerificationPageEn() {
                   </span>
                   <ArrowUpRight
                     strokeWidth={1.75}
-                    className="size-4 text-gold"
+                    className="size-4 text-primary"
                   />
                 </a>
               </div>
@@ -860,7 +870,7 @@ export default function CompaniesHouseVerificationPageEn() {
             >
               <span className="inline-flex items-center gap-2">
                 <GoogleLogo className="size-5" />
-                <span className="inline-flex items-center gap-0.5 text-gold">
+                <span className="inline-flex items-center gap-0.5 text-primary">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
@@ -872,7 +882,7 @@ export default function CompaniesHouseVerificationPageEn() {
               </span>
               <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
                 <span>Excellent on Google</span>
-                <ArrowUpRight strokeWidth={1.75} className="size-4 text-gold" />
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-primary" />
               </span>
             </a>
           </div>
@@ -885,6 +895,7 @@ export default function CompaniesHouseVerificationPageEn() {
               eyebrow="How it works"
               title="Three steps to your personal code."
             />
+            <IdentityVerifyAnimation locale="en" />
 
             <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
               {HOW_IT_WORKS.map((item) => (
@@ -896,7 +907,7 @@ export default function CompaniesHouseVerificationPageEn() {
                   <CardContent className="flex flex-col gap-gutter-md p-gutter-lg">
                     <div className="flex items-center justify-between gap-2">
                       <BrandIcon icon={item.icon} framed size="md" />
-                      <Badge variant="mono">{item.step}</Badge>
+                      <Badge variant="ghost" className="font-mono tabular-nums">{item.step}</Badge>
                     </div>
                     <div className="space-y-1.5">
                       <h3 className="font-title text-title-md text-primary">
@@ -940,7 +951,7 @@ export default function CompaniesHouseVerificationPageEn() {
                     <TableHead className="text-foreground">
                       Typical online provider
                     </TableHead>
-                    <TableHead className="text-gold">
+                    <TableHead className="text-primary">
                       Seven Oak Prestige
                     </TableHead>
                   </TableRow>
@@ -989,10 +1000,8 @@ export default function CompaniesHouseVerificationPageEn() {
                 Tried the app and it did not work? We take it from here.
               </Heading>
               <Text variant="body-md" muted prose>
-                The most common problems we solve: the app will not accept your
-                documents, your passport has no chip, your face scan keeps
-                failing, your details do not match the Companies House register,
-                or you have no UK documents at all.
+                We fix rejected documents, non-chip passports, failing face
+                scans, register mismatches, and applications with no UK ID.
               </Text>
               <div>
                 <Button asChild size="lg">
@@ -1006,7 +1015,7 @@ export default function CompaniesHouseVerificationPageEn() {
 
             <div className="flex flex-col gap-gutter-sm lg:col-span-5">
               <div className="rounded-lg border border-white/15 bg-white/5 p-gutter-md">
-                <p className="font-label text-label-md font-semibold text-gold">
+                <p className="font-label text-label-md font-semibold text-primary">
                   No chip needed.
                 </p>
                 <p className="mt-1 font-body text-body-sm text-ivory/85">
@@ -1014,7 +1023,7 @@ export default function CompaniesHouseVerificationPageEn() {
                 </p>
               </div>
               <div className="rounded-lg border border-white/15 bg-white/5 p-gutter-md">
-                <p className="font-label text-label-md font-semibold text-gold">
+                <p className="font-label text-label-md font-semibold text-primary">
                   Mismatch fixed first.
                 </p>
                 <p className="mt-1 font-body text-body-sm text-ivory/85">
@@ -1022,7 +1031,7 @@ export default function CompaniesHouseVerificationPageEn() {
                 </p>
               </div>
               <div className="rounded-lg border border-white/15 bg-white/5 p-gutter-md">
-                <p className="font-label text-label-md font-semibold text-gold">
+                <p className="font-label text-label-md font-semibold text-primary">
                   A real person.
                 </p>
                 <p className="mt-1 font-body text-body-sm text-ivory/85">
@@ -1031,7 +1040,7 @@ export default function CompaniesHouseVerificationPageEn() {
                     href={WA_STUCK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-label text-gold underline underline-offset-4"
+                    className="font-label text-primary underline underline-offset-4"
                   >
                     WhatsApp
                   </a>{" "}
@@ -1205,95 +1214,7 @@ export default function CompaniesHouseVerificationPageEn() {
         </Section>
 
         {/* Reviews */}
-        <Section id="reviews" surface="ivory" divider>
-          <div className="flex flex-col gap-gutter-xl">
-            <div className="flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between">
-              <SectionHeader
-                eyebrow="Client reviews"
-                title="What clients think about Seven Oak Prestige."
-              />
-              <a
-                href={GOOGLE_REVIEWS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2 transition-colors duration-state-change hover:border-primary/40"
-              >
-                <GoogleLogo className="size-5" />
-                <span className="font-label text-label-md font-semibold text-primary">
-                  Excellent
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-center gap-0.5 text-gold"
-                >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      strokeWidth={1.75}
-                      className="size-3.5 fill-gold text-gold"
-                    />
-                  ))}
-                </span>
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
-              {IDV_REVIEWS.map((review) => (
-                <Card key={review.name} variant="elevated">
-                  <CardContent className="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex items-center gap-0.5 text-gold"
-                        >
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              strokeWidth={1.75}
-                              className="size-4 fill-gold text-gold"
-                            />
-                          ))}
-                        </span>
-                        <GoogleLogo className="size-4" />
-                      </div>
-                      <p className="font-body text-body-sm leading-relaxed text-foreground">
-                        “{review.quote}”
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3 border-t border-border pt-3">
-                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-label text-label-sm font-semibold text-primary-foreground">
-                        {review.initials}
-                      </span>
-                      <div>
-                        <p className="font-label text-label-md font-semibold text-primary">
-                          {review.name}
-                        </p>
-                        <p className="font-body text-label-sm text-muted-foreground">
-                          {review.role}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <div>
-              <Button asChild variant="outline" size="sm" className="bg-card">
-                <a
-                  href={GOOGLE_REVIEWS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GoogleLogo className="size-4" />
-                  <span>Read every review on our Google Business Profile</span>
-                  <ArrowUpRight strokeWidth={1.75} className="size-3.5" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </Section>
+        <ReviewsSection surface="ivory" divider />
 
         {/* FAQ */}
         <Section id="faq" surface="white" divider>
@@ -1338,7 +1259,7 @@ export default function CompaniesHouseVerificationPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button variant="gold-outline" size="lg" asChild>
+              <Button variant="outline" size="lg" asChild>
                 <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   <span>Ask us</span>

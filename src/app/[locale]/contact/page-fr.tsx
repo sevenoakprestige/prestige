@@ -1,105 +1,278 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
-import LeadForm from '@/components/forms/LeadForm';
+import * as React from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
+import Footer from "@/components/Footer";
+import LeadForm from "@/components/forms/LeadForm";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import {
+  Heading,
+  Section,
+  SectionHeader,
+  Text,
+} from "@/components/ds";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
-export default function Contact() {
-    const cards = [
-        {
-            icon: (
-                <Image src="/email.png" alt="Email" width={40} height={40} className="w-7 h-7 md:w-10 md:h-10" />
-            ),
-            heading: "NOUS CONTACTER PAR E-MAIL",
-            link: { href: "mailto:contact@sevenoakprestige.com", label: "contact@sevenoakprestige.com", external: false },
-            desc: "Envoyez-nous un e-mail à tout moment — notre équipe répondra dans les 24 heures.",
-        },
-        {
-            icon: (
-                <FaWhatsapp className="w-7 h-7 md:w-10 md:h-10" />
-            ),
-            heading: "WHATSAPP",
-            link: { href: "https://wa.me/447447488755", label: "+44 7447 488755", external: true },
-            desc: "Discutez avec notre équipe instantanément pour des conseils rapides. Disponible 24/7.",
-        },
-        {
-            icon: (
-                <FaPhoneAlt className="w-6 h-6 md:w-8 md:h-8" />
-            ),
-            heading: "APPELEZ-NOUS",
-            link: { href: "tel:+442045780726", label: "+44 20 4578 0726", external: false },
-            desc: "Assistance basée au Royaume-Uni pour les demandes commerciales.",
-        },
-    ];
+const WHATSAPP_URL =
+  "https://wa.me/447447488755?text=Bonjour%20Seven%20Oak%20Prestige%2C%20j%27ai%20une%20question%20sur%20vos%20services%20de%20soci%C3%A9t%C3%A9%20UK.";
 
-    return (
-        <section id="contact" className="relative overflow-hidden px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            {/* Background decoration — same as Testimonials */}
-            <div className="absolute inset-0 -z-10 overflow-hidden">
-                <div className="absolute left-1/4 top-10 h-[500px] w-[500px] rounded-full bg-[#d4af37]/3 blur-[120px] dark:bg-[#d4af37]/5"></div>
-                <div className="absolute right-1/4 bottom-10 h-[500px] w-[500px] rounded-full bg-[#d4af37]/3 blur-[120px] dark:bg-[#d4af37]/5"></div>
+const CONTACT_CHANNELS = [
+  {
+    icon: Mail,
+    eyebrow: "E-mail",
+    title: "contact@sevenoakprestige.com",
+    href: "mailto:contact@sevenoakprestige.com",
+    external: false,
+    cta: "Envoyer un e-mail",
+    description:
+      "Envoyez-nous un e-mail à tout moment — notre équipe basée à Londres vous répond sous un jour ouvrable.",
+  },
+  {
+    icon: MessageCircle,
+    eyebrow: "WhatsApp",
+    title: "+44 7447 488755",
+    href: WHATSAPP_URL,
+    external: true,
+    cta: "Discuter sur WhatsApp",
+    description:
+      "Écrivez directement à nos conseillers pour une orientation rapide sur tous les fuseaux horaires.",
+  },
+  {
+    icon: Phone,
+    eyebrow: "Téléphone",
+    title: "+44 20 4578 0726",
+    href: "tel:+442045780726",
+    external: false,
+    cta: "Appeler Londres",
+    description:
+      "Parlez directement avec notre équipe de services aux entreprises au Royaume-Uni.",
+  },
+] as const;
+
+export default function ContactFr() {
+  return (
+    <div className="min-h-screen bg-background">
+      <main id="contact">
+        {/* 1. Forest Green Anchor Hero */}
+        <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[{ label: "Accueil", href: "/fr" }, { label: "Contact" }]}
+          />
+
+          <div className="max-w-3xl space-y-gutter-md">
+            <span className="eyebrow">Prendre contact</span>
+            <Heading as="h1" variant="display-md" className="text-white">
+              Contactez l&apos;équipe Seven Oak Prestige.
+            </Heading>
+            <Text variant="body-lg" muted prose>
+              Des questions sur la création d&apos;une société britannique, nos
+              adresses à Londres, la préparation bancaire, la TVA, l&apos;EORI
+              ou la comptabilité ? Parlez directement avec notre équipe à
+              Londres — sans centre d&apos;appels ni robots.
+            </Text>
+            <div className="flex flex-wrap gap-gutter-sm pt-2">
+              <Button asChild size="lg">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Écrire sur WhatsApp</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href="#message">Envoyer un message</a>
+              </Button>
             </div>
+          </div>
+        </Section>
 
-            <div className="mx-auto max-w-7xl">
-                {/* Header — same as Testimonials header */}
-                <div className="mb-16 text-center">
-                    <span className="text-xs font-bold tracking-[0.25em] text-[#d4af37] uppercase mb-3 block">
-                        CONTACTEZ-NOUS
-                    </span>
-                    <h2 className="contact-main-title mb-4 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl uppercase">
-                        Prendre Contact
-                    </h2>
-                    <div className="mx-auto h-[1px] w-20 bg-[#d4af37]/50"></div>
-                    <p className="mt-4 text-muted-foreground">
-                        Nous sommes là pour vous aider avec tous vos besoins de création d'entreprise.
-                    </p>
-                </div>
+        {/* 2. Ivory — Contact Channels */}
+        <Section surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Canaux directs"
+              title="Choisissez comment échanger avec nous."
+              description="Nos conseillers accompagnent les fondateurs en Europe, au Moyen-Orient, en Asie et dans le monde entier."
+            />
 
-                {/* Cards Grid — same card classes as Testimonials */}
-                <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3 max-w-6xl mx-auto lg:gap-10">
-                    {cards.map((card, index) => (
-                        <div
-                            key={index}
-                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/30 bg-card/25 p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#d4af37]/45 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]"
-                            style={{ animationDelay: `${index * 100}ms` }}
-                        >
-                            {/* Corner accent — same as Testimonials */}
-                            <div className="absolute right-0 top-0 h-16 w-16 translate-x-8 -translate-y-8 rounded-full bg-[#d4af37]/5 blur-xl transition-transform duration-500 group-hover:translate-x-4 group-hover:-translate-y-4"></div>
-
-                            {/* Icon */}
-                            <div className="mb-6 flex justify-start">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-[#d4af37] to-[#f3d066] text-black shadow-lg shadow-[#d4af37]/30">
-                                    {card.icon}
-                                </div>
-                            </div>
-
-                            {/* Heading */}
-                            <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-[#d4af37]">
-                                {card.heading}
-                            </h3>
-
-                            {/* Link */}
-                            <a
-                                href={card.link.href}
-                                className="mb-4 block text-lg font-semibold text-foreground transition-colors duration-300 hover:text-[#d4af37] break-words"
-                                {...(card.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                            >
-                                {card.link.label}
-                            </a>
-
-                            {/* Description — same as Testimonials quote text */}
-                            <p className="mt-auto text-sm leading-relaxed text-foreground/70">
-                                {card.desc}
-                            </p>
+            <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-3">
+              {CONTACT_CHANNELS.map((channel) => {
+                const Icon = channel.icon;
+                return (
+                  <Card
+                    key={channel.eyebrow}
+                    className="flex h-full flex-col justify-between bg-card"
+                  >
+                    <div>
+                      <CardHeader className="gap-gutter-sm">
+                        <div className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-secondary">
+                          <Icon
+                            strokeWidth={1.75}
+                            className="size-5 text-primary"
+                          />
                         </div>
-                    ))}
-                </div>
-
-                <div className="mt-20 max-w-2xl mx-auto">
-                    <LeadForm source="Main Contact Page" title="Envoyez-nous un message" lang="fr" />
-                </div>
+                        <span className="eyebrow">{channel.eyebrow}</span>
+                        <CardTitle className="break-words font-mono text-title-md text-primary">
+                          {channel.title}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <Text variant="body-sm" muted>
+                          {channel.description}
+                        </Text>
+                      </CardContent>
+                    </div>
+                    <CardFooter>
+                      <Button
+                        asChild
+                        variant="outline"
+                        size="sm"
+                        className="w-full"
+                      >
+                        <a
+                          href={channel.href}
+                          {...(channel.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          <span>{channel.cta}</span>
+                          {channel.external ? (
+                            <ArrowUpRight strokeWidth={1.75} />
+                          ) : (
+                            <ArrowRight strokeWidth={1.75} />
+                          )}
+                        </a>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                );
+              })}
             </div>
-        </section>
-    );
-}
+          </div>
+        </Section>
 
+        {/* 3. White — Office Details + Message Form */}
+        <Section id="message" surface="white" divider>
+          <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
+            <div className="flex flex-col gap-gutter-lg lg:col-span-5">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">Bureau de Londres</span>
+                <Heading as="h2" variant="headline-lg">
+                  Sachez exactement à qui vous parlez.
+                </Heading>
+                <Text variant="body-md" muted>
+                  Toutes nos démarches sont gérées à distance — notre adresse à
+                  Londres est un bureau administratif et de gestion du courrier,
+                  non ouvert aux visites sans rendez-vous.
+                </Text>
+              </div>
+
+              <Card variant="ivory">
+                <CardHeader className="gap-gutter-xs">
+                  <Badge variant="forest" className="w-fit">
+                    Enregistrée en Angleterre &amp; Pays de Galles
+                  </Badge>
+                  <CardTitle className="text-title-md">
+                    Seven Oak Prestige Ltd
+                  </CardTitle>
+                  <CardDescription>
+                    Création de sociétés et conseil d&apos;entreprise au
+                    Royaume-Uni
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-gutter-md">
+                  <div className="flex items-start gap-gutter-sm">
+                    <MapPin
+                      strokeWidth={1.75}
+                      className="mt-0.5 size-4 shrink-0 text-primary"
+                    />
+                    <Text as="span" variant="body-sm">
+                      124 City Road, London EC1V 2NX, Royaume-Uni
+                    </Text>
+                  </div>
+                  <div className="flex items-start gap-gutter-sm">
+                    <Building2
+                      strokeWidth={1.75}
+                      className="mt-0.5 size-4 shrink-0 text-primary"
+                    />
+                    <Text as="span" variant="body-sm">
+                      Company No.{" "}
+                      <a
+                        href="https://find-and-update.company-information.service.gov.uk/company/16903092"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono font-medium text-primary underline underline-offset-4"
+                      >
+                        16903092
+                      </a>
+                    </Text>
+                  </div>
+                  <div className="flex items-start gap-gutter-sm">
+                    <ShieldCheck
+                      strokeWidth={1.75}
+                      className="mt-0.5 size-4 shrink-0 text-primary"
+                    />
+                    <Text as="span" variant="body-sm">
+                      Référence ICO :{" "}
+                      <span className="font-mono font-medium text-foreground">
+                        ZC181349
+                      </span>
+                    </Text>
+                  </div>
+                  <Separator />
+                  <div className="flex items-start gap-gutter-sm">
+                    <Clock
+                      strokeWidth={1.75}
+                      className="mt-0.5 size-4 shrink-0 text-primary"
+                    />
+                    <Text as="span" variant="body-sm" muted>
+                      Délai de réponse habituel : le jour même sur WhatsApp,
+                      sous 24 heures par e-mail.
+                    </Text>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-7">
+              <Card variant="ivory" className="p-gutter-lg md:p-gutter-xl">
+                <LeadForm
+                  source="Main Contact Page"
+                  title="Envoyez-nous un message"
+                  lang="fr"
+                />
+              </Card>
+            </div>
+          </div>
+        </Section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

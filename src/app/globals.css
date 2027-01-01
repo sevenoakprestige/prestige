@@ -99,7 +99,7 @@
     --accent: 169 32% 20%;
     --accent-foreground: 0 0% 100%;
 
-    --border: 37 43% 60%;                  /* #C5A46D Champagne Gold border */
+    --border: 169 18% 45%;                 /* Clean subtle border on forest bands (gold retired) */
     --input: 37 43% 60%;
     --ring: 37 43% 60%;
 
@@ -141,7 +141,56 @@
   }
 
   [data-surface="forest"] .eyebrow {
-    @apply text-gold;
+    @apply text-white/80;
+  }
+
+  [data-surface="white"] .eyebrow,
+  [data-surface="ivory"] .eyebrow {
+    @apply text-primary;
+  }
+
+  /* Respect nearest [data-surface] for outline buttons so white/ivory cards inside forest bands stay crisp & visible */
+  .btn-outline-surface {
+    border: 1px solid hsl(var(--primary));
+    background-color: hsl(var(--background));
+    color: hsl(var(--primary));
+  }
+  .btn-outline-surface:hover {
+    background-color: hsl(var(--primary-container));
+    color: hsl(var(--primary-container-foreground));
+  }
+  [data-surface="forest"] .btn-outline-surface {
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: transparent;
+    color: #ffffff;
+  }
+  [data-surface="forest"] .btn-outline-surface:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+  [data-surface="white"] .btn-outline-surface,
+  [data-surface="ivory"] .btn-outline-surface {
+    border-color: hsl(var(--primary));
+    background-color: hsl(var(--background));
+    color: hsl(var(--primary));
+  }
+  [data-surface="white"] .btn-outline-surface:hover,
+  [data-surface="ivory"] .btn-outline-surface:hover {
+    background-color: hsl(var(--primary-container));
+    color: hsl(var(--primary-container-foreground));
+  }
+
+  /* Form controls always stay crisp white with dark Charcoal text, even inside forest bands */
+  .field-surface {
+    background-color: #ffffff;
+    color: var(--charcoal);
+    border-color: #787772;
+  }
+  .field-surface::placeholder {
+    color: #5c5c57;
+  }
+  .field-surface:focus {
+    border-color: var(--forest-green);
   }
 
   .rule-gold {
@@ -226,5 +275,59 @@
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.5);
+  }
+}
+
+@keyframes roScanSweep {
+  0%,
+  12% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(84px);
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: translateY(84px);
+    opacity: 0;
+  }
+}
+
+@keyframes roCheckDraw {
+  0%,
+  52% {
+    stroke-dashoffset: 16;
+    opacity: 0;
+  }
+  66% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 16;
+    opacity: 0;
+  }
+}
+
+@keyframes roStepHighlight {
+  0%,
+  26% {
+    border-color: var(--border);
+  }
+  10%,
+  18% {
+    border-color: var(--primary);
+  }
+  100% {
+    border-color: var(--border);
   }
 }

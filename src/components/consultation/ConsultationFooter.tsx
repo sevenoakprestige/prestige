@@ -5,9 +5,8 @@ export default function ConsultationFooter() {
         <footer className="section-parchment relative overflow-hidden px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             {/* Background decoration - matching other consultation sections */}
             <div className="absolute inset-0 -z-10">
-                <div className="absolute left-1/4 top-0 h-72 w-72 rounded-full bg-gold/5 blur-3xl"></div>
-                <div className="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-gold/5 blur-3xl"></div>
-            </div>
+
+</div>
 
             {/* Top border with gradient */}
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>

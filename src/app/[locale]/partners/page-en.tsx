@@ -354,7 +354,7 @@ export default function PartnersPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={B2B_WA} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   <span>Discuss a B2B Arrangement</span>
@@ -424,7 +424,7 @@ export default function PartnersPageEn() {
                   className="h-full"
                 >
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {m.n}
                     </Badge>
                     <CardTitle>{m.name}</CardTitle>
@@ -459,7 +459,7 @@ export default function PartnersPageEn() {
                       {items.map((item) => (
                         <li key={item} className="flex items-start gap-2">
                           <Check
-                            strokeWidth={2}
+                            strokeWidth={1.75}
                             className="mt-0.5 size-4 shrink-0 text-primary"
                           />
                           <span>{item}</span>
@@ -499,7 +499,7 @@ export default function PartnersPageEn() {
               {STEPS.map(([n, title, body]) => (
                 <Card key={n} className="h-full">
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {n}
                     </Badge>
                     <CardTitle className="text-title-md">{title}</CardTitle>
@@ -522,7 +522,7 @@ export default function PartnersPageEn() {
                   {EXPERTISE.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check
-                        strokeWidth={2}
+                        strokeWidth={1.75}
                         className="mt-0.5 size-4 shrink-0 text-primary"
                       />
                       <span>{item}</span>
@@ -744,7 +744,7 @@ export default function PartnersPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={B2B_WA} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   <span>Speak With Our Partnership Team</span>

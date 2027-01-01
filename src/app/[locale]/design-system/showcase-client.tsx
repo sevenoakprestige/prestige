@@ -96,7 +96,7 @@ export default function DesignSystemShowcase() {
       <Section surface="forest">
         <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
           <div className="flex flex-col items-start gap-gutter-lg lg:col-span-8">
-            <Badge variant="gold">Stitch Project · 12728081717253780362</Badge>
+            <Badge variant="forest">Stitch Project · 12728081717253780362</Badge>
             <Heading as="h1" variant="display-lg">
               Establish. Grow. Succeed.
             </Heading>
@@ -109,7 +109,7 @@ export default function DesignSystemShowcase() {
               <Button asChild>
                 <a href="#components">Explore Primitives</a>
               </Button>
-              <Button variant="gold-outline" asChild>
+              <Button variant="outline" asChild>
                 <a href="#forms">View Form Controls</a>
               </Button>
             </div>
@@ -205,28 +205,28 @@ export default function DesignSystemShowcase() {
         <Card>
           <CardContent className="flex flex-col gap-gutter-lg pt-gutter-lg">
             <div className="border-b border-border pb-gutter-md">
-              <Badge variant="mono" className="mb-2">display-lg · Playfair 700 · 56px / 62px</Badge>
+              <Badge variant="ghost" className="mb-2 font-mono tabular-nums">display-lg · Playfair 700 · 56px / 62px</Badge>
               <Heading as="h2" variant="display-lg">Establish. Grow. Succeed.</Heading>
             </div>
             <div className="border-b border-border pb-gutter-md">
-              <Badge variant="mono" className="mb-2">headline-lg · Playfair 700 · 40px / 48px</Badge>
+              <Badge variant="ghost" className="mb-2 font-mono tabular-nums">headline-lg · Playfair 700 · 40px / 48px</Badge>
               <Heading as="h3" variant="headline-lg">Professional business solutions.</Heading>
             </div>
             <div className="grid grid-cols-1 gap-gutter-lg border-b border-border pb-gutter-md md:grid-cols-3">
               <div>
-                <Badge variant="mono" className="mb-2">body-lg · Poppins 400 · 18px</Badge>
+                <Badge variant="ghost" className="mb-2 font-mono tabular-nums">body-lg · Poppins 400 · 18px</Badge>
                 <Text variant="body-lg">
                   Built for lead paragraphs and executive summaries that benefit from generous line height.
                 </Text>
               </div>
               <div>
-                <Badge variant="mono" className="mb-2">body-md · Poppins 400 · 16px</Badge>
+                <Badge variant="ghost" className="mb-2 font-mono tabular-nums">body-md · Poppins 400 · 16px</Badge>
                 <Text variant="body-md">
                   Standard paragraph text in Charcoal (#202B29) for sustained reading on White and Ivory surfaces.
                 </Text>
               </div>
               <div>
-                <Badge variant="mono" className="mb-2">body-sm · Poppins 400 · 14px</Badge>
+                <Badge variant="ghost" className="mb-2 font-mono tabular-nums">body-sm · Poppins 400 · 14px</Badge>
                 <Text variant="body-sm" muted>
                   Supporting captions, statutory notes, helper text, and secondary metadata.
                 </Text>
@@ -256,13 +256,13 @@ export default function DesignSystemShowcase() {
             <Button variant="outline">Learn More</Button>
             <Button variant="ghost">Contact Us</Button>
             <Button>
-              <Calendar className="text-gold" />
+              <Calendar strokeWidth={1.75} className="text-primary-foreground" />
               <span>Book Consultation</span>
             </Button>
             <Button disabled>Disabled State</Button>
             <Dialog>
               <DialogTrigger asChild>
-                <Button variant="secondary">Open Modal Dialog</Button>
+                <Button variant="outline">Open Modal Dialog</Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>

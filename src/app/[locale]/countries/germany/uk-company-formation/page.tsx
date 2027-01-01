@@ -216,7 +216,7 @@ export default function GermanyPage() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Beratung via WhatsApp</span>
@@ -278,7 +278,7 @@ export default function GermanyPage() {
                   <div>
                     <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
                       <Badge
-                        variant={p.featured ? "gold" : "secondary"}
+                        variant={p.featured ? "forest" : "ghost"}
                         className="w-fit"
                       >
                         {p.tag}
@@ -294,7 +294,7 @@ export default function GermanyPage() {
                         {p.features.map((f) => (
                           <li key={f} className="flex items-start gap-2">
                             <Check
-                              strokeWidth={2}
+                              strokeWidth={1.75}
                               className="mt-0.5 size-4 shrink-0 text-primary"
                             />
                             <span>{f}</span>
@@ -402,7 +402,7 @@ export default function GermanyPage() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   <span>Beratung via WhatsApp</span>

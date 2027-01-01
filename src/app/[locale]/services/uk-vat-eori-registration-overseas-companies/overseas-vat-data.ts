@@ -1,5 +1,5 @@
 export const OVERSEAS_VAT_PAGE_URL =
-  "https://www.sevenoakprestige.com/services/uk-vat-eori-overseas-companies";
+  "https://www.sevenoakprestige.com/services/uk-vat-eori-registration-overseas-companies";
 export const GOOGLE_REVIEWS_URL =
   "https://maps.app.goo.gl/fd2BkWa9PDvqbbW26";
 
@@ -295,8 +295,20 @@ export const OVERSEAS_VAT_FAQS = [
     a: "PVA lets VAT-registered businesses declare and usually reclaim import VAT on their VAT return rather than paying cash upfront at the border. Your customs agent must be instructed to use it.",
   },
   {
+    q: "Will I pay customs duty on my goods?",
+    a: "Possibly. Customs duty is separate from VAT and depends on each product’s commodity code, its origin and whether a preferential trade agreement applies. Postponed VAT accounting covers import VAT, not duty.",
+  },
+  {
     q: "Do I need a UK customs agent?",
     a: "Usually yes. An overseas company generally needs a UK customs representative to submit import declarations. We are not a customs agent, but we make sure your numbers and instructions are ready for them.",
+  },
+  {
+    q: "What is the difference between a VAT agent and a tax representative?",
+    a: "A VAT agent acts for you with HMRC, but your company stays liable for its VAT. A tax representative is jointly liable with you for your UK VAT. Most overseas companies only need an agent, but HMRC can require a representative in some cases, for example for businesses in countries without tax cooperation arrangements with the UK. We tell you at the start if this is likely for your country.",
+  },
+  {
+    q: "Who submits my VAT returns after registration?",
+    a: "Your company stays responsible for its UK VAT returns, which must usually be filed every quarter using Making Tax Digital compatible software. VAT returns are not included in the registration fee, but we can arrange ongoing VAT return support for you.",
   },
   {
     q: "Would forming a UK company avoid these rules?",

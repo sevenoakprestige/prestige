@@ -1,7 +1,5 @@
 // French translation dictionary
 import type { Translations, Locale } from './en';
-import { servicesFr } from './services/fr';
-import { type ServicesTranslations } from './services/types';
 import { resourcesFr } from './resources/fr';
 import { type ResourcesTranslation } from './resources/types';
 
@@ -328,7 +326,6 @@ export const fr: Translations = {
       { title: "Forfait Non-Résidents", body: "Création complète de société, services d'adresse et vérification pour les fondateurs internationaux.", href: "/services/uk-company-formation-for-non-residents" }
     ]
   },
-  servicesPages: servicesFr as any,
   resourcesPages: resourcesFr,
   faq: {
     eyebrow: 'Questions fréquentes',

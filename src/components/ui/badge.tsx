@@ -8,18 +8,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground",
-        gold: "border border-gold/45 bg-gold-container text-gold-foreground",
+        // Chip Type 1: Forest (matching "Due soon or overdue") — primary focus, zero gold
         forest:
           "border border-primary/15 bg-primary-container text-primary-container-foreground",
-        secondary: "border border-border bg-secondary text-secondary-foreground",
-        outline: "border border-border bg-background text-foreground",
-        mono: "rounded-sm border border-border bg-secondary px-gutter-sm py-gutter-xs font-mono text-mono-sm text-primary tabular-nums",
-        destructive: "bg-destructive text-destructive-foreground",
+        // Chip Type 2: Transparent outline pill (no background, border only, zero gold)
+        ghost: "border border-border bg-transparent text-foreground",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "forest",
     },
   }
 );

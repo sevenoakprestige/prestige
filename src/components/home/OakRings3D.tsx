@@ -8,6 +8,13 @@ import {
   type PlanId,
 } from "./home-data";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n/TranslationContext";
+
+const STAGES_FR: Record<number, { label: string; benefit: string; summary: string }> = {
+  0: { label: "Immatriculée", benefit: "Dépôt légal", summary: "Légalement constituée au Royaume-Uni." },
+  1: { label: "Établie", benefit: "Adresse à Londres", summary: "Adresse londonienne et confidentialité incluses." },
+  2: { label: "Prête à croître", benefit: "Prête banque", summary: "Lancement complet et dossier bancaire prêt." },
+};
 
 interface OakRings3DProps {
   companyName: string;
@@ -77,7 +84,10 @@ export function OakRings3D({
   includedCount,
   onSelectPlan,
 }: OakRings3DProps) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   const activeStage = STAGES[selectedTier] ?? STAGES[1];
+  const activeFr = STAGES_FR[selectedTier] ?? STAGES_FR[1];
   const readinessPct = Math.round(
     (includedCount / OAK_RING_SERVICES.length) * 100
   );
@@ -147,7 +157,7 @@ export function OakRings3D({
             {displayPct}%
           </span>
           <p className="mt-1 font-body text-label-sm text-white/70">
-            {activeStage.label}
+            {isFr ? activeFr.label : activeStage.label}
           </p>
         </div>
       </div>
@@ -326,11 +336,11 @@ export function OakRings3D({
                           : "bg-white/[0.07] text-white/60"
                     )}
                   >
-                    <stage.icon strokeWidth={1.65} className="size-7" />
+                    <stage.icon strokeWidth={1.75} className="size-7" />
                   </span>
                   {reached ? (
                     <Check
-                      strokeWidth={2.25}
+                      strokeWidth={1.75}
                       className={cn(
                         "size-[18px] shrink-0",
                         current ? "text-primary" : "text-white/90"
@@ -364,7 +374,7 @@ export function OakRings3D({
                             : "text-white/55"
                       )}
                     >
-                      {stage.benefit}
+                      {isFr ? STAGES_FR[stage.tier]?.benefit ?? stage.benefit : stage.benefit}
                     </span>
                   </div>
 
@@ -406,7 +416,7 @@ export function OakRings3D({
           />
         </div>
         <p className="font-body text-body-sm text-white/80">
-          {activeStage.summary}
+          {isFr ? activeFr.summary : activeStage.summary}
         </p>
       </div>
     </div>

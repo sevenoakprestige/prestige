@@ -34,12 +34,15 @@ import {
     evaluateCompanyNameCheck,
     type CompaniesHouseSearchItem,
 } from '@/lib/company-name-match';
+import { useTranslation } from '@/i18n/TranslationContext';
 
 function scrollToId(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 export default function Home() {
+    const { locale } = useTranslation();
+    const isFr = locale === 'fr';
     const [companyName, setCompanyName] = React.useState('');
     const [entitySuffix, setEntitySuffix] = React.useState<EntitySuffix>('LTD');
     const [selectedPlan, setSelectedPlan] = React.useState<PlanId>('Prestige');
@@ -72,7 +75,9 @@ export default function Home() {
             if (base.length < 2) {
                 setNameCheck({
                     status: 'warn',
-                    message: 'Please enter a company name of at least two characters.',
+                    message: isFr
+                        ? 'Veuillez saisir un nom de société d’au moins deux caractères.'
+                        : 'Please enter a company name of at least two characters.',
                 });
                 return;
             }
@@ -105,7 +110,7 @@ export default function Home() {
                 setNameCheck({ status: 'unavailable', query });
             }
         },
-        [companyName, entitySuffix]
+        [companyName, entitySuffix, isFr]
     );
 
     const handleHeroSubmit = () => {

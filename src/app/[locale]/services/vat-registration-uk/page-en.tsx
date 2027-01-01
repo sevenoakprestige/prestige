@@ -23,6 +23,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { FilingStampAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
@@ -220,7 +221,7 @@ export default function VatRegistrationPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -233,7 +234,7 @@ export default function VatRegistrationPageEn() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_VAT} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Message us on WhatsApp</span>
@@ -326,6 +327,7 @@ export default function VatRegistrationPageEn() {
               title="Four situations, four different rules."
               description="Where your company is incorporated and where it is really managed are separate questions under HMRC rules."
             />
+            <FilingStampAnimation locale="en" variant="vat" />
             <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
@@ -577,7 +579,7 @@ export default function VatRegistrationPageEn() {
                     </Link>
                   </Button>
                   <Button asChild variant="outline" size="sm">
-                    <Link href="/services/uk-vat-eori-overseas-companies">
+                    <Link href="/services/uk-vat-eori-registration-overseas-companies">
                       Overseas company?
                     </Link>
                   </Button>
@@ -643,7 +645,7 @@ export default function VatRegistrationPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_VAT} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Message us on WhatsApp
@@ -663,7 +665,7 @@ export default function VatRegistrationPageEn() {
                 ))}
               </span>
               <span>Verified client reviews on Google</span>
-              <ArrowUpRight className="size-4 text-gold" />
+              <ArrowUpRight className="size-4 text-primary" />
             </a>
           </div>
         </Section>

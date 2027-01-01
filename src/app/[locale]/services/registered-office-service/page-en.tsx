@@ -27,6 +27,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { MailScanAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
@@ -199,7 +200,7 @@ export default function RegisteredOfficePageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -212,7 +213,7 @@ export default function RegisteredOfficePageEn() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_RO} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Ask us on WhatsApp</span>
@@ -322,6 +323,24 @@ export default function RegisteredOfficePageEn() {
               title="The letters that matter most, in your inbox."
               description="Every official letter is scanned and emailed within one working day so directors anywhere in the world stay on top of deadlines."
             />
+            <div className="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-12">
+              <div className="overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
+                <img
+                  src="/assets/address-registered-1280.webp"
+                  srcSet="/assets/address-registered-640.webp 640w, /assets/address-registered-1280.webp 1280w"
+                  sizes="(max-width: 1023px) 100vw, 58vw"
+                  alt="Sealed official correspondence in a dark wood desk tray at a London registered office"
+                  width={1280}
+                  height={730}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full min-h-[260px] w-full object-cover"
+                />
+              </div>
+              <div className="lg:col-span-5">
+                <MailScanAnimation locale="en" />
+              </div>
+            </div>
             <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
               {[
                 {
@@ -434,7 +453,7 @@ export default function RegisteredOfficePageEn() {
                   <div>
                     <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
                       {plan.badge && (
-                        <Badge variant="gold" className="w-fit">
+                        <Badge variant="forest" className="w-fit">
                           {plan.badge}
                         </Badge>
                       )}
@@ -660,7 +679,7 @@ export default function RegisteredOfficePageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_RO} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Ask us on WhatsApp

@@ -22,13 +22,28 @@ import { Separator } from "@/components/ui/separator";
 import { GoogleLogo } from "./GoogleLogo";
 import { CLIENT_REVIEWS, KEY_FACTS } from "./home-data";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n/TranslationContext";
+
+const FACT_LABELS_FR: Record<string, string> = {
+  "Avg. incorporation": "Création moyenne",
+  "UK statutory fee incl.": "Frais Companies House incl.",
+  "No UK visit needed": "Sans déplacement au UK",
+  "Money-back guarantee": "Garantie de remboursement",
+  "Google reviews": "Avis Google",
+  "Typical approval": "Délai moyen",
+  "Filing fee included": "Frais officiels inclus",
+  "Countries served": "Pays couverts",
+  "Rated on Google": "Noté sur Google",
+};
 
 const FACT_ICONS = [Clock, Landmark, Globe2, ShieldCheck] as const;
 
 export function KeyFactsStrip() {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   return (
     <section
-      aria-label="Key incorporation facts"
+      aria-label={isFr ? "Chiffres clés de création" : "Key incorporation facts"}
       data-surface="forest"
       className="border-b border-gold/25 bg-background text-foreground"
     >
@@ -47,22 +62,22 @@ export function KeyFactsStrip() {
                     <Icon
                       strokeWidth={1.75}
                       aria-hidden="true"
-                      className="size-6 shrink-0 text-gold"
+                      className="size-6 shrink-0 text-white"
                     />
                   ) : null}
 
-                  <span className="whitespace-nowrap font-mono text-title-lg font-semibold leading-none tabular-nums text-gold sm:text-[26px]">
+                  <span className="whitespace-nowrap font-mono text-title-lg font-semibold leading-none tabular-nums text-white sm:text-[26px]">
                     {fact.value}
                   </span>
                 </div>
 
                 <span className="inline-flex items-center gap-1 font-body text-body-sm leading-snug text-ivory/85">
-                  <span>{fact.label}</span>
+                  <span>{isFr ? (FACT_LABELS_FR[fact.label] ?? fact.label) : fact.label}</span>
                   {isGoogle && (
                     <ArrowUpRight
                       strokeWidth={1.75}
                       aria-hidden="true"
-                      className="size-5 shrink-0 text-gold transition-transform duration-state-change group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="size-5 shrink-0 text-white transition-transform duration-state-change group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   )}
                 </span>
@@ -114,6 +129,8 @@ export function ReviewsSection({
   surface?: "white" | "ivory";
   divider?: boolean;
 } = {}) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
 
   const scrollByCard = (direction: "prev" | "next") => {
@@ -130,15 +147,15 @@ export function ReviewsSection({
     <Section id="reviews" surface={surface} divider={divider}>
       <div className="flex flex-col gap-gutter-lg">
         <SectionHeader
-          title="What clients think about Seven Oak Prestige"
-          description="Google reviews from entrepreneurs in the UK and abroad who trusted us with their UK company formation, registered office and onboarding, in their own words."
+          title={isFr ? "Ce que nos clients pensent de Seven Oak Prestige" : "What clients think about Seven Oak Prestige"}
+          description={isFr ? "Avis Google vérifiés de fondateurs britanniques et internationaux." : "Verified Google reviews from UK and international founders."}
           actions={
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Scroll reviews left"
+                aria-label={isFr ? "Défiler les avis vers la gauche" : "Scroll reviews left"}
                 onClick={() => scrollByCard("prev")}
                 className="shrink-0 bg-card"
               >
@@ -148,7 +165,7 @@ export function ReviewsSection({
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Scroll reviews right"
+                aria-label={isFr ? "Défiler les avis vers la droite" : "Scroll reviews right"}
                 onClick={() => scrollByCard("next")}
                 className="shrink-0 bg-card"
               >
@@ -161,7 +178,7 @@ export function ReviewsSection({
                   rel="noopener noreferrer"
                 >
                   <GoogleLogo className="size-4 shrink-0" />
-                  <span>Read on Google Business Profile</span>
+                  <span>{isFr ? "Lire sur Google" : "Read on Google"}</span>
                   <ArrowUpRight strokeWidth={1.75} />
                 </a>
               </Button>
@@ -196,7 +213,7 @@ export function ReviewsSection({
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-muted-foreground">
                       <GoogleLogo className="size-3.5 shrink-0" />
-                      <span>Google review</span>
+                      <span>{isFr ? "Avis Google" : "Google review"}</span>
                     </span>
                   </div>
 

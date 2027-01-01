@@ -120,8 +120,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.90,
             lastModified: now,
         }),
-        ...entry('/services/uk-vat-eori-overseas-companies', {
-            frPath: '/fr/services/uk-vat-eori-overseas-companies',
+        ...entry('/services/uk-vat-eori-registration-overseas-companies', {
+            frPath: '/fr/services/uk-vat-eori-registration-overseas-companies',
             changeFrequency: 'weekly',
             priority: 0.90,
             lastModified: now,
@@ -132,8 +132,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.85,
             lastModified: now,
         }),
-        ...entry('/services/company-name-change', {
-            frPath: '/fr/services/company-name-change',
+        ...entry('/services/change-company-name', {
+            frPath: '/fr/services/change-company-name',
             changeFrequency: 'weekly',
             priority: 0.85,
             lastModified: now,
@@ -180,16 +180,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }),
         ...entry('/services/virtual-business-address', {
             frPath: '/fr/services/virtual-business-address',
-            changeFrequency: 'weekly',
-            priority: 0.85,
-            lastModified: now,
-        }),
-    ];
-
-    // ── BANKING & FINTECH ──
-    const bankingServices = [
-        ...entry('/services/fintech-banking-guidance', {
-            frPath: '/fr/services/fintech-banking-guidance',
             changeFrequency: 'weekly',
             priority: 0.85,
             lastModified: now,
@@ -374,7 +364,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...coreServices,
         ...complianceServices,
         ...addressServices,
-        ...bankingServices,
         ...accountingServices,
         ...landingPages,
         ...resourcePages,

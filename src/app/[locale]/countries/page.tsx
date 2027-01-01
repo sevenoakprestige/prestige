@@ -1,4 +1,5 @@
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -189,6 +190,13 @@ export default async function CountriesPage({
         <main className="bg-background">
             <div className="border-b border-border px-6 pb-16 pt-32 sm:pb-20 sm:pt-40">
                 <div className="mx-auto max-w-6xl">
+                    <PageBreadcrumb
+                        className="mb-6"
+                        items={[
+                            { label: isFr ? "Accueil" : "Home", href: isFr ? "/fr" : "/" },
+                            { label: isFr ? "Pays" : "Countries" },
+                        ]}
+                    />
                     <p className="eyebrow">{isFr ? "Pays" : "Countries"}</p>
                     <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.1] sm:text-5xl">
                         {isFr
@@ -216,7 +224,7 @@ export default async function CountriesPage({
                                         <li key={c}>
                                             <Link
                                                 href="/countries/india/uk-company-formation"
-                                                className="block border border-gold/50 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gold-soft transition-colors hover:bg-accent"
+                                                className="block border border-primary/30 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary-soft transition-colors hover:bg-accent"
                                             >
                                                 {c}
                                             </Link>
@@ -225,7 +233,7 @@ export default async function CountriesPage({
                                         <li key={c}>
                                             <Link
                                                 href="/countries/france/uk-company-formation"
-                                                className="block border border-gold/50 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gold-soft transition-colors hover:bg-accent"
+                                                className="block border border-primary/30 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary-soft transition-colors hover:bg-accent"
                                             >
                                                 France
                                             </Link>
@@ -234,7 +242,7 @@ export default async function CountriesPage({
                                         <li key={c}>
                                             <Link
                                                 href="/countries/germany/uk-company-formation"
-                                                className="block border border-gold/50 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gold-soft transition-colors hover:bg-accent"
+                                                className="block border border-primary/30 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary-soft transition-colors hover:bg-accent"
                                             >
                                                 {c}
                                             </Link>
@@ -243,7 +251,7 @@ export default async function CountriesPage({
                                         <li key={c}>
                                             <Link
                                                 href="/countries/iraq/uk-company-formation"
-                                                className="block border border-gold/50 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-gold-soft transition-colors hover:bg-accent"
+                                                className="block border border-primary/30 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-primary-soft transition-colors hover:bg-accent"
                                             >
                                                 <bdi lang="ar" dir="rtl">العراق</bdi> / {c}
                                             </Link>
@@ -259,7 +267,7 @@ export default async function CountriesPage({
                                 )}
                             </ul>
                             <p className="mt-7 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
-                                <span className="text-gold-soft">
+                                <span className="text-primary-soft">
                                     {isFr ? "Comment fonctionnent les forfaits : " : "How the packages work here: "}
                                 </span>
                                 {r.package}
@@ -284,14 +292,14 @@ export default async function CountriesPage({
                 <dl className="mt-12 divide-y divide-border border-t border-border">
                     {packageMatrix.map(([k, v]) => (
                         <div key={k} className="grid gap-3 py-7 md:grid-cols-[0.4fr_1.6fr]">
-                            <dt className="font-display text-xl text-gold">{k}</dt>
+                            <dt className="font-display text-xl text-primary">{k}</dt>
                             <dd className="text-sm leading-relaxed text-muted-foreground">{v}</dd>
                         </div>
                     ))}
                 </dl>
                 <div className="mt-12 flex flex-wrap gap-4">
                     <Button asChild>
-                        <Link href={isFr ? "/fr#pricing" : "/#pricing"}>
+                        <Link href={isFr ? "/fr#packages" : "/#packages"}>
                             {isFr ? "Voir les forfaits" : "View packages"}
                         </Link>
                     </Button>

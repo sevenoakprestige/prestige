@@ -268,7 +268,7 @@ export default function CommodityCodeClient() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -281,7 +281,7 @@ export default function CommodityCodeClient() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Ask us on WhatsApp</span>
@@ -360,7 +360,7 @@ export default function CommodityCodeClient() {
                             {row.desc}
                           </Text>
                         </div>
-                        <Badge variant="mono">{row.digits}</Badge>
+                        <Badge variant="ghost" className="font-mono tabular-nums">{row.digits}</Badge>
                       </div>
                     ))}
                   </div>
@@ -792,7 +792,7 @@ export default function CommodityCodeClient() {
                     <span className="eyebrow">
                       Sample Report · SOP-HS-SAMPLE
                     </span>
-                    <Badge variant="mono">6109 10 00 10</Badge>
+                    <Badge variant="ghost" className="font-mono tabular-nums">6109 10 00 10</Badge>
                   </div>
                   <CardTitle>
                     T-shirt, men’s, 100% cotton, knitted jersey
@@ -868,7 +868,7 @@ export default function CommodityCodeClient() {
               {PROCESS_STEPS.map((item) => (
                 <Card key={item.step} variant="ivory" className="h-full">
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {item.step}
                     </Badge>
                     <CardTitle className="text-title-md">{item.title}</CardTitle>
@@ -1115,7 +1115,7 @@ export default function CommodityCodeClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Message us on WhatsApp

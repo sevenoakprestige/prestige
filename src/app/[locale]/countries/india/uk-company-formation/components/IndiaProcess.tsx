@@ -141,7 +141,7 @@ export default function IndiaProcess() {
 
                         {/* Warning Box */}
                         <div className="mt-16 flex items-start gap-3 bg-amber-50/50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 max-w-4xl mx-auto">
-                            <FaExclamationCircle className="text-[#d4af37] w-5 h-5 shrink-0 mt-0.5" />
+                            <FaExclamationCircle className="text-[#d4af37] size-5 shrink-0 mt-0.5" />
                             <p className="text-sm text-foreground/80 font-medium">
                                 HMRC Corporation Tax correspondence, including the UTR, is typically received after incorporation and forwarded in line with the selected service.
                             </p>

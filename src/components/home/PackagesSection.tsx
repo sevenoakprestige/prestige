@@ -23,6 +23,49 @@ import {
   PLAN_ORDER,
   type PlanId,
 } from "./home-data";
+import { useTranslation } from "@/i18n/TranslationContext";
+
+const FR_PKG_TEXT: Record<
+  PlanId,
+  { subtitle: string; badge?: string; summary: string; features: string[] }
+> = {
+  Starter: {
+    subtitle: "Création essentielle",
+    summary: "Pour les fondateurs utilisant leur propre adresse UK.",
+    features: [
+      "Immatriculation de société UK Ltd",
+      "Frais officiels Companies House (100 £)",
+      "Documents constitutifs numériques",
+      "Rappels de dépôts et d’échéances",
+      "Revue par un conseiller avant dépôt",
+      "Garantie de création satisfait ou remboursé",
+    ],
+  },
+  Prestige: {
+    subtitle: "Création + adresses à Londres",
+    badge: "Le plus choisi par les non-résidents",
+    summary: "Pour les fondateurs ayant besoin d’adresses officielles à Londres.",
+    features: [
+      "Tout ce qui est dans Starter",
+      "Siège social — 12 mois",
+      "Adresse de service dirigeant — 12 mois",
+      "Adresse London EC1V",
+      "Frais de renouvellement annoncés d’avance",
+      "Garantie de création satisfait ou remboursé",
+    ],
+  },
+  Elite: {
+    subtitle: "Création + accompagnement complet",
+    summary: "Installation complète avec adresse virtuelle, IDV et préparation bancaire.",
+    features: [
+      "Tout ce qui est dans Prestige",
+      "Adresse commerciale virtuelle — 12 mois",
+      "Vérification d’identité pour un dirigeant, via notre partenaire agréé",
+      "Préparation bancaire et EMI : montage du dossier",
+      "Garantie de création satisfait ou remboursé",
+    ],
+  },
+};
 
 export interface PackagesSectionProps {
   onSelectPlanForOrder: (plan: PlanId) => void;
@@ -33,19 +76,26 @@ export function PackagesSection({
   onSelectPlanForOrder,
   onSelectSubsidiaryEnquiry,
 }: PackagesSectionProps) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   return (
     <Section id="packages" surface="ivory" divider>
       <div className="flex flex-col gap-gutter-xl">
         <SectionHeader
-          eyebrow="Transparent formation pricing"
-          title="Choose the right way to start your UK Ltd"
-          description="Three clearly defined options. No need to pay for a London address if you already have a suitable one; choose added support if you are registering from abroad."
+          eyebrow={isFr ? "Tarifs de création transparents" : "Transparent formation pricing"}
+          title={isFr ? "Choisissez la bonne façon de lancer votre UK Ltd" : "Choose the right way to start your UK Ltd"}
+          description={isFr ? "Tarifs fixes. Frais Companies House de 100 £ inclus, sans TVA." : "Fixed pricing. £100 Companies House fee included, no VAT."}
         />
 
         {/* 3 Formation Package Cards */}
         <div className="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-3">
           {PLAN_ORDER.map((planId) => {
             const pkg = FORMATION_PACKAGES[planId];
+            const frPkg = FR_PKG_TEXT[planId];
+            const badge = isFr ? frPkg.badge : pkg.badge;
+            const subtitle = isFr ? frPkg.subtitle : pkg.subtitle;
+            const summary = isFr ? frPkg.summary : pkg.summary;
+            const features = isFr ? frPkg.features : pkg.features;
             return (
               <Card
                 key={pkg.id}
@@ -53,17 +103,17 @@ export function PackagesSection({
                 className="flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  {pkg.featured && pkg.badge && (
+                  {pkg.featured && badge && (
                     <div
                       data-surface="forest"
                       className="flex items-center justify-center gap-2 border-b border-gold/30 bg-background px-gutter-lg py-2.5 text-foreground"
                     >
                       <Globe2
                         strokeWidth={1.75}
-                        className="size-3.5 shrink-0 text-gold"
+                        className="size-3.5 shrink-0 text-white"
                       />
                       <span className="font-label text-label-sm font-medium text-ivory">
-                        {pkg.badge}
+                        {badge}
                       </span>
                     </div>
                   )}
@@ -73,30 +123,30 @@ export function PackagesSection({
                       <span className="font-label text-label-md font-medium text-primary">
                         {pkg.name}
                       </span>
-                      {!pkg.featured && pkg.badge && (
-                        <Badge variant="gold">{pkg.badge}</Badge>
+                      {!pkg.featured && badge && (
+                        <Badge variant="forest">{badge}</Badge>
                       )}
                     </div>
                     <CardTitle className="font-headline text-headline-sm">
-                      {pkg.subtitle}
+                      {subtitle}
                     </CardTitle>
                     <div className="flex items-baseline gap-2 pt-1">
                       <span className="font-mono text-display-md-mobile font-semibold tabular-nums text-primary">
-                        £{pkg.price}
+                        {isFr ? `${pkg.price} £` : `£${pkg.price}`}
                       </span>
                       <span className="font-body text-body-sm text-muted-foreground">
-                        one-off · no VAT
+                        {isFr ? "paiement unique · sans TVA" : "one-off · no VAT"}
                       </span>
                     </div>
-                    <CardDescription>{pkg.summary}</CardDescription>
+                    <CardDescription>{summary}</CardDescription>
                   </CardHeader>
 
                   <CardContent className="flex flex-col gap-gutter-md">
                     <ul className="space-y-2.5">
-                      {pkg.features.map((feat) => {
+                      {features.map((feat) => {
                         const isGuarantee = feat
                           .toLowerCase()
-                          .includes("guarantee");
+                          .includes(isFr ? "garantie" : "guarantee");
                         return (
                           <li
                             key={feat}
@@ -105,11 +155,11 @@ export function PackagesSection({
                             {isGuarantee ? (
                               <ShieldCheck
                                 strokeWidth={1.75}
-                                className="mt-0.5 size-4 shrink-0 text-gold"
+                                className="mt-0.5 size-4 shrink-0 text-primary"
                               />
                             ) : (
                               <Check
-                                strokeWidth={2}
+                                strokeWidth={1.75}
                                 className="mt-0.5 size-4 shrink-0 text-primary"
                               />
                             )}
@@ -164,7 +214,7 @@ export function PackagesSection({
                     className="w-full"
                     onClick={() => onSelectPlanForOrder(pkg.id)}
                   >
-                    <span>Choose {pkg.name}</span>
+                    <span>{isFr ? `Choisir ${pkg.name}` : `Choose ${pkg.name}`}</span>
                     <ArrowRight strokeWidth={1.75} />
                   </Button>
                 </CardFooter>
@@ -180,15 +230,19 @@ export function PackagesSection({
               <BrandIcon icon={Building2} framed />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <Badge variant="secondary">For overseas companies</Badge>
+                  <Badge variant="ghost">
+                    {isFr ? "Pour sociétés étrangères" : "For overseas companies"}
+                  </Badge>
                   <span className="font-title text-title-md text-primary">
-                    Setting up a UK subsidiary of your existing company?
+                    {isFr
+                      ? "Vous créez une filiale britannique de votre société existante ?"
+                      : "Setting up a UK subsidiary of your existing company?"}
                   </span>
                 </div>
                 <Text variant="body-sm" muted>
-                  Wholly-owned UK Ltd with bespoke articles, identity
-                  verification for 3 people and a complete London address for 12
-                  months.
+                  {isFr
+                    ? "UK Ltd détenue à 100 %, statuts sur mesure, 3 IDV et adresse à Londres pendant 12 mois."
+                    : "Wholly-owned UK Ltd, bespoke articles, 3 IDVs and 12-month London address."}
                 </Text>
               </div>
             </div>
@@ -200,7 +254,8 @@ export function PackagesSection({
               className="shrink-0"
             >
               <span className="font-mono tabular-nums">
-                <strong className="font-bold">£599</strong> all-in
+                <strong className="font-bold">{isFr ? "599 £" : "£599"}</strong>{" "}
+                {isFr ? "tout inclus" : "all-in"}
               </span>
               <ArrowRight strokeWidth={1.75} />
             </Button>
@@ -213,9 +268,9 @@ export function PackagesSection({
             <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12 lg:gap-gutter-xl">
               <div className="relative flex flex-col gap-gutter-sm rounded-lg border border-border bg-secondary p-gutter-lg lg:col-span-5">
                 <div className="relative flex flex-col gap-gutter-xs sm:pr-44 lg:pr-40">
-                  <span className="eyebrow">Included in Elite</span>
+                  <span className="eyebrow">{isFr ? "Inclus dans Elite" : "Included in Elite"}</span>
                   <Heading as="h3" variant="headline-sm">
-                    Banking and EMI readiness
+                    {isFr ? "Préparation bancaire et EMI" : "Banking and EMI readiness"}
                   </Heading>
                   <div className="pointer-events-none z-10 mx-auto -my-5 shrink-0 sm:absolute sm:-right-6 sm:-top-20 sm:mx-0 sm:my-0 lg:-right-8 lg:-top-24">
                     <HeroLottie
@@ -223,21 +278,21 @@ export function PackagesSection({
                       autoplay
                       loop={false}
                       playCount={2}
-                      className="h-44 w-44 sm:h-52 sm:w-52 lg:h-56 lg:w-56"
+                      className="size-44 sm:h-52 sm:w-52 lg:h-56 lg:w-56"
                     />
                   </div>
                 </div>
                 <Text variant="body-sm" muted className="relative z-0">
-                  We prepare your business profile, supporting documents and
-                  application information for the provider that suits your
-                  activity and country of residence.
+                  {isFr
+                    ? "Nous préparons votre profil et vos documents pour votre banque ou EMI cible."
+                    : "We prepare your profile and documents for your target bank or EMI."}
                 </Text>
               </div>
 
               <div className="flex flex-col gap-gutter-lg lg:col-span-7">
                 <div className="space-y-3">
                   <span className="font-label text-label-sm text-muted-foreground">
-                    International founders · EMIs
+                    {isFr ? "Fondateurs internationaux · EMI" : "International founders · EMIs"}
                   </span>
                   <div className="grid grid-cols-2 gap-gutter-sm sm:grid-cols-3">
                     {EMI_PROVIDERS.map((provider) => (
@@ -259,7 +314,7 @@ export function PackagesSection({
 
                 <div className="space-y-3">
                   <span className="font-label text-label-sm text-muted-foreground">
-                    UK-resident directors · High-street banks
+                    {isFr ? "Dirigeants résidents UK · Banques traditionnelles" : "UK-resident directors · High-street banks"}
                   </span>
                   <div className="grid grid-cols-2 gap-gutter-sm sm:max-w-[66.666%]">
                     {HIGH_STREET_BANKS.map((bank) => (
@@ -280,38 +335,36 @@ export function PackagesSection({
                 </div>
 
                 <Text variant="label-sm" muted>
-                  Account opening is subject to individual provider eligibility,
-                  compliance checks and approval.
+                  {isFr
+                    ? "L’approbation dépend des critères d’éligibilité de chaque prestataire."
+                    : "Approval depends on each provider's eligibility checks."}
                 </Text>
               </div>
             </div>
 
             <Separator />
             <Text variant="label-sm" muted>
-              Seven Oak Prestige is independent and is not affiliated with,
-              endorsed by or a partner of these providers. Names are trade
-              marks of their owners and are shown only to indicate where
-              clients commonly apply. Each provider assesses every application
-              under its own eligibility and compliance criteria.
+              {isFr
+                ? "Seven Oak Prestige est indépendant et non affilié à ces prestataires. Chacun évalue les demandes selon ses propres critères."
+                : "Seven Oak Prestige is independent and not affiliated with these providers. Each assesses applications under its own criteria."}
             </Text>
           </CardContent>
         </Card>
 
         <Text variant="body-sm" muted>
-          Year-two address renewals: registered office{" "}
+          {isFr ? "Renouvellements dès l’an 2 : siège social " : "Year-2 renewals: registered office "}
           <strong className="font-mono font-bold tabular-nums text-foreground">
-            £59/year
-          </strong>
-          ; director service address{" "}
+            {isFr ? "59 £/an" : "£59/yr"}
+          </strong>{" "}
+          · {isFr ? "adresse dirigeant " : "director address "}
           <strong className="font-mono font-bold tabular-nums text-foreground">
-            £35/year
-          </strong>
-          ; virtual business address{" "}
+            {isFr ? "35 £/an" : "£35/yr"}
+          </strong>{" "}
+          · {isFr ? "adresse virtuelle " : "virtual address "}
           <strong className="font-mono font-bold tabular-nums text-foreground">
-            £150/year
+            {isFr ? "150 £/an" : "£150/yr"}
           </strong>
-          . Accounting, taxes and other services are separate unless expressly
-          included. All applications subject to onboarding and eligibility.
+          . {isFr ? "Comptabilité séparée." : "Accounting separate."}
         </Text>
       </div>
     </Section>

@@ -25,6 +25,8 @@ import {
   Text,
 } from "@/components/ds";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import { PaymentLogos } from "@/components/home/PaymentLogos";
 import {
   buildWhatsAppUrl,
   CHECKOUT_WORKER_ENDPOINT,
@@ -381,13 +383,13 @@ export default function LlpFormationClient() {
         />
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div className="space-y-6">
-            <Badge variant="gold">
+            <Badge variant="forest">
               UK LLP formation · for partners in the UK and abroad
             </Badge>
 
             <Heading as="h1" variant="display-md">
               Register a UK LLP online.{" "}
-              <span className="text-gold">From £199, fee included.</span>
+              <span className="text-primary">From £199, fee included.</span>
             </Heading>
 
             <Text variant="body-lg" className="max-w-2xl text-foreground/85">
@@ -409,7 +411,7 @@ export default function LlpFormationClient() {
                 >
                   <CheckCircle2
                     className="mt-0.5 size-4 shrink-0 text-primary"
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <span>{benefit}</span>
@@ -433,7 +435,7 @@ export default function LlpFormationClient() {
                     <Star
                       key={i}
                       className="size-3.5 fill-gold text-gold"
-                      strokeWidth={1.5}
+                      strokeWidth={1.75}
                     />
                   ))}
                 </span>
@@ -475,7 +477,7 @@ export default function LlpFormationClient() {
                   >
                     <Check
                       className="mt-0.5 size-4 shrink-0 text-primary"
-                      strokeWidth={2}
+                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -536,7 +538,7 @@ export default function LlpFormationClient() {
                 <Star
                   key={i}
                   className="size-4 fill-gold text-gold"
-                  strokeWidth={1.5}
+                  strokeWidth={1.75}
                 />
               ))}
             </span>
@@ -727,7 +729,7 @@ export default function LlpFormationClient() {
             "mb-6 rounded-xl border p-4 transition-colors",
             fatfError
               ? "border-destructive bg-destructive/5"
-              : "border-gold/60 bg-secondary/50"
+              : "border-primary/30 bg-secondary/50"
           )}
         >
           <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
@@ -783,7 +785,7 @@ export default function LlpFormationClient() {
                 {plan.badge && (
                   <Badge
                     variant="forest"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap border border-gold/40"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap border"
                   >
                     {plan.badge}
                   </Badge>
@@ -827,7 +829,7 @@ export default function LlpFormationClient() {
                       >
                         <Check
                           className="mt-0.5 size-4 shrink-0 text-primary"
-                          strokeWidth={2}
+                          strokeWidth={1.75}
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -836,7 +838,7 @@ export default function LlpFormationClient() {
                   </ul>
 
                   {plan.id === "Prestige" && (
-                    <div className="rounded-lg border border-dashed border-gold bg-secondary/50 p-3 text-xs leading-relaxed text-foreground">
+                    <div className="rounded-lg border border-dashed border-primary/40 bg-secondary/50 p-3 text-xs leading-relaxed text-foreground">
                       <strong className="text-primary">
                         {eliteDiff > 0
                           ? `Upgrade to Elite for £${eliteDiff} more.`
@@ -894,16 +896,7 @@ export default function LlpFormationClient() {
           })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 font-medium text-foreground">
-            <Lock className="size-3.5 text-primary" strokeWidth={1.75} />
-            Secure checkout by Stripe
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 font-medium text-foreground">
-            <CreditCard className="size-3.5 text-primary" strokeWidth={1.75} />
-            Visa · Mastercard · Amex · Apple Pay · Google Pay
-          </span>
-        </div>
+        <PaymentLogos variant="light" locale="en" className="mt-6" />
 
         <p className="mt-4 text-center text-sm text-muted-foreground">
           After year one: registered office £59, service address £35 per member,
@@ -927,7 +920,7 @@ export default function LlpFormationClient() {
           className="grid items-center gap-8 rounded-2xl bg-background p-8 text-foreground lg:grid-cols-2 lg:p-10"
         >
           <div className="space-y-4">
-            <Badge variant="gold">Why most partners abroad choose Elite</Badge>
+            <Badge variant="forest">Why most partners abroad choose Elite</Badge>
             <Heading as="h2" variant="headline-lg">
               Elite: £817 of services for £399.
             </Heading>
@@ -938,7 +931,7 @@ export default function LlpFormationClient() {
               everything.
             </Text>
             <p className="text-sm leading-relaxed text-foreground/85">
-              <strong className="font-semibold text-gold">
+              <strong className="font-semibold text-primary">
                 What banking readiness covers:
               </strong>{" "}
               which banks or payment providers accept partners from your
@@ -956,7 +949,7 @@ export default function LlpFormationClient() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-gold/35 bg-foreground/5 p-6">
+          <div className="rounded-xl border border-primary/30/35 bg-foreground/5 p-6">
             <ul className="divide-y divide-foreground/15 text-sm">
               {LLP_ELITE_BREAKDOWN.map((row) => (
                 <li
@@ -975,7 +968,7 @@ export default function LlpFormationClient() {
                   £817
                 </span>
               </li>
-              <li className="flex items-center justify-between gap-4 pt-3 font-semibold text-gold">
+              <li className="flex items-center justify-between gap-4 pt-3 font-semibold text-primary">
                 <span>Elite package</span>
                 <span className="font-mono text-lg tabular-nums">£399</span>
               </li>
@@ -1157,7 +1150,7 @@ export default function LlpFormationClient() {
       <Section surface="ivory" className="py-10 md:py-12">
         <Card className="border-border border-l-4 border-l-gold bg-card">
           <CardContent className="flex flex-col items-start gap-6 p-6 md:flex-row md:items-center">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary text-gold">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <ShieldCheck className="size-7" strokeWidth={1.75} />
             </div>
             <div className="flex-1 space-y-1.5">
@@ -1203,7 +1196,7 @@ export default function LlpFormationClient() {
                   {group.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-gold"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -1368,76 +1361,7 @@ export default function LlpFormationClient() {
       </Section>
 
       {/* 11. Reviews */}
-      <Section surface="white" id="reviews">
-        <SectionHeader
-          eyebrow="Client reviews · Verified on Google"
-          title="What clients think about Seven Oak Prestige."
-          className="mb-8"
-        />
-
-        <div className="mb-6 flex items-center gap-3.5">
-          <div className="flex size-11 items-center justify-center rounded-full border border-border bg-card shadow-sm">
-            <GoogleLogo className="size-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-primary">Excellent</span>
-              <span className="flex items-center gap-0.5" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="size-4 fill-gold text-gold"
-                    strokeWidth={1.5}
-                  />
-                ))}
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Verified client reviews on Google
-            </p>
-          </div>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {LLP_REVIEWS.map((review) => (
-            <Card key={review.name} className="flex flex-col border-border bg-card">
-              <CardContent className="flex flex-1 flex-col gap-4 p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-0.5" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="size-3.5 fill-gold text-gold"
-                        strokeWidth={1.5}
-                      />
-                    ))}
-                  </span>
-                  <GoogleLogo className="size-4 shrink-0" />
-                </div>
-                <blockquote className="flex-1 text-sm leading-relaxed text-foreground">
-                  “{review.quote}”
-                </blockquote>
-                <div className="border-t border-border pt-3">
-                  <p className="font-semibold text-primary">{review.name}</p>
-                  <p className="text-xs text-muted-foreground">{review.role}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <p className="mt-6 text-sm">
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
-          >
-            Read every review on our Google Business Profile
-            <ArrowUpRight className="size-4" strokeWidth={1.75} />
-          </a>
-        </p>
-      </Section>
+      <ReviewsSection surface="white" divider />
 
       {/* 12. FAQ */}
       <Section id="faq" surface="ivory" divider>

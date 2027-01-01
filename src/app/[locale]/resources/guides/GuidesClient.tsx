@@ -105,7 +105,7 @@ export default function GuidesClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <Link href={isFr ? "/fr/#faq" : "/#faq"}>{guides.cta.faq}</Link>
               </Button>
             </div>

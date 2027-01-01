@@ -36,7 +36,7 @@ export function AccordionTrigger({
         <span>{children}</span>
         <ChevronDown
           strokeWidth={1.75}
-          className="size-5 shrink-0 text-gold transition-transform duration-surface-enter ease-surface-enter"
+          className="size-5 shrink-0 text-primary transition-transform duration-surface-enter ease-surface-enter"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

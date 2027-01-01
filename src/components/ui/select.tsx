@@ -17,14 +17,14 @@ export function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex min-h-[42px] w-full items-center justify-between gap-gutter-sm rounded border border-input bg-card px-gutter-md py-gutter-sm font-body text-body-md text-foreground transition-colors duration-state-change ease-state-change focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/15 disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground [&>span]:line-clamp-1",
+        "field-surface flex min-h-[42px] w-full items-center justify-between gap-gutter-sm rounded border px-gutter-md py-gutter-sm font-body text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-ring/15 disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground [&>span]:line-clamp-1",
         className
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDown strokeWidth={1.75} className="size-4 shrink-0 text-gold" />
+        <ChevronDown strokeWidth={1.75} className="size-4 shrink-0 text-primary" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -89,9 +89,9 @@ export function SelectItem({
       )}
       {...props}
     >
-      <span className="absolute left-2 flex size-4 items-center justify-center text-gold">
+      <span className="absolute left-2 flex size-4 items-center justify-center text-primary">
         <SelectPrimitive.ItemIndicator>
-          <Check strokeWidth={2} className="size-4" />
+          <Check strokeWidth={1.75} className="size-4" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

@@ -89,7 +89,7 @@ export default function Navbar() {
     { name: t.nav.about, href: `${prefix}/about` },
     { name: t.nav.services, href: `${prefix}/#services` },
     { name: t.nav.companyChecker, href: `${prefix}/#name-check` },
-    { name: t.nav.pricing, href: `${prefix}/#pricing` },
+    { name: t.nav.pricing, href: `${prefix}/#packages` },
     { name: t.nav.blogs, href: `/blog` },
     { name: t.nav.countries, href: `${prefix}/countries` },
     { name: t.nav.partners, href: `${prefix}/partners` },
@@ -99,7 +99,46 @@ export default function Navbar() {
 
   const menuCategories = [
     {
-      title: t.nav.addressServices,
+      title: isFr ? "Création & Structure" : "Formation & Structure",
+      links: [
+        {
+          name: t.nav.nonResidentsPackage,
+          href: `${prefix}/services/uk-company-formation-for-non-residents`,
+          image: "/assets/nr-hero-skyline-640.webp",
+          description: isFr
+            ? "Création complète de votre société UK depuis l'étranger."
+            : "End-to-end UK Ltd incorporation for overseas founders.",
+          price: isFr ? "199 £" : "£199",
+          stripeUrl: "https://buy.stripe.com/9B65kvcB217f3ZX2l6fw40i",
+        },
+        {
+          name: isFr ? "Création LLP" : "LLP Formation",
+          href: `${prefix}/services/llp-formation`,
+          image: "/assets/nr-hero-skyline-640.webp",
+          description: isFr
+            ? "Créez une société LLP britannique dès 199 £, frais inclus."
+            : "Register a UK LLP from £199, £100 fee included, no VAT.",
+        },
+        {
+          name: isFr ? "Filiale britannique" : "UK Subsidiary Formation",
+          href: `${prefix}/services/uk-subsidiary-formation`,
+          image: "/assets/director-hero-640.webp",
+          description: isFr
+            ? "Créez une filiale UK détenue à 100 % par votre société étrangère."
+            : "Wholly-owned UK subsidiary package for £599, address included.",
+        },
+        {
+          name: t.nav.shelfCompany,
+          href: `${prefix}/services/buy-shelf-company-uk`,
+          image: "/assets/shelf-hero-640.webp",
+          description: isFr
+            ? "Société britannique pré-constituée prête à transférer."
+            : "Ready-made UK limited companies available for transfer.",
+        },
+      ],
+    },
+    {
+      title: isFr ? "Adresses & Gouvernance" : "Addresses & Governance",
       links: [
         {
           name: t.nav.registeredOffice,
@@ -131,29 +170,6 @@ export default function Navbar() {
           price: isFr ? "150 £/an" : "£150/yr",
           stripeUrl: "https://buy.stripe.com/28EdR1asU8zHfIFf7Sfw405",
         },
-      ],
-    },
-    {
-      title: t.nav.companyServices,
-      links: [
-        {
-          name: t.nav.nonResidentsPackage,
-          href: `${prefix}/services/uk-company-formation-for-non-residents`,
-          image: "/assets/nr-hero-skyline-640.webp",
-          description: isFr
-            ? "Création complète de votre société UK depuis l'étranger."
-            : "End-to-end UK Ltd incorporation for overseas founders.",
-          price: isFr ? "199 £" : "£199",
-          stripeUrl: "https://buy.stripe.com/9B65kvcB217f3ZX2l6fw40i",
-        },
-        {
-          name: t.nav.shelfCompany,
-          href: `${prefix}/services/buy-shelf-company-uk`,
-          image: "/assets/shelf-hero-640.webp",
-          description: isFr
-            ? "Société britannique pré-constituée prête à transférer."
-            : "Ready-made UK limited companies available for transfer.",
-        },
         {
           name: t.nav.nomineeDirector,
           href: `${prefix}/services/uk-nominee-director-service`,
@@ -162,6 +178,11 @@ export default function Navbar() {
             ? "Gouvernance locale et représentation professionnelle."
             : "UK-resident corporate governance and local representation.",
         },
+      ],
+    },
+    {
+      title: isFr ? "Fiscalité, TVA & Douanes" : "Tax, VAT & Customs",
+      links: [
         {
           name: t.nav.accounting,
           href: `${prefix}/services/uk-accounting-non-residents`,
@@ -171,19 +192,9 @@ export default function Navbar() {
             : "Annual accounts, CT600 filings and non-resident UK tax.",
         },
         {
-          name: t.nav.chVerification,
-          href: `${prefix}/services/companies-house-identity-verification`,
-          image: "/assets/documents-640.webp",
-          description: isFr
-            ? "Vérification d'identité via notre partenaire ACSP agréé."
-            : "Coordinated ACSP identity verification for UK directors.",
-          price: isFr ? "74 £" : "£74",
-          stripeUrl: "https://buy.stripe.com/bJe8wHbwY5nv8gde3Ofw40h",
-        },
-        {
           name: t.nav.vatRegistration,
           href: `${prefix}/services/vat-registration-uk`,
-          image: "/assets/institution-640.webp",
+          image: "/assets/director-hero-640.webp",
           description: isFr
             ? "Immatriculation TVA britannique et conformité HMRC."
             : "UK VAT registration and HMRC compliance guidance.",
@@ -201,66 +212,10 @@ export default function Navbar() {
           stripeUrl: "https://buy.stripe.com/dRm28j58A5nveEBe3Ofw40n",
         },
         {
-          name: t.nav.fintechGuidance,
-          href: `${prefix}/services/fintech-banking-guidance`,
-          image: "/assets/banking-readiness-640.webp",
-          description: isFr
-            ? "Préparation bancaire pour Wise, Airwallex et Payoneer."
-            : "Banking readiness for Wise, Airwallex, Payoneer and more.",
-        },
-        {
-          name: isFr ? "Dissolution de société" : "Company Dissolution",
-          href: `${prefix}/services/company-dissolution`,
-          image: "/assets/documents-640.webp",
-          description: isFr
-            ? "Radiation volontaire DS01 tout compris pour 199 £."
-            : "Voluntary strike-off (DS01) for £199 all-in, fee included.",
-        },
-        {
-          name: isFr ? "Confirmation Statement" : "Confirmation Statement",
-          href: `${prefix}/services/confirmation-statement`,
-          image: "/assets/accounting-hero-640.webp",
-          description: isFr
-            ? "Dépôt annuel CS01 auprès de Companies House pour 100 £."
-            : "Companies House CS01 filing for £100, £50 fee included.",
-        },
-        {
-          name: isFr ? "Création LLP" : "LLP Formation",
-          href: `${prefix}/services/llp-formation`,
-          image: "/assets/nr-hero-skyline-640.webp",
-          description: isFr
-            ? "Créez une société LLP britannique dès 199 £, frais inclus."
-            : "Register a UK LLP from £199, £100 fee included, no VAT.",
-        },
-        {
-          name: isFr ? "Filiale britannique" : "UK Subsidiary Formation",
-          href: `${prefix}/services/uk-subsidiary-formation`,
-          image: "/assets/institution-640.webp",
-          description: isFr
-            ? "Créez une filiale UK détenue à 100 % par votre société étrangère."
-            : "Wholly-owned UK subsidiary package for £599, address included.",
-        },
-        {
-          name: isFr ? "Changement de nom" : "Company Name Change",
-          href: `${prefix}/services/company-name-change`,
-          image: "/assets/documents-640.webp",
-          description: isFr
-            ? "Changez le nom de votre UK Ltd pour 100 £ tout compris."
-            : "Change your UK Ltd name (NM01) for £100, fee included.",
-        },
-        {
-          name: isFr ? "Enregistrement ICO" : "ICO Registration",
-          href: `${prefix}/services/ico-registration`,
-          image: "/assets/documents-640.webp",
-          description: isFr
-            ? "Enregistrez votre société UK auprès de l'ICO pour 94 £ tout compris."
-            : "Register your UK company with the ICO for £94, fee included.",
-        },
-        {
           name: isFr
             ? "TVA & EORI (sociétés étrangères)"
             : "UK VAT & EORI (Overseas)",
-          href: `${prefix}/services/uk-vat-eori-overseas-companies`,
+          href: `${prefix}/services/uk-vat-eori-registration-overseas-companies`,
           image: "/assets/mail-handling-640.webp",
           description: isFr
             ? "TVA et EORI UK pour entreprises étrangères, sans société UK."
@@ -275,6 +230,53 @@ export default function Navbar() {
           description: isFr
             ? "Classification douanière UK avec rapport écrit dès 79 £."
             : "UK customs tariff codes with written report from £79.",
+        },
+      ],
+    },
+    {
+      title: isFr ? "Dépôts & Conformité" : "Filings & Compliance",
+      links: [
+        {
+          name: t.nav.chVerification,
+          href: `${prefix}/services/companies-house-identity-verification`,
+          image: "/assets/shelf-hero-640.webp",
+          description: isFr
+            ? "Vérification d'identité via notre partenaire ACSP agréé."
+            : "Coordinated ACSP identity verification for UK directors.",
+          price: isFr ? "74 £" : "£74",
+          stripeUrl: "https://buy.stripe.com/bJe8wHbwY5nv8gde3Ofw40h",
+        },
+        {
+          name: isFr ? "Confirmation Statement" : "Confirmation Statement",
+          href: `${prefix}/services/confirmation-statement`,
+          image: "/assets/accounting-hero-640.webp",
+          description: isFr
+            ? "Dépôt annuel CS01 auprès de Companies House pour 100 £."
+            : "Companies House CS01 filing for £100, £50 fee included.",
+        },
+        {
+          name: isFr ? "Changement de nom" : "Company Name Change",
+          href: `${prefix}/services/change-company-name`,
+          image: "/assets/shelf-hero-640.webp",
+          description: isFr
+            ? "Changez le nom de votre UK Ltd pour 100 £ tout compris."
+            : "Change your UK Ltd name (NM01) for £100, fee included.",
+        },
+        {
+          name: isFr ? "Enregistrement ICO" : "ICO Registration",
+          href: `${prefix}/services/ico-registration`,
+          image: "/assets/shelf-hero-640.webp",
+          description: isFr
+            ? "Enregistrez votre société UK auprès de l'ICO pour 94 £ tout compris."
+            : "Register your UK company with the ICO for £94, fee included.",
+        },
+        {
+          name: isFr ? "Dissolution de société" : "Company Dissolution",
+          href: `${prefix}/services/company-dissolution`,
+          image: "/assets/shelf-hero-640.webp",
+          description: isFr
+            ? "Radiation volontaire DS01 tout compris pour 199 £."
+            : "Voluntary strike-off (DS01) for £199 all-in, fee included.",
         },
       ],
     },
@@ -363,7 +365,7 @@ export default function Navbar() {
             ? "Que faire après la création de votre société"
             : "After UK company formation checklist",
           href: "/blog/what-to-do-after-uk-company-formation-non-resident",
-          image: "/assets/documents-640.webp",
+          image: "/assets/shelf-hero-640.webp",
           description: isFr
             ? "Banque, TVA, comptabilité et échéances de votre première année."
             : "Banking, tax filings and first-year deadlines after incorporation.",
@@ -428,7 +430,7 @@ export default function Navbar() {
             ? "Vérification d'identité Companies House"
             : "Companies House ID verification (France)",
           href: "/blog/companies-house-identity-verification-france",
-          image: "/assets/documents-640.webp",
+          image: "/assets/shelf-hero-640.webp",
           description: isFr
             ? "Comment valider votre identité de dirigeant depuis la France."
             : "How French directors complete mandatory ID verification.",
@@ -498,7 +500,7 @@ export default function Navbar() {
         {
           name: "FEMA & RBI rules for UK companies",
           href: "/blog/fema-rbi-rules-uk-company-indian-founders",
-          image: "/assets/documents-640.webp",
+          image: "/assets/shelf-hero-640.webp",
           description:
             "Key overseas investment compliance points for Indian founders.",
         },
@@ -540,7 +542,7 @@ export default function Navbar() {
         {
           name: "Identity verification (Iraq)",
           href: "/blog/companies-house-identity-verification-iraqi-residents",
-          image: "/assets/documents-640.webp",
+          image: "/assets/shelf-hero-640.webp",
           description:
             "How Iraqi residents complete Companies House verification.",
         },
@@ -648,7 +650,7 @@ export default function Navbar() {
       {/* Forest Green institutional utility bar */}
       <div
         data-surface="forest"
-        className="hidden border-b border-gold/25 sm:block"
+        className="hidden border-b border-border sm:block"
       >
         <div className="mx-auto flex max-w-container items-center justify-between px-5 py-2 font-mono text-mono-sm text-ivory md:px-page-margin">
           <span className="truncate">
@@ -658,9 +660,9 @@ export default function Navbar() {
             <a
               href="tel:+442045780726"
               aria-label="Call 020 4578 0726"
-              className="inline-flex items-center gap-1.5 transition-colors duration-state-change hover:text-gold"
+              className="inline-flex items-center gap-1.5 transition-colors duration-state-change hover:text-primary"
             >
-              <Phone strokeWidth={1.75} className="size-3.5 text-gold" />
+              <Phone strokeWidth={1.75} className="size-3.5 text-primary" />
               <span className="font-mono tabular-nums">
                 {isFr ? "+44 20 4578 0726" : "020 4578 0726"}
               </span>
@@ -668,9 +670,9 @@ export default function Navbar() {
             <a
               href="mailto:contact@sevenoakprestige.com"
               aria-label="Email contact@sevenoakprestige.com"
-              className="inline-flex items-center gap-1.5 transition-colors duration-state-change hover:text-gold"
+              className="inline-flex items-center gap-1.5 transition-colors duration-state-change hover:text-primary"
             >
-              <Mail strokeWidth={1.75} className="size-3.5 text-gold" />
+              <Mail strokeWidth={1.75} className="size-3.5 text-primary" />
               <span>{isFr ? "Écrivez-nous" : "Email Us"}</span>
             </a>
           </div>
@@ -723,13 +725,13 @@ export default function Navbar() {
                         className={cn(
                           "inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 font-label text-label-md text-foreground transition-colors duration-state-change hover:text-primary",
                           isActive &&
-                            "border-b-2 border-gold text-primary"
+                            "border-b-2 border-primary/30 text-primary"
                         )}
                       >
                         <span>{getDropdownLabel(link.name)}</span>
                         <ChevronDown
                           strokeWidth={1.75}
-                          className="size-4 text-gold transition-transform duration-state-change group-hover:rotate-180"
+                          className="size-4 text-primary transition-transform duration-state-change group-hover:rotate-180"
                         />
                       </Link>
 
@@ -745,19 +747,26 @@ export default function Navbar() {
                             : "w-[340px] max-w-[calc(100vw-2rem)]"
                         )}
                       >
-                        <div
-                          className={cn(
-                            "grid origin-top scale-[0.98] gap-gutter-lg rounded-lg border border-border bg-card p-gutter-lg shadow-lg transition-transform duration-200 ease-out group-hover:scale-100 group-focus-within:scale-100",
-                            link.name === t.nav.services
-                              ? "grid-cols-[0.85fr_1.05fr_340px]"
-                              : link.name === t.nav.blogs
-                              ? "grid-cols-[1.05fr_280px]"
-                              : link.name === t.nav.resources
-                              ? "grid-cols-[1fr_280px]"
-                              : "grid-cols-1"
-                          )}
-                        >
-                          {categories.map((category) => {
+                          <div
+                            className={cn(
+                              "grid origin-top scale-[0.98] items-start gap-gutter-lg rounded-lg border border-border bg-card p-gutter-lg shadow-lg transition-transform duration-200 ease-out group-hover:scale-100 group-focus-within:scale-100",
+                              link.name === t.nav.services
+                                ? "grid-cols-[1fr_320px]"
+                                : link.name === t.nav.blogs
+                                ? "grid-cols-[1.05fr_280px]"
+                                : link.name === t.nav.resources
+                                ? "grid-cols-[1fr_280px]"
+                                : "grid-cols-1"
+                            )}
+                          >
+                            <div
+                              className={cn(
+                                link.name === t.nav.services
+                                  ? "grid grid-cols-2 gap-x-gutter-lg gap-y-gutter-md"
+                                  : "contents"
+                              )}
+                            >
+                              {categories.map((category) => {
                             const isBlogsCategory = link.name === t.nav.blogs;
                             const displayedLinks = isBlogsCategory
                               ? activeBlogTab.links
@@ -769,7 +778,7 @@ export default function Navbar() {
                               : category.title;
                             return (
                             <div key={category.title}>
-                              <h3 className="mb-3 border-b border-border pb-2 font-title text-label-md text-primary">
+                              <h3 className="mb-3 border-b border-border pb-2 font-title text-label-md font-bold text-primary">
                                 {displayedTitle}
                               </h3>
                               <ul
@@ -840,7 +849,7 @@ export default function Navbar() {
                                         <ChevronRight
                                           strokeWidth={1.75}
                                           className={cn(
-                                            "size-3.5 shrink-0 text-gold transition-transform duration-state-change group-hover/link:translate-x-0.5",
+                                            "size-3.5 shrink-0 text-primary transition-transform duration-state-change group-hover/link:translate-x-0.5",
                                             isPreviewed && "translate-x-0.5"
                                           )}
                                         />
@@ -929,13 +938,14 @@ export default function Navbar() {
                             </div>
                           );
                           })}
+                            </div>
 
                           {link.name === t.nav.services &&
                             activeServicePreview && (
-                              <div className="group/preview flex flex-col overflow-hidden rounded-lg border border-border bg-secondary transition-colors duration-state-change hover:border-primary/40">
+                              <div className="group/preview flex flex-col self-start overflow-hidden rounded-lg border border-border bg-secondary transition-colors duration-state-change hover:border-primary/40">
                                 <Link
                                   href={activeServicePreview.href}
-                                  className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"
+                                  className="relative block aspect-[16/10] w-full overflow-hidden bg-muted"
                                 >
                                   <img
                                     key={activeServicePreview.image}
@@ -944,7 +954,7 @@ export default function Navbar() {
                                     className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover/preview:scale-105"
                                   />
                                 </Link>
-                                <div className="flex flex-1 flex-col justify-between gap-3 p-gutter-sm">
+                                <div className="flex flex-col gap-3 p-gutter-sm">
                                   <div className="space-y-1">
                                     <p className="font-title text-label-md font-semibold text-primary">
                                       {activeServicePreview.name}
@@ -953,37 +963,40 @@ export default function Navbar() {
                                       {activeServicePreview.description}
                                     </p>
                                   </div>
-                                  <div className="flex items-center gap-2 pt-1">
-                                    <Link
-                                      href={activeServicePreview.href}
-                                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-primary/30 px-2.5 py-1 font-label text-label-sm font-medium text-primary transition-colors duration-state-change hover:border-primary"
-                                    >
-                                      <span>
-                                        {isFr ? "Découvrir" : "Explore service"}
-                                      </span>
-                                      <ArrowUpRight
-                                        strokeWidth={1.75}
-                                        className="size-3.5 text-primary transition-transform duration-state-change"
-                                      />
-                                    </Link>
+                                  <div className="flex flex-wrap items-center gap-2">
                                     {activeServicePreview.stripeUrl &&
                                       activeServicePreview.price && (
-                                        <a
-                                          href={activeServicePreview.stripeUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary px-2.5 py-1 font-label text-label-sm font-medium text-primary-foreground transition-colors duration-state-change hover:bg-primary-hover"
-                                        >
-                                          <span>
-                                            {isFr
-                                              ? "Commander"
-                                              : "Add to order"}
-                                          </span>
-                                          <span className="font-mono font-bold tabular-nums">
-                                            {activeServicePreview.price}
-                                          </span>
-                                        </a>
+                                        <Button asChild size="sm">
+                                          <a
+                                            href={activeServicePreview.stripeUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                          >
+                                            <span>
+                                              {isFr
+                                                ? "Commander"
+                                                : "Add to order"}
+                                            </span>
+                                            <span className="font-mono font-semibold tabular-nums">
+                                              {activeServicePreview.price}
+                                            </span>
+                                          </a>
+                                        </Button>
                                       )}
+                                    <Button
+                                      asChild
+                                      variant="outline"
+                                      size="sm"
+                                    >
+                                      <Link href={activeServicePreview.href}>
+                                        <span>
+                                          {isFr
+                                            ? "Découvrir"
+                                            : "Explore service"}
+                                        </span>
+                                        <ArrowUpRight strokeWidth={1.75} />
+                                      </Link>
+                                    </Button>
                                   </div>
                                 </div>
                               </div>
@@ -991,10 +1004,10 @@ export default function Navbar() {
 
                           {link.name === t.nav.resources &&
                             activeResourcePreview && (
-                              <div className="group/preview flex flex-col overflow-hidden rounded-lg border border-border bg-secondary transition-colors duration-state-change hover:border-primary/40">
+                              <div className="group/preview flex flex-col self-start overflow-hidden rounded-lg border border-border bg-secondary transition-colors duration-state-change hover:border-primary/40">
                                 <Link
                                   href={activeResourcePreview.href}
-                                  className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"
+                                  className="relative block aspect-[16/10] w-full overflow-hidden bg-muted"
                                 >
                                   <img
                                     key={activeResourcePreview.image}
@@ -1003,7 +1016,7 @@ export default function Navbar() {
                                     className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover/preview:scale-105"
                                   />
                                 </Link>
-                                <div className="flex flex-1 flex-col justify-between gap-3 p-gutter-sm">
+                                <div className="flex flex-col gap-3 p-gutter-sm">
                                   <div className="space-y-1">
                                     <p className="font-title text-label-md font-semibold text-primary">
                                       {activeResourcePreview.name}
@@ -1012,31 +1025,31 @@ export default function Navbar() {
                                       {activeResourcePreview.description}
                                     </p>
                                   </div>
-                                  <div className="flex items-center gap-2 pt-1">
-                                    <Link
-                                      href={activeResourcePreview.href}
-                                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-primary/30 px-2.5 py-1 font-label text-label-sm font-medium text-primary transition-colors duration-state-change hover:border-primary"
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <Button
+                                      asChild
+                                      variant="outline"
+                                      size="sm"
                                     >
-                                      <span>
-                                        {isFr
-                                          ? "Découvrir"
-                                          : "Explore resource"}
-                                      </span>
-                                      <ArrowUpRight
-                                        strokeWidth={1.75}
-                                        className="size-3.5 text-primary transition-transform duration-state-change"
-                                      />
-                                    </Link>
+                                      <Link href={activeResourcePreview.href}>
+                                        <span>
+                                          {isFr
+                                            ? "Découvrir"
+                                            : "Explore resource"}
+                                        </span>
+                                        <ArrowUpRight strokeWidth={1.75} />
+                                      </Link>
+                                    </Button>
                                   </div>
                                 </div>
                               </div>
                             )}
 
                           {link.name === t.nav.blogs && activeBlogPreview && (
-                            <div className="group/preview flex flex-col overflow-hidden rounded-lg border border-border bg-secondary transition-colors duration-state-change hover:border-primary/40">
+                            <div className="group/preview flex flex-col self-start overflow-hidden rounded-lg border border-border bg-secondary transition-colors duration-state-change hover:border-primary/40">
                               <Link
                                 href={activeBlogPreview.href}
-                                className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"
+                                className="relative block aspect-[16/10] w-full overflow-hidden bg-muted"
                               >
                                 <img
                                   key={activeBlogPreview.image}
@@ -1045,7 +1058,7 @@ export default function Navbar() {
                                   className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover/preview:scale-105"
                                 />
                               </Link>
-                              <div className="flex flex-1 flex-col justify-between gap-3 p-gutter-sm">
+                              <div className="flex flex-col gap-3 p-gutter-sm">
                                 <div className="space-y-1">
                                   <p className="font-title text-label-md font-semibold text-primary">
                                     {activeBlogPreview.name}
@@ -1054,27 +1067,30 @@ export default function Navbar() {
                                     {activeBlogPreview.description}
                                   </p>
                                 </div>
-                                <div className="flex items-center gap-2 pt-1">
-                                  <Link
-                                    href={activeBlogPreview.href}
-                                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] border-primary/30 px-2.5 py-1 font-label text-label-sm font-medium text-primary transition-colors duration-state-change hover:border-primary"
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <Button asChild size="sm">
+                                    <Link href="/blog">
+                                      <span>
+                                        {isFr
+                                          ? "Tous les articles"
+                                          : "All blogs"}
+                                      </span>
+                                    </Link>
+                                  </Button>
+                                  <Button
+                                    asChild
+                                    variant="outline"
+                                    size="sm"
                                   >
-                                    <span>
-                                      {isFr ? "Lire l'article" : "Read article"}
-                                    </span>
-                                    <ArrowUpRight
-                                      strokeWidth={1.75}
-                                      className="size-3.5 text-primary transition-transform duration-state-change"
-                                    />
-                                  </Link>
-                                  <Link
-                                    href="/blog"
-                                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary px-3 py-1 font-label text-label-sm font-medium text-primary-foreground transition-colors duration-state-change hover:bg-primary-hover"
-                                  >
-                                    <span>
-                                      {isFr ? "Tous les articles" : "All blogs"}
-                                    </span>
-                                  </Link>
+                                    <Link href={activeBlogPreview.href}>
+                                      <span>
+                                        {isFr
+                                          ? "Lire l'article"
+                                          : "Read article"}
+                                      </span>
+                                      <ArrowUpRight strokeWidth={1.75} />
+                                    </Link>
+                                  </Button>
                                 </div>
                               </div>
                             </div>
@@ -1095,7 +1111,7 @@ export default function Navbar() {
                       }
                       className={cn(
                         "block whitespace-nowrap px-3 py-2 font-label text-label-md text-foreground transition-colors duration-state-change hover:text-primary",
-                        isActive && "border-b-2 border-gold text-primary"
+                        isActive && "border-b-2 border-primary/30 text-primary"
                       )}
                     >
                       {getDropdownLabel(link.name)}
@@ -1111,7 +1127,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle strokeWidth={1.75} className="text-gold" />
+                  <MessageCircle strokeWidth={1.75} className="text-primary-foreground" />
                   <span>WhatsApp</span>
                 </Link>
               </Button>
@@ -1132,7 +1148,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label="WhatsApp"
             >
-              <MessageCircle strokeWidth={1.75} className="text-gold" />
+              <MessageCircle strokeWidth={1.75} className="text-primary-foreground" />
             </Link>
           </Button>
           <Sheet key={pathname} open={isOpen} onOpenChange={setIsOpen}>
@@ -1188,50 +1204,54 @@ export default function Navbar() {
                           <ChevronDown
                             strokeWidth={1.75}
                             className={cn(
-                              "size-4 text-gold transition-transform duration-surface-enter",
+                              "size-4 text-primary transition-transform duration-surface-enter",
                               isExpanded && "rotate-180"
                             )}
                           />
                         </button>
 
                         {isExpanded && (
-                          <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-gold/40 pl-3 pb-2">
-                            {categories
-                              .flatMap(
-                                (cat) =>
+                          <div className="ml-4 mt-1 flex flex-col gap-3 border-l-2 border-primary/30 pl-3 pb-2">
+                            {categories.map((cat) => (
+                              <div key={cat.title} className="flex flex-col gap-0.5">
+                                {categories.length > 1 && (
+                                  <p className="mb-1 border-b border-border px-3 pb-1 font-title text-label-sm font-bold text-primary">
+                                    {cat.title}
+                                  </p>
+                                )}
+                                {(
                                   cat.links as Array<{
                                     name: string;
                                     href: string;
                                     icon?: string;
                                   }>
-                              )
-                              .map((sublink) => (
-                                <Link
-                                  key={sublink.href}
-                                  href={sublink.href}
-                                  onClick={() => setIsOpen(false)}
-                                  className="flex items-center justify-between rounded px-3 py-2 font-body text-body-sm text-muted-foreground transition-colors duration-state-change hover:bg-secondary hover:text-primary"
-                                >
-                                  <span className="flex items-center gap-2">
-                                    {(sublink as { icon?: string }).icon && (
-                                      <img
-                                        src={
-                                          (sublink as { icon?: string }).icon
-                                        }
-                                        alt={sublink.name}
-                                        width={16}
-                                        height={16}
-                                        className="size-4 shrink-0 rounded-full object-cover ring-1 ring-border"
-                                      />
-                                    )}
-                                    {sublink.name}
-                                  </span>
-                                  <ArrowUpRight
-                                    strokeWidth={1.75}
-                                    className="size-3.5 text-gold"
-                                  />
-                                </Link>
-                              ))}
+                                ).map((sublink) => (
+                                  <Link
+                                    key={sublink.href}
+                                    href={sublink.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="flex items-center justify-between rounded px-3 py-2 font-body text-body-sm text-muted-foreground transition-colors duration-state-change hover:bg-secondary hover:text-primary"
+                                  >
+                                    <span className="flex items-center gap-2">
+                                      {sublink.icon && (
+                                        <img
+                                          src={sublink.icon}
+                                          alt={sublink.name}
+                                          width={16}
+                                          height={16}
+                                          className="size-4 shrink-0 rounded-full object-cover ring-1 ring-border"
+                                        />
+                                      )}
+                                      {sublink.name}
+                                    </span>
+                                    <ArrowUpRight
+                                      strokeWidth={1.75}
+                                      className="size-3.5 shrink-0 text-primary"
+                                    />
+                                  </Link>
+                                ))}
+                              </div>
+                            ))}
                           </div>
                         )}
                       </div>
@@ -1252,7 +1272,7 @@ export default function Navbar() {
                       <span>{link.name}</span>
                       <ArrowUpRight
                         strokeWidth={1.75}
-                        className="size-3.5 text-gold"
+                        className="size-3.5 text-primary"
                       />
                     </Link>
                   );

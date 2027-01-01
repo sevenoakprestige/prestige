@@ -1,5 +1,5 @@
 export const NAME_CHANGE_PAGE_URL =
-  "https://www.sevenoakprestige.com/services/company-name-change";
+  "https://www.sevenoakprestige.com/services/change-company-name";
 export const GOOGLE_REVIEWS_URL =
   "https://maps.app.goo.gl/fd2BkWa9PDvqbbW26";
 export const NAME_CHANGE_PRICE = 100;

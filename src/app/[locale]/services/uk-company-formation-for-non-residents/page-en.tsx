@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Card,
   CardContent,
@@ -200,16 +201,25 @@ const ADDRESSES = [
     title: "UK Registered Office",
     href: "/services/registered-office-service",
     body: "The company’s official correspondence address, shown on the public Companies House register.",
+    img: "/assets/address-registered-1280.webp",
+    imgSm: "/assets/address-registered-640.webp",
+    alt: "Sealed official correspondence in a dark wood desk tray representing a UK registered office address",
   },
   {
     title: "Director Service Address",
     href: "/services/director-service-address",
     body: "A public correspondence address for directors, separate from their residential address.",
+    img: "/assets/address-director-1280.webp",
+    imgSm: "/assets/address-director-640.webp",
+    alt: "Company director relaxing at home with keys and an envelope, keeping personal residence off the public register",
   },
   {
     title: "Virtual Business Address",
     href: "/services/virtual-business-address",
     body: "An address for eligible commercial mail and business correspondence within the service terms.",
+    img: "/assets/address-virtual-1280.webp",
+    imgSm: "/assets/address-virtual-640.webp",
+    alt: "Professional opening business correspondence at a sunlit desk overlooking London",
   },
 ] as const;
 
@@ -345,12 +355,12 @@ function CompactReviewsSection() {
         href={GOOGLE_REVIEWS_URL}
         target="_blank"
         rel="noreferrer"
-        className="mb-4 inline-flex min-h-11 flex-wrap items-center gap-2 text-sm font-semibold text-foreground hover:text-gold transition-colors"
+        className="mb-4 inline-flex min-h-11 flex-wrap items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
       >
         <GoogleMark />
-        <span className="flex gap-0.5 text-gold" aria-label={`${OVERALL_RATING} out of 5`}>
+        <span className="flex gap-0.5 text-primary" aria-label={`${OVERALL_RATING} out of 5`}>
           {Array.from({ length: 5 }, (_, i) => (
-            <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            <Star key={i} className="size-3.5 fill-current" aria-hidden="true" />
           ))}
         </span>
         <span>{OVERALL_RATING}/5 on Google</span>
@@ -377,7 +387,7 @@ function CompactReviewsSection() {
                 />
               ) : (
                 <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card text-xs font-semibold text-gold border border-gold/40"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card text-xs font-semibold text-primary border border-border"
                   aria-hidden="true"
                 >
                   {review.name.slice(0, 1)}
@@ -389,15 +399,15 @@ function CompactReviewsSection() {
                   href={GOOGLE_REVIEWS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs text-muted-foreground underline underline-offset-2 hover:text-gold"
+                  className="text-xs text-muted-foreground underline underline-offset-2 hover:text-primary"
                 >
                   Google review
                 </a>
               </div>
             </div>
-            <span className="mt-4 flex gap-0.5 text-gold" aria-label={`${review.rating} out of 5`}>
+            <span className="mt-4 flex gap-0.5 text-primary" aria-label={`${review.rating} out of 5`}>
               {Array.from({ length: review.rating }, (_, i) => (
-                <Star key={i} className="h-3 w-3 fill-current" aria-hidden="true" />
+                <Star key={i} className="size-3 fill-current" aria-hidden="true" />
               ))}
             </span>
             <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-foreground/90">
@@ -412,7 +422,7 @@ function CompactReviewsSection() {
           href={GOOGLE_REVIEWS_URL}
           target="_blank"
           rel="noreferrer"
-          className="text-xs text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
+          className="text-xs text-foreground underline decoration-primary/50 underline-offset-4 hover:text-primary"
         >
           View reviews on Google
         </a>
@@ -423,9 +433,9 @@ function CompactReviewsSection() {
             aria-label="Previous client reviews"
             disabled={!canPrev}
             onClick={() => scrollByDir(-1)}
-            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="size-4" />
           </button>
           <span className="min-w-8 text-center text-xs text-muted-foreground" aria-live="polite">
             {selected + 1}/{totalSnaps}
@@ -436,9 +446,9 @@ function CompactReviewsSection() {
             aria-label="Next client reviews"
             disabled={!canNext}
             onClick={() => scrollByDir(1)}
-            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="size-4" />
           </button>
         </div>
       </div>
@@ -461,14 +471,13 @@ function OfficialNameSearch() {
         Proposed company name
       </label>
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <input
+        <Input
           id="official-company-name"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={120}
           placeholder="Your proposed company name"
           autoComplete="organization"
-          className="min-h-12 w-full border border-border bg-background px-4 text-sm text-foreground outline-none focus:border-gold"
         />
         <a
           href={href}
@@ -477,7 +486,7 @@ function OfficialNameSearch() {
           className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
         >
           <span>Search Companies House</span>
-          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
         </a>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
@@ -612,7 +621,7 @@ export default function NonResidentsFormationPageEn() {
                     <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} aria-hidden="true" />
                     <span>Ask an Adviser</span>
@@ -641,7 +650,7 @@ export default function NonResidentsFormationPageEn() {
                 fetchPriority="high"
                 decoding="async"
                 alt="Tower Bridge over the River Thames with the City of London skyline and the Tower of London in late-afternoon light"
-                className="aspect-[4/3] w-full rounded-lg border border-gold/30 object-cover object-[35%_50%]"
+                className="aspect-[4/3] w-full rounded-lg border border-border object-cover object-[35%_50%]"
               />
             </picture>
           </div>
@@ -687,7 +696,7 @@ export default function NonResidentsFormationPageEn() {
             >
               <span className="inline-flex items-center gap-2">
                 <GoogleLogo className="size-5" />
-                <span className="inline-flex items-center gap-0.5 text-gold">
+                <span className="inline-flex items-center gap-0.5 text-primary">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
@@ -699,7 +708,7 @@ export default function NonResidentsFormationPageEn() {
               </span>
               <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
                 <span>Excellent on Google</span>
-                <ArrowUpRight strokeWidth={1.75} className="size-4 text-gold" />
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-primary" />
               </span>
             </a>
           </div>
@@ -732,7 +741,7 @@ export default function NonResidentsFormationPageEn() {
                   <div>
                     <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
                       {pkg.tag ? (
-                        <Badge variant="gold" className="w-fit">
+                        <Badge variant="forest" className="w-fit">
                           {pkg.tag}
                         </Badge>
                       ) : (
@@ -758,7 +767,7 @@ export default function NonResidentsFormationPageEn() {
                             className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                           >
                             <Check
-                              strokeWidth={2}
+                              strokeWidth={1.75}
                               className="mt-0.5 size-4 shrink-0 text-primary"
                               aria-hidden="true"
                             />
@@ -815,14 +824,14 @@ export default function NonResidentsFormationPageEn() {
               <p className="mt-3 text-xs">
                 <Link
                   href="/terms"
-                  className="underline underline-offset-4 hover:text-gold transition-colors"
+                  className="underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   Terms &amp; Conditions
                 </Link>
                 <span className="mx-3 text-muted-foreground">·</span>
                 <Link
                   href="/refund"
-                  className="underline underline-offset-4 hover:text-gold transition-colors"
+                  className="underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   Refund &amp; Cancellation Policy
                 </Link>
@@ -855,11 +864,11 @@ export default function NonResidentsFormationPageEn() {
         </DsSection>
 
         {/* ── ELIGIBILITY & REQUIREMENTS ── */}
-        <Section id="eligibility" className="section-parchment">
+        <Section id="eligibility" className="bg-secondary">
           <Heading label="Eligibility & requirements">
             Set Up From Abroad. Know What You Need.
           </Heading>
-          <p className="mb-6 max-w-3xl border-l-2 border-gold pl-4 text-base leading-relaxed text-foreground">
+          <p className="mb-6 max-w-3xl border-l-2 border-primary pl-4 text-base leading-relaxed text-foreground">
             Yes — eligible non-residents can generally own and direct a UK company without a
             UK-resident director or a UK visit.
           </p>
@@ -867,7 +876,7 @@ export default function NonResidentsFormationPageEn() {
             {REQUIREMENTS.map(([title, body]) => (
               <div key={title} className="border-t border-border py-4">
                 <dt className="flex gap-2 text-sm font-semibold text-foreground">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{title}</span>
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</dd>
@@ -885,7 +894,7 @@ export default function NonResidentsFormationPageEn() {
                   key={title}
                   className="flex min-w-0 items-start gap-2 text-xs text-muted-foreground"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{title}</span>
                 </li>
               ))}
@@ -898,7 +907,7 @@ export default function NonResidentsFormationPageEn() {
             our{" "}
             <Link
               href="/"
-              className="underline underline-offset-4 hover:text-gold transition-colors"
+              className="underline underline-offset-4 hover:text-primary transition-colors"
             >
               UK company formation and registration
             </Link>{" "}
@@ -907,12 +916,12 @@ export default function NonResidentsFormationPageEn() {
         </Section>
 
         {/* ── PROCESS ── */}
-        <Section id="process" className="section-parchment">
+        <Section id="process" className="bg-secondary">
           <Heading label="How it works">Four Steps to Incorporation</Heading>
           <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([title, body], i) => (
               <li key={title} className="relative flex gap-4 pb-6">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-gold/40 bg-background font-display text-lg font-bold text-gold">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-primary/25 bg-background font-mono text-mono-sm font-semibold text-primary">
                   {i + 1}
                 </span>
                 <div>
@@ -944,14 +953,27 @@ export default function NonResidentsFormationPageEn() {
           </Heading>
           <div className="grid gap-4 md:grid-cols-3">
             {ADDRESSES.map((item, i) => (
-              <article key={item.title} className="border border-border p-5">
-                <p className="text-xs font-semibold text-gold">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-foreground">
-                  <Link href={item.href} className="hover:text-gold transition-colors">
-                    {item.title}
-                  </Link>
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              <article key={item.title} className="overflow-hidden rounded-lg border border-border bg-card">
+                <img
+                  src={item.img}
+                  srcSet={`${item.imgSm} 640w, ${item.img} 1280w`}
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  alt={item.alt}
+                  width={1280}
+                  height={730}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full border-b border-border object-cover"
+                />
+                <div className="p-5">
+                  <p className="text-xs font-semibold text-primary">0{i + 1}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                    <Link href={item.href} className="hover:text-primary transition-colors">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -971,7 +993,7 @@ export default function NonResidentsFormationPageEn() {
         </Section>
 
         {/* ── BANKING ASSISTANCE ── */}
-        <Section id="banking" className="section-parchment">
+        <Section id="banking" className="bg-secondary">
           <div className="grid gap-7 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
             <div>
               <Heading label="Banking assistance">
@@ -1005,7 +1027,7 @@ export default function NonResidentsFormationPageEn() {
           <dl className="mt-6 grid gap-4 md:grid-cols-3">
             {BANKING.map(([title, body], i) => (
               <div key={title} className="border border-border bg-background p-5">
-                <p className="text-xs font-semibold text-gold">0{i + 1}</p>
+                <p className="text-xs font-semibold text-primary">0{i + 1}</p>
                 <dt className="mt-2 text-sm font-semibold text-foreground">{title}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</dd>
               </div>
@@ -1047,14 +1069,14 @@ export default function NonResidentsFormationPageEn() {
                   href={GOVUK_VERIFY}
                   target="_blank"
                   rel="noreferrer"
-                  className="underline underline-offset-4 hover:text-gold transition-colors"
+                  className="underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   Official GOV.UK guidance
                 </a>
                 .
               </p>
             </div>
-            <div className="min-w-0 border-l-2 border-gold pl-5">
+            <div className="min-w-0 border-l-2 border-primary pl-5">
               <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
                 Elite includes administrative assistance for one director. Standalone assistance is
                 £74; additional people are separately scoped.
@@ -1070,13 +1092,26 @@ export default function NonResidentsFormationPageEn() {
         </Section>
 
         {/* ── ONGOING SUPPORT ── */}
-        <Section id="ongoing-support" className="section-parchment">
-          <Heading
-            label="After incorporation"
-            intro="Accounting, tax and administration are separately scoped and priced — not automatically included in formation."
-          >
-            Keep Your Company in Good Standing.
-          </Heading>
+        <Section id="ongoing-support" className="bg-secondary">
+          <div className="grid gap-7 lg:grid-cols-[1.3fr_0.7fr] lg:items-center mb-6">
+            <Heading
+              label="After incorporation"
+              intro="Accounting, tax and administration are separately scoped and priced — not automatically included in formation."
+            >
+              Keep Your Company in Good Standing.
+            </Heading>
+            <img
+              src="/assets/accounting-founders-1280.webp"
+              srcSet="/assets/accounting-founders-640.webp 640w, /assets/accounting-founders-1280.webp 1280w"
+              sizes="(max-width: 1023px) 100vw, 32vw"
+              alt="Minimal sunlit London office interior overlooking The Shard"
+              width={1280}
+              height={853}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] max-h-64 w-full rounded-lg border border-border object-cover"
+            />
+          </div>
           <dl className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {ONGOING.map(([title, body]) => (
               <div key={title} className="border-t border-border py-4">
@@ -1157,7 +1192,7 @@ export default function NonResidentsFormationPageEn() {
                   <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a
                   href={WHATSAPP_CONTACT}
                   target="_blank"

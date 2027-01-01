@@ -9,9 +9,8 @@ export default function StrategicAdvisorySection() {
         <section className="section-dark relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
             {/* Background decoration */}
             <div className="absolute inset-0 -z-10">
-                <div className="absolute left-1/3 top-0 h-96 w-96 rounded-full bg-gold/5 blur-3xl"></div>
-                <div className="absolute bottom-0 right-1/3 h-96 w-96 rounded-full bg-gold/5 blur-3xl"></div>
-            </div>
+
+</div>
 
             <div className="mx-auto max-w-5xl text-center">
                 {/* Header */}

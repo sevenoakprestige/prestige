@@ -1,1020 +1,704 @@
 "use client";
 
-import { useState } from "react";
+import * as React from "react";
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Building2,
   Check,
-  CreditCard,
-  FileText,
-  Globe2,
+  CheckCircle2,
+  Landmark,
   Mail,
+  MapPin,
   MessageCircle,
   Minus,
   Plus,
   ShieldCheck,
+  Star,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import {
+  BrandIcon,
+  Heading,
+  Metric,
+  Section,
+  SectionHeader,
+  Text,
+} from "@/components/ds";
+import { MailScanAnimation } from "@/components/ds/TrustAnimations";
+import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { buildWhatsAppUrl } from "@/components/home/home-data";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Separator } from "@/components/ui/separator";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/28E14fgRi7vDfIF6Bmfw403";
-const CONTACT_EMAIL = "contact@sevenoakprestige.com";
-const WHATSAPP_BASE = "https://wa.me/447447488755";
+const PAGE_URL =
+  "https://www.sevenoakprestige.com/fr/services/registered-office-service";
+const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/fd2BkWa9PDvqbbW26";
+const WA_RO = buildWhatsAppUrl(
+  "Bonjour l’équipe Seven Oak Prestige, je souhaite souscrire au service d’adresse de siège social à Londres (£59/an)."
+);
 
-const EMAIL_SUBJECT = "Demande de service d'adresse de siège social (£59/year)";
-const EMAIL_BODY = `Bonjour Seven Oak Prestige,
-
-Je souhaite me renseigner sur le service d'adresse de siège social (Registered Office Address — £59/an).
-
-Statut de la société (nouvelle création ou UK Ltd existante) :
-Pays de résidence :
-Services d'adresse souhaités :
-Traitement du courrier souhaité (numérisation, réexpédition ou options à confirmer) :
-
-Merci de confirmer l'adresse disponible, les conditions de service, les vérifications d'intégration et le coût annuel total.`;
-
-const EMAIL_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(EMAIL_BODY)}`;
-const WHATSAPP_HREF = `${WHATSAPP_BASE}?text=${encodeURIComponent(
-  "Bonjour Seven Oak Prestige, je souhaite me renseigner sur l'adresse de siège social au Royaume-Uni (£59/an). Merci de me confirmer l'adresse disponible, le courrier couvert et les étapes d'intégration."
-)}`;
-
-const DEFINITION =
-  "Le siège social (Registered Office) est l’adresse officielle de votre société britannique inscrite au registre public de Companies House. C’est là que sont envoyés les avis statutaires et les courriers officiels destinés à la société, et il peut être distinct de votre domicile ou de votre lieu de travail quotidien lorsqu’il est autorisé.";
-
-const RECEIVES = [
-  "Utilisation autorisée d’une adresse de siège social au Royaume-Uni après validation de l’intégration",
-  "Courrier officiel de la société provenant de Companies House, du HMRC et des autres organismes statutaires convenus",
-  "Notification, numérisation ou réexpédition du courrier uniquement selon les modalités confirmées dans vos conditions de service",
-  "Séparation claire d’une adresse commerciale, d’un espace de travail physique ou d’un service courrier général",
-];
-
-const EXCLUDES = [
-  "Autorisation d’utiliser une adresse avant l’intégration et la confirmation écrite",
-  "Courriers courants des clients, fournisseurs, cartes bancaires ou livraisons de colis sauf accord préalable",
-  "Suppression automatique des adresses personnelles figurant dans d’anciens dépôts Companies House",
-  "Espace de bureau physique, accueil sur place, résidence fiscale au Royaume-Uni ou approbation bancaire",
-];
-
-const PRACTICAL_CHECKS = [
-  {
-    title: "Respecter la juridiction britannique de la société",
-    text: "Une société immatriculée en Angleterre et au Pays de Galles doit disposer d’une adresse en Angleterre ou au Pays de Galles ; les sociétés écossaises et nord-irlandaises doivent correspondre à leur propre juridiction.",
-  },
-  {
-    title: "Répondre à l’exigence d’« adresse appropriée »",
-    text: "Selon les règles actuelles de Companies House, les documents envoyés au siège social doivent pouvoir être portés à l’attention d’une personne agissant pour le compte de la société et donner lieu à un accusé de réception.",
-  },
-  {
-    title: "Attendre l’autorisation écrite avant tout dépôt",
-    text: "N’indiquez aucune adresse sur une demande d’immatriculation ou un formulaire AD01 tant que les vérifications d’identité, le paiement et l’autorisation d’adresse ne sont pas finalisés.",
-  },
-  {
-    title: "Anticiper les renouvellements et changements d’adresse",
-    text: "Un changement de siège social ne prend effet qu’une fois enregistré par Companies House, et non à la date de début ou de fin d’un contrat privé.",
-  },
-];
-
-const ADDRESS_COMPARISON = [
-  {
-    key: "registered",
-    name: "Adresse de Siège Social (Registered Office)",
-    href: "/fr/services/registered-office-service",
-    price: "£59/an",
-    purpose: "L’adresse statutaire officielle de la société",
-    publicRecord: "Oui — affichée pour la société",
-    post: "Courrier officiel de la société couvert par le service",
-    notFor: "Courrier commercial général, colis ou adresse de dirigeant sauf accord",
-  },
-  {
-    key: "virtual",
-    name: "Adresse Commerciale Virtuelle",
-    href: "/fr/services/virtual-business-address",
-    price: "£150/an",
-    purpose: "Adresse de correspondance commerciale quotidienne",
-    publicRecord: "Optionnel — utilisée là où vous la publiez",
-    post: "Courriers commerciaux convenus de clients et partenaires",
-    notFor: "Siège social de la société ou dépôt dirigeant sauf accord",
-  },
-  {
-    key: "director",
-    name: "Adresse de Service du Dirigeant",
-    href: "/fr/services/director-service-address",
-    price: "£35/an",
-    purpose: "L’adresse publique de correspondance du dirigeant",
-    publicRecord: "Oui — affichée pour le dirigeant / mandataire",
-    post: "Courrier officiel adressé au dirigeant dans le cadre de son mandat",
-    notFor: "Courrier général de la société ou masquage du domicile auprès de Companies House",
-  },
-];
+const HERO_BENEFITS = [
+  "Courrier Companies House & HMRC numérisé sous 1 jour ouvré",
+  "Conforme aux règles 2024 d’« adresse appropriée »",
+  "Protège votre domicile du registre de la société",
+  "Conçu pour les dirigeants résidant hors du Royaume-Uni",
+  "Sans TVA et sans frais par courrier",
+  "Offert 12 mois avec Prestige & Elite",
+] as const;
 
 const FAQS = [
   {
-    q: "Qu’est-ce qu’une adresse de siège social (Registered Office) au Royaume-Uni ?",
-    a: "Il s’agit de l’adresse officielle d’une société britannique (UK Limited Company) inscrite auprès de Companies House. Le courrier statutaire de Companies House, du HMRC et d’autres organismes officiels y est envoyé, et l’adresse figure sur le registre public.",
+    q: "Qu’est-ce qu’une adresse de siège social ?",
+    a: "L’adresse légale officielle d’une société britannique (UK Limited Company) affichée sur Companies House. Les courriers officiels de Companies House, du HMRC et des tribunaux y sont envoyés.",
   },
   {
-    q: "Un non-résident peut-il utiliser un service de siège social au Royaume-Uni ?",
-    a: "Oui. Un fondateur non-résident ou un dirigeant résidant à l’étranger peut diriger une société britannique tout en utilisant une adresse de siège social autorisée située dans la même juridiction britannique que l’immatriculation de la société.",
+    q: "Combien coûte votre service de siège social ?",
+    a: "£59 par an pour une société, sans TVA ajoutée. Ajoutez une adresse de service du dirigeant pour £35/an, ou choisissez le Pack Complet d’Adresses à Londres (les trois adresses) pour £219/an.",
   },
   {
-    q: "Qu’entend Companies House par « adresse appropriée » (appropriate address) ?",
-    a: "Companies House exige un siège social où tout document adressé à la société est susceptible d’être porté à l’attention d’une personne agissant pour son compte, et où la remise peut être attestée par un accusé de réception.",
+    q: "Quel courrier numérisez-vous et envoyez-vous par e-mail ?",
+    a: "Le courrier officiel de Companies House, du HMRC, des tribunaux britanniques et des organismes gouvernementaux — y compris les codes d’authentification, lettres UTR, certificats TVA et avis. Le courrier commercial général est couvert par notre adresse commerciale virtuelle.",
   },
   {
-    q: "Puis-je utiliser une boîte postale (PO Box) comme siège social au Royaume-Uni ?",
-    a: "Non. Les règles de Companies House n’autorisent pas une boîte postale (PO Box) comme adresse de siège social. Vous devez utiliser une adresse physique appropriée au Royaume-Uni répondant aux exigences légales.",
+    q: "Puis-je l’utiliser si je vis hors du Royaume-Uni ?",
+    a: "Oui. Toute société immatriculée en Angleterre et au Pays de Galles a besoin d’une adresse au Royaume-Uni, même si tous les dirigeants vivent à l’étranger. Tous les pays sont acceptés, sous réserve des vérifications d’identité.",
   },
   {
-    q: "Quel courrier est couvert par le service de siège social à £59/an ?",
-    a: "Un service de siège social est conçu pour la correspondance officielle de la société, telle que les lettres de Companies House et du HMRC. Confirmez les règles exactes de numérisation, de réexpédition, d’affranchissement et d’expéditeurs avant de commander ; le courrier commercial courant nécessite généralement une adresse commerciale virtuelle.",
+    q: "Est-ce conforme aux règles Companies House de 2024 ?",
+    a: "Oui. Depuis le 4 mars 2024, un siège social doit être une « adresse appropriée » où la réception peut être confirmée. Notre bureau londonien avec personnel est conforme ; les boîtes postales (PO Box) ne le sont pas.",
   },
   {
-    q: "Le siège social est-il identique à une adresse commerciale virtuelle ?",
-    a: "Non. Le siège social est l’adresse légale de la société auprès de Companies House. Une adresse commerciale virtuelle est destinée à la correspondance professionnelle quotidienne provenant de clients, fournisseurs ou partenaires selon les conditions convenues.",
+    q: "J’ai déjà une société — puis-je transférer mon adresse chez vous ?",
+    a: "Oui. Une fois vérifié, nous déposons gratuitement le formulaire AD01 auprès de Companies House.",
   },
   {
-    q: "Le siège social protège-t-il l’adresse personnelle du dirigeant ?",
-    a: "Il évite d’utiliser un domicile personnel comme siège social de la société, mais les dirigeants ont également besoin d’une adresse de service (Director Service Address) pour leur fiche publique de mandataire. Les dirigeants doivent toujours communiquer leur adresse résidentielle à Companies House, qui reste confidentielle dans les cas standards.",
+    q: "Puis-je me rendre au bureau en personne ?",
+    a: "Non. Le 124 City Road est une adresse de gestion de courrier, pas un bureau ouvert au public. Le courrier est numérisé et envoyé par e-mail, et les originaux ou cartes bancaires peuvent être réexpédiés dans le monde entier en suivi.",
   },
   {
-    q: "Comment modifier l’adresse du siège social de ma société ?",
-    a: "Une fois la nouvelle adresse autorisée, la société dépose un changement de siège social auprès de Companies House (formulaire AD01 ou équivalent en ligne). Le changement ne prend effet qu’une fois enregistré par Companies House.",
+    q: "Le service se renouvelle-t-il automatiquement ?",
+    a: "Non. Nous vous envoyons un e-mail avant la fin de vos 12 mois, et rien ne se renouvelle sans votre accord.",
   },
-  {
-    q: "Quels documents sont requis avant de pouvoir utiliser l’adresse ?",
-    a: "Les prestataires d’adresses doivent effectuer les vérifications de vigilance client (KYC/AML) applicables. Nous confirmons les pièces d’identité, justificatifs de domicile et informations sur la société requis avant de délivrer l’autorisation d’utiliser l’adresse.",
-  },
-  {
-    q: "Le siège social est-il inclus dans les forfaits de création de société ?",
-    a: "Oui, pendant 12 mois dans les forfaits de création Prestige (£399) et Elite (£699), sous réserve des vérifications d’intégration et du périmètre de gestion du courrier convenu. Il peut également être souscrit séparément à £59/an.",
-  },
-];
-
-function ServiceOrderActionsFr() {
-  return (
-    <div className="max-w-2xl">
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <a
-          href={STRIPE_CHECKOUT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5"
-        >
-          <CreditCard className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Commander le Siège Social — £59/an</span>
-        </a>
-        <a
-          href={WHATSAPP_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
-        >
-          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Demander sur WhatsApp</span>
-        </a>
-        <a
-          href={EMAIL_HREF}
-          className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
-        >
-          <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Contacter par e-mail</span>
-        </a>
-      </div>
-      <div className="mt-4 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-        <p>
-          Le paiement lance l’intégration, sous réserve d’acceptation du dossier et des
-          vérifications d’identité / AML requises. Il n’autorise pas l’utilisation immédiate de
-          l’adresse et ne garantit pas une approbation du HMRC.
-        </p>
-        <p>
-          Abonnement annuel, facturé chaque année jusqu’à résiliation. N’utilisez l’adresse
-          qu’après autorisation écrite. Choisissez la devise GBP pour bénéficier du tarif affiché.
-        </p>
-        <p>
-          Consultez nos{" "}
-          <Link href="/fr/terms" className="underline hover:text-gold transition-colors">
-            conditions générales
-          </Link>{" "}
-          et notre{" "}
-          <Link href="/fr/refund" className="underline hover:text-gold transition-colors">
-            politique de remboursement
-          </Link>{" "}
-          avant le paiement.
-        </p>
-      </div>
-    </div>
-  );
-}
+] as const;
 
 export default function RegisteredOfficeServicePageFr() {
-  const [setupMode, setSetupMode] = useState<"existing" | "new">("existing");
+  const [directors, setDirectors] = React.useState(1);
+  const [altAddress, setAltAddress] = React.useState(false);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+  const extraDirCost = Math.max(0, directors - 1) * 35;
+  const comboPrice = 94 + extraDirCost;
+  const bundlePrice = 219 + extraDirCost;
+
+  const schemas = React.useMemo(
+    () => [
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Accueil",
-            item: "https://www.sevenoakprestige.com/fr",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Service d'Adresse de Siège Social au Royaume-Uni",
-            item: "https://www.sevenoakprestige.com/fr/services/registered-office-service",
-          },
-        ],
-      },
-      {
+        "@context": "https://schema.org",
         "@type": "Service",
-        name: "Service d'Adresse de Siège Social au Royaume-Uni (UK Registered Office)",
+        name: "Service d’Adresse de Siège Social à Londres",
+        serviceType:
+          "Adresse de siège social au Royaume-Uni (124 City Road, Londres)",
+        url: PAGE_URL,
         description:
-          "Besoin d'une adresse de siège social au Royaume-Uni ? Utilisez une adresse officielle autorisée pour le courrier de Companies House et du HMRC dès 59 £/an, ou incluse dans les forfaits Prestige et Elite.",
-        url: "https://www.sevenoakprestige.com/fr/services/registered-office-service",
+          "Service d’adresse de siège social à Londres pour sociétés britanniques (UK Limited Companies) : £59 par an, sans TVA. Courrier Companies House et HMRC numérisé et envoyé par e-mail sous un jour ouvré.",
+        areaServed: "Worldwide",
         provider: {
           "@type": "Organization",
-          name: "Seven Oak Prestige Ltd",
+          name: "Seven Oak Prestige",
+          url: "https://www.sevenoakprestige.com/fr",
         },
-        areaServed: "GB",
         offers: {
           "@type": "Offer",
           price: "59",
           priceCurrency: "GBP",
-          description:
-            "Service autonome à 59 £/an, sous réserve d'intégration, de vérifications d'éligibilité et des conditions convenues de gestion du courrier.",
+          url: PAGE_URL,
         },
       },
       {
+        "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: FAQS.map(({ q, a }) => ({
+        mainEntity: FAQS.map((f) => ({
           "@type": "Question",
-          name: q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: a,
-          },
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       },
     ],
-  };
+    []
+  );
 
   return (
-    <div className="bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <div className="min-h-screen bg-background">
+      {schemas.map((s, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
-      <main id="main-content">
-        {/* ── HERO SECTION ── */}
-        <section className="section-dark border-b border-border/30 px-4 pt-32 pb-12 sm:px-6 sm:pt-36 sm:pb-16 lg:pt-40">
-          <div className="mx-auto max-w-6xl">
-            <nav
-              aria-label="Fil d'Ariane"
-              className="mb-7 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
-            >
-              <Link href="/fr" className="hover:text-foreground transition-colors">
-                Accueil
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-foreground/90">
-                Adresse de Siège Social
-              </span>
-            </nav>
+      <main>
+        {/* 1. Forest Green Anchor Hero */}
+        <Section surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[
+              { label: "Accueil", href: "/fr" },
+              { label: "Services", href: "/fr/#services" },
+              { label: "Adresse de siège social" },
+            ]}
+          />
 
-            <p className="eyebrow">Seven Oak Prestige · Services d’adresses d’entreprise</p>
-            <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-tight sm:text-5xl text-foreground">
-              Service d’Adresse de Siège Social au Royaume-Uni pour Sociétés Limited
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg">
-              Une adresse britannique dédiée pour le courrier officiel de votre société provenant de
-              Companies House et du HMRC. Disponible à £59/an, ou incluse pendant 12 mois avec les
-              forfaits de création Prestige et Elite.
-            </p>
-            <p className="mt-6">
-              <span className="font-display text-4xl font-bold text-gold">£59</span>
-              <span className="ml-2 text-sm text-muted-foreground">par an</span>
-            </p>
-            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-              Adresse et modalités de traitement du courrier confirmées avant paiement.
-            </p>
-
-            <div className="mt-7">
-              <ServiceOrderActionsFr />
-            </div>
-
-            <div className="mt-10 grid gap-5 border-t border-border/25 pt-7 lg:grid-cols-[1fr_auto] lg:items-center">
-              <p className="text-sm text-muted-foreground">
-                Une société.
-                <br />
-                <span className="font-display text-2xl font-semibold text-foreground">
-                  Une adresse officielle distincte.
+          <div className="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
+            <div className="flex flex-col gap-gutter-lg lg:col-span-7 lg:pt-2">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">
+                  Service d’adresse de siège social · Londres EC1V
                 </span>
-              </p>
-              <div
-                className="inline-flex flex-wrap items-center gap-3 border border-border/30 bg-card/40 px-4 py-3.5 text-sm text-foreground"
-                role="img"
-                aria-label="Les courriers officiels de la société sont dirigés vers un siège social autorisé ; les modalités de remise sont convenues avant l'achat."
-              >
-                <FileText className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>Courrier officiel de la société</span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <Building2 className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>Siège social (Registered Office)</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── TOPIC NAVIGATION BAR ── */}
-        <nav
-          aria-label="Sur cette page"
-          className="border-b border-border bg-card/60 px-4 py-3.5 sm:px-6"
-        >
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-semibold">
-            <a href="#service" className="text-foreground hover:text-gold transition-colors">
-              Le service
-            </a>
-            <a href="#official-mail" className="text-foreground hover:text-gold transition-colors">
-              Courrier officiel
-            </a>
-            <a href="#setup" className="text-foreground hover:text-gold transition-colors">
-              Société nouvelle ou existante
-            </a>
-            <a href="#compare" className="text-foreground hover:text-gold transition-colors">
-              Comparer les adresses
-            </a>
-            <a href="#faqs" className="text-foreground hover:text-gold transition-colors">
-              FAQ
-            </a>
-            <a
-              href="#enquire"
-              className="inline-flex items-center gap-1.5 text-gold hover:underline sm:ml-auto"
-            >
-              <span>Commencer — £59/an</span>
-              <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </nav>
-
-        {/* ── SECTION 1: WHAT IS A REGISTERED OFFICE ADDRESS? ── */}
-        <section id="service" className="scroll-mt-28 px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">L’adresse dont votre société a besoin</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              Qu’est-ce qu’une adresse de siège social ?
-            </h2>
-            <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">{DEFINITION}</p>
-
-            <div className="mt-9 grid gap-7 border-t border-border pt-7 md:grid-cols-3">
-              {[
-                {
-                  icon: ShieldCheck,
-                  title: "Séparez domicile et société",
-                  text: "Utilisez une alternative autorisée à votre domicile comme siège social actuel de la société. L’historique des registres publics relève d’une procédure distincte.",
-                },
-                {
-                  icon: Mail,
-                  title: "Organisez la réception du courrier officiel",
-                  text: "Convenez de la manière dont les lettres officielles couvertes vous parviendront. Vous restez responsable de la lecture des avis et du respect des échéances.",
-                },
-                {
-                  icon: Globe2,
-                  title: "Dirigez votre société depuis l’étranger",
-                  text: "Les fondateurs non-résidents peuvent détenir une UK Ltd tout en vivant hors du Royaume-Uni. La société doit toutefois disposer d’une adresse appropriée dans sa juridiction britannique.",
-                },
-              ].map(({ icon: Icon, title, text }, idx) => (
-                <article
-                  key={title}
-                  className={idx > 0 ? "md:border-l md:border-border md:pl-6" : ""}
-                >
-                  <Icon className="h-6 w-6 text-gold" aria-hidden="true" />
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">
-                    {title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-8 flex items-start gap-3.5 border-l-2 border-gold bg-card/50 p-4 sm:p-5">
-              <Building2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-              <p className="text-sm leading-relaxed text-foreground">
-                <strong>Vous recherchez une adresse de siège social à Londres ?</strong>{" "}
-                Demandez-nous de confirmer l’emplacement disponible et son adéquation avec votre
-                société. Notre adresse de contact ne vaut pas autorisation d’utilisation.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECTION 2: ILLUSTRATIVE PHOTO ── */}
-        <section className="px-4 py-4 sm:px-6">
-          <figure className="mx-auto grid max-w-6xl overflow-hidden border border-border bg-card/40 lg:grid-cols-[1.35fr_0.65fr]">
-            <picture>
-              <source srcSet="/assets/address-registered-1280.webp" media="(min-width: 641px)" />
-              <img
-                src="/assets/address-registered-640.webp"
-                alt="Courriers officiels d'entreprise scellés dans un bac en bois sur un bureau calme"
-                width={1280}
-                height={853}
-                loading="lazy"
-                className="aspect-[16/9] h-full w-full object-cover"
-              />
-            </picture>
-            <figcaption className="flex flex-col justify-center gap-4 p-6 sm:p-8">
-              <span className="font-display text-2xl leading-snug text-foreground">
-                Une adresse distincte pour le courrier officiel de votre société.
-              </span>
-            </figcaption>
-          </figure>
-        </section>
-
-        {/* ── SECTION 3: SCOPE (WHAT TO AGREE) ── */}
-        <section className="px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Sachez exactement ce que vous souscrivez</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              Votre service de siège social : ce qu’il faut convenir
-            </h2>
-            <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">{DEFINITION}</p>
-
-            <div className="mt-9 grid gap-6 lg:grid-cols-2">
-              <div className="border border-border bg-card/40 p-6 sm:p-7">
-                <h3 className="font-display text-xl font-semibold text-foreground">Inclus</h3>
-                <ul className="mt-5 space-y-3 text-sm leading-relaxed">
-                  {RECEIVES.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <Heading as="h1" variant="display-md">
+                  Adresse de Siège Social à Londres.{" "}
+                  <span className="text-gold">£59 par an, sans TVA.</span>
+                </Heading>
+                <Text variant="body-lg" muted prose>
+                  Donnez à votre société britannique son adresse officielle au
+                  124 City Road, London EC1V 2NX. Les courriers officiels de
+                  Companies House, du HMRC et des tribunaux sont numérisés et
+                  envoyés par e-mail sous un jour ouvré, où que vous viviez.
+                </Text>
               </div>
 
-              <div className="border border-border bg-background p-6 sm:p-7">
-                <h3 className="font-display text-xl font-semibold text-foreground">
-                  Non inclus
-                </h3>
-                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-                  {EXCLUDES.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <Minus
-                        aria-hidden="true"
-                        className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECTION 4: OFFICIAL MAIL LEDGER ── */}
-        <section
-          id="official-mail"
-          className="section-parchment scroll-mt-28 px-4 py-14 sm:px-6 md:py-20"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Comprenez ce qui arrive à cette adresse</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              Le courrier officiel de la société. Pas n’importe quel envoi.
-            </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Un service de siège social et une adresse de courrier commercial général remplissent
-              deux rôles différents. Confirmez les expéditeurs couverts et les modalités de remise
-              avant de commander.
-            </p>
-
-            <div className="mt-8 grid border border-border bg-background lg:grid-cols-3">
-              <article className="p-6 sm:p-7">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  Correspondance officielle
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">
-                  Lettres de Companies House, du HMRC et avis statutaires
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  C’est la vocation principale du siège social. Demandez quelles lettres, quels
-                  expéditeurs officiels et quels actes juridiques sont couverts par votre contrat.
-                </p>
-                <p className="mt-5 text-xs font-semibold text-gold">
-                  Périmètre du courrier officiel confirmé par écrit
-                </p>
-              </article>
-
-              <article className="border-t border-border p-6 sm:p-7 lg:border-t-0 lg:border-l">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  Correspondance commerciale
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">
-                  Courriers de clients, fournisseurs et partenaires
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Ces envois ne sont pas inclus automatiquement. Si vous avez besoin d’une adresse
-                  pour votre courrier commercial quotidien, envisagez un service de correspondance
-                  dédié.
-                </p>
-                <Link
-                  href="/fr/services/virtual-business-address"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline"
-                >
-                  <span>Adresse commerciale virtuelle</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </article>
-
-              <article className="border-t border-border p-6 sm:p-7 lg:border-t-0 lg:border-l">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
-                  <Building2 className="h-4 w-4" aria-hidden="true" />
-                  Livraisons et accès physique
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">
-                  Colis, retours marchandises et visites sur place
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  N’utilisez pas l’adresse pour du stock, des retours clients ou des transporteurs
-                  sans accord préalable. Un service de siège social ne fournit ni bureau, ni salle
-                  de réunion, ni accueil physique.
-                </p>
-                <p className="mt-5 text-xs font-semibold text-gold">Autorisation distincte requise</p>
-              </article>
-            </div>
-
-            <div className="mt-6 grid gap-6 border border-border bg-background p-6 sm:p-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-              <div>
-                <h3 className="font-display text-xl font-semibold text-foreground">
-                  Comment recevrai-je mes courriers ?
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Une numérisation (scan) est une copie numérique. La réexpédition consiste à vous
-                  envoyer le courrier papier original. Vérifiez les options proposées, la gestion
-                  des originaux et les frais d’envoi.
-                </p>
-              </div>
-              <ul className="space-y-3 text-sm text-foreground">
-                {[
-                  "Mode de notification et délais de traitement",
-                  "Frais éventuels de numérisation, réexpédition et affranchissement",
-                  "Envois internationaux et demandes de documents originaux",
-                  "Traitement du courrier à la fin du service",
-                ].map((text) => (
-                  <li key={text} className="flex gap-3">
-                    <Check
-                      aria-hidden="true"
-                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                    />
-                    <span>{text}</span>
+              <ul className="grid grid-cols-1 gap-x-gutter-lg gap-y-3 sm:grid-cols-2">
+                {HERO_BENEFITS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
+                  >
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
-        </section>
 
-        {/* ── SECTION 5: INTERACTIVE SETUP TABS (NEW OR EXISTING COMPANY) ── */}
-        <section id="setup" className="scroll-mt-28 px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Choisissez le bon point de départ</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              Vous créez une société ou changez son adresse actuelle ?
-            </h2>
-
-            <div className="mt-7">
-              <div
-                role="tablist"
-                aria-label="Statut de la société"
-                className="inline-flex flex-wrap border border-border bg-card/50 p-1"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={setupMode === "existing"}
-                  onClick={() => setSetupMode("existing")}
-                  className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-                    setupMode === "existing"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Société existante
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={setupMode === "new"}
-                  onClick={() => setSetupMode("new")}
-                  className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-                    setupMode === "new"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Nouvelle société
-                </button>
+              <div className="flex flex-wrap gap-gutter-sm">
+                <Button asChild size="lg">
+                  <a href="#pricing">
+                    <span>Obtenir mon siège social</span>
+                    <ArrowRight strokeWidth={1.75} />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <a href={WA_RO} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle strokeWidth={1.75} />
+                    <span>Écrire sur WhatsApp</span>
+                  </a>
+                </Button>
               </div>
+            </div>
 
-              {setupMode === "existing" ? (
-                <div
-                  role="tabpanel"
-                  className="mt-5 grid gap-7 border border-border bg-card/30 p-6 sm:p-8 lg:grid-cols-[1fr_1fr] lg:items-center"
-                >
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-foreground">
-                      Transférez votre siège social avec une transition maîtrisée
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                      Indiquez votre numéro de société (Company Number), sa juridiction
-                      d’immatriculation et la date de fin de votre service actuel. Convenez de la
-                      nouvelle adresse et du dépôt avant de résilier votre ancien contrat.
-                    </p>
-                    <a
-                      href={EMAIL_HREF}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 mt-6 inline-flex items-center gap-2"
-                    >
-                      <Mail className="h-4 w-4" aria-hidden="true" />
-                      <span>Discuter d’un changement d’adresse</span>
-                    </a>
+            {/* White Public Register Preview Card */}
+            <div className="lg:col-span-5">
+              <Card data-surface="white" className="shadow-xl">
+                <CardHeader className="gap-gutter-xs pb-gutter-sm">
+                  <span className="eyebrow">Aperçu du registre public</span>
+                  <CardTitle className="font-headline text-headline-sm">
+                    VOTRE SOCIÉTÉ LTD
+                  </CardTitle>
+                  <CardDescription>
+                    Private limited company · Active
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-gutter-md">
+                  <div className="rounded-md border border-border bg-secondary p-gutter-md">
+                    <Text as="p" variant="label-sm" muted>
+                      Adresse du siège social
+                    </Text>
+                    <Text as="p" variant="label-md" className="text-primary">
+                      124 City Road, London, EC1V 2NX
+                    </Text>
+                    <Badge variant="forest" className="mt-2">
+                      Votre adresse officielle à Londres
+                    </Badge>
                   </div>
-                  <ol className="space-y-3">
-                    {[
-                      "Confirmez la nouvelle adresse et les conditions du service.",
-                      "Complétez l’intégration KYC et obtenez l’autorisation d’utilisation.",
-                      "Effectuez la modification auprès de Companies House et vérifiez le courrier en attente.",
-                    ].map((step, i) => (
-                      <li
-                        key={step}
-                        className="grid grid-cols-[2rem_1fr] items-center gap-3 border border-border bg-background p-4 text-sm"
+                  <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-card p-3">
+                    <div>
+                      <Text as="p" variant="label-sm">
+                        Dirigeants ayant besoin d’une adresse de service
+                      </Text>
+                      <Text as="p" variant="body-sm" muted>
+                        +£35/an par dirigeant supplémentaire
+                      </Text>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setDirectors((d) => Math.max(1, d - 1))}
+                        aria-label="Réduire le nombre de dirigeants"
                       >
-                        <span className="inline-flex h-7 w-7 items-center justify-center border border-gold/40 font-display font-bold text-gold">
-                          {i + 1}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : (
-                <div
-                  role="tabpanel"
-                  className="mt-5 grid gap-7 border border-border bg-card/30 p-6 sm:p-8 lg:grid-cols-[1fr_1fr] lg:items-center"
-                >
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-foreground">
-                      Vérifiez d’abord votre forfait de création
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                      Les forfaits de création Prestige et Elite incluent l’adresse de siège social
-                      et l’adresse de service du dirigeant pendant 12 mois. Le traitement du
-                      courrier dépend du périmètre convenu. Évitez de payer deux fois pour le même
-                      usage.
-                    </p>
-                    <Link
-                      href="/fr/services/uk-company-formation-for-non-residents"
-                      className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 mt-6 inline-flex items-center gap-2"
-                    >
-                      <span>Voir les forfaits de création</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                        <Minus className="size-4" />
+                      </Button>
+                      <span className="w-6 text-center font-mono text-mono-md font-semibold tabular-nums">
+                        {directors}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setDirectors((d) => d + 1)}
+                        aria-label="Augmenter le nombre de dirigeants"
+                      >
+                        <Plus className="size-4" />
+                      </Button>
+                    </div>
                   </div>
-                  <ol className="space-y-3">
-                    {[
-                      "Choisissez le forfait de création adapté à vos besoins.",
-                      "Confirmez l’adresse proposée et ses utilisations autorisées.",
-                      "Finalisez l’intégration avant le dépôt de l’immatriculation.",
-                    ].map((step, i) => (
-                      <li
-                        key={step}
-                        className="grid grid-cols-[2rem_1fr] items-center gap-3 border border-border bg-background p-4 text-sm"
-                      >
-                        <span className="inline-flex h-7 w-7 items-center justify-center border border-gold/40 font-display font-bold text-gold">
-                          {i + 1}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECTION 6: THE STATUTORY ESSENTIALS (4 CHECKS + GOV.UK LINKS) ── */}
-        <section className="border-t border-border px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Les essentiels statutaires</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              Quatre vérifications clés pour votre siège social au Royaume-Uni
-            </h2>
-
-            <div className="mt-8 grid border border-border bg-card/30 md:grid-cols-2">
-              {PRACTICAL_CHECKS.map((item, index) => (
-                <article
-                  key={item.title}
-                  className="border-b border-border p-6 sm:p-7 md:odd:border-r md:[&:nth-last-child(-n+2)]:border-b-0 last:border-b-0"
-                >
-                  <span className="font-display text-2xl font-bold text-gold">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">Sources officielles (GOV.UK) :</span>
-              <a
-                href="https://www.gov.uk/guidance/your-companys-registered-office-address"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-gold transition-colors"
-              >
-                Règles d’adresse Companies House ↗
-              </a>
-              <a
-                href="https://www.gov.uk/change-your-registered-office-address"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-gold transition-colors"
-              >
-                Changer un siège social ↗
-              </a>
-              <a
-                href="https://www.gov.uk/guidance/your-personal-information-on-the-public-record-at-companies-house"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-gold transition-colors"
-              >
-                Informations personnelles sur le registre ↗
-              </a>
-              <a
-                href="https://www.gov.uk/guidance/removing-your-home-address-from-the-companies-house-register"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-gold transition-colors"
-              >
-                Retirer son adresse personnelle ↗
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECTION 7: COMPARISON TABLE ── */}
-        <section
-          id="compare"
-          className="section-parchment scroll-mt-28 px-4 py-14 sm:px-6 md:py-20"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Trois rôles. Aucune confusion.</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              De quelle adresse avez-vous réellement besoin ?
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Chaque adresse répond à un besoin distinct. Il est fréquent de les combiner, à
-              condition que chaque usage soit expressément autorisé.
-            </p>
-
-            <div className="mt-8 overflow-x-auto border border-border bg-background">
-              <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-border bg-card/60">
-                    <th scope="col" className="p-4 text-xs font-bold uppercase tracking-wider">
-                      Service
-                    </th>
-                    <th scope="col" className="p-4 text-xs font-bold uppercase tracking-wider">
-                      Tarif
-                    </th>
-                    <th scope="col" className="p-4 text-xs font-bold uppercase tracking-wider">
-                      Fonction principale
-                    </th>
-                    <th scope="col" className="p-4 text-xs font-bold uppercase tracking-wider">
-                      Registre public
-                    </th>
-                    <th scope="col" className="p-4 text-xs font-bold uppercase tracking-wider">
-                      Courrier type
-                    </th>
-                    <th scope="col" className="p-4 text-xs font-bold uppercase tracking-wider">
-                      Ne remplace pas
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {ADDRESS_COMPARISON.map((row) => {
-                    const isActive = row.key === "registered";
-                    return (
-                      <tr
-                        key={row.key}
-                        className={isActive ? "bg-gold/10" : "hover:bg-card/40 transition-colors"}
-                      >
-                        <th scope="row" className="p-4 align-top font-semibold text-foreground">
-                          <Link href={row.href} className="hover:text-gold hover:underline">
-                            {row.name}
-                          </Link>
-                          {isActive && (
-                            <span className="mt-1 block text-[0.7rem] font-bold uppercase tracking-wider text-gold">
-                              Cette page
-                            </span>
-                          )}
-                        </th>
-                        <td className="p-4 align-top font-display text-lg font-bold text-gold">
-                          {row.price}
-                        </td>
-                        <td className="p-4 align-top text-foreground">{row.purpose}</td>
-                        <td className="p-4 align-top text-muted-foreground">{row.publicRecord}</td>
-                        <td className="p-4 align-top text-muted-foreground">{row.post}</td>
-                        <td className="p-4 align-top text-muted-foreground">{row.notFor}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECTION 8: FAQs ── */}
-        <section id="faqs" className="scroll-mt-28 px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow">Des réponses claires avant de vous engager</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-foreground">
-              Questions fréquentes sur l’adresse de siège social
-            </h2>
-
-            <div className="mt-8 max-w-4xl border-t border-border">
-              {FAQS.map(({ q, a }) => (
-                <details key={q} className="group border-b border-border">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-left text-base font-semibold text-foreground hover:text-gold transition-colors">
-                    <span>{q}</span>
-                    <Plus
-                      aria-hidden="true"
-                      className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
+                  <label className="flex cursor-pointer items-start gap-2.5 font-body text-body-sm">
+                    <Checkbox
+                      checked={altAddress}
+                      onCheckedChange={(v) => setAltAddress(Boolean(v))}
                     />
-                  </summary>
-                  <p className="max-w-3xl pb-5 text-sm leading-relaxed text-muted-foreground">
-                    {a}
-                  </p>
-                </details>
+                    <span>
+                      Je souhaite demander une autre adresse dans le centre de
+                      Londres (confirmée avant paiement).
+                    </span>
+                  </label>
+                  <Button asChild size="lg" className="w-full">
+                    <a href="#pricing">
+                      Comparer les formules annuelles
+                      <ArrowRight strokeWidth={1.75} />
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </Section>
+
+        {/* 2. Ivory Metrics */}
+        <Section surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+            <Metric value="£59/an" label="Sans TVA ajoutée" />
+            <Metric value="EC1V 2NX" label="Adresse London Tech City" />
+            <Metric value="1 jour" label="Courrier officiel numérisé" />
+            <Metric
+              value="5.0 / 5"
+              label="Vérifié sur Google"
+              sublabel="Lire les avis clients indépendants"
+            />
+          </div>
+        </Section>
+
+        {/* 3. White — What we scan */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Ce que nous numérisons"
+              title="Les lettres qui comptent le plus, dans votre boîte mail."
+              description="Chaque lettre officielle est numérisée et envoyée par e-mail sous un jour ouvré afin que les dirigeants du monde entier respectent leurs échéances."
+            />
+            <div className="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-12">
+              <div className="overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
+                <img
+                  src="/assets/address-registered-1280.webp"
+                  srcSet="/assets/address-registered-640.webp 640w, /assets/address-registered-1280.webp 1280w"
+                  sizes="(max-width: 1023px) 100vw, 58vw"
+                  alt="Courrier officiel scellé dans un bac de bureau en bois foncé représentant un siège social britannique"
+                  width={1280}
+                  height={730}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full min-h-[260px] w-full object-cover"
+                />
+              </div>
+              <div className="lg:col-span-5">
+                <MailScanAnimation locale="fr" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
+              {[
+                {
+                  icon: Building2,
+                  title: "Companies House",
+                  items: [
+                    "Code d’authentification de la société",
+                    "Rappels de dépôt et avis",
+                    "Lettres de radiation et de conformité",
+                  ],
+                },
+                {
+                  icon: Landmark,
+                  title: "HMRC",
+                  items: [
+                    "Référence Corporation Tax (UTR)",
+                    "Certificat d’immatriculation TVA",
+                    "Avis fiscaux et lettres de pénalité",
+                  ],
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Tribunaux & gouvernement",
+                  items: [
+                    "Documents et réclamations judiciaires",
+                    "ICO et régulateurs britanniques",
+                    "Courrier gouvernemental officiel",
+                  ],
+                },
+              ].map((group) => (
+                <Card key={group.title} variant="ivory">
+                  <CardHeader className="gap-gutter-sm">
+                    <BrandIcon icon={group.icon} framed size="sm" />
+                    <CardTitle className="text-title-md">
+                      {group.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="flex flex-col gap-2">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 font-body text-body-sm"
+                        >
+                          <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </div>
-        </section>
+        </Section>
 
-        {/* ── SECTION 9: FORMATION, RELATED SERVICES & INTERNAL BLOG LINKS ── */}
-        <section className="border-t border-border px-4 py-14 sm:px-6 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <div>
-              <p className="eyebrow">Gardez vos services cohérents</p>
-              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground">
-                Vous créez une société ou souscrivez une adresse séparément ?
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Les forfaits de création Prestige (£399) et Elite (£699) incluent l’adresse de siège
-                social et l’adresse de service du dirigeant pendant les 12 premiers mois, sous
-                réserve d’intégration et du périmètre de courrier convenu. Le forfait Starter (£199)
-                se concentre sur l’immatriculation — confirmez votre solution d’adresse avant le
-                dépôt.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href="/fr/services/uk-company-formation-for-non-residents"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
+        {/* 4. Ivory — Simple annual pricing */}
+        <Section id="pricing" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Tarification annuelle simple"
+              title="Un tarif annuel unique. Sans TVA. Sans frais cachés."
+            />
+            <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-3">
+              {[
+                {
+                  title: "Siège Social",
+                  price: "£59/an",
+                  badge: null as string | null,
+                  desc: "L’adresse légale dont toute société britannique a besoin.",
+                  features: [
+                    "124 City Road, London EC1V 2NX",
+                    "Courrier Companies House, HMRC & tribunaux numérisé",
+                    "Conforme aux règles 2024 d’« adresse appropriée »",
+                    "Dépôt AD01 gratuit en cas de transfert chez nous",
+                    "Originaux réexpédiés sur demande",
+                  ],
+                },
+                {
+                  title: "Siège Social + Dirigeant",
+                  price: `£${comboPrice}/an`,
+                  badge: "Recommandé",
+                  desc: `Inclut ${directors} adresse${directors > 1 ? "s" : ""} de service de dirigeant.`,
+                  features: [
+                    "Tout ce qui est inclus dans Siège Social",
+                    `Adresse de service du dirigeant (${directors} dirigeant${directors > 1 ? "s" : ""})`,
+                    "Courrier du dirigeant numérisé et envoyé par e-mail",
+                    "Protège les adresses personnelles du registre",
+                  ],
+                },
+                {
+                  title: "Pack Complet Londres",
+                  price: `£${bundlePrice}/an`,
+                  badge: "Économisez £25",
+                  desc: "Toutes les adresses dont votre société a besoin, courrier commercial inclus.",
+                  features: [
+                    "Siège social",
+                    `Adresse de service du dirigeant (${directors} dirigeant${directors > 1 ? "s" : ""})`,
+                    "Adresse commerciale virtuelle (factures & site web)",
+                    "Numérisation illimitée du courrier commercial",
+                    "Petits colis reçus & réexpédiés",
+                  ],
+                },
+              ].map((plan) => (
+                <Card
+                  key={plan.title}
+                  variant={plan.badge === "Recommandé" ? "selected" : "elevated"}
+                  className="flex h-full flex-col justify-between"
                 >
-                  <span>Comparer les forfaits de création</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href={WHATSAPP_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Demander quelle formule choisir</span>
-                </a>
+                  <div>
+                    <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
+                      {plan.badge && (
+                        <Badge variant="forest" className="w-fit">
+                          {plan.badge}
+                        </Badge>
+                      )}
+                      <CardTitle>{plan.title}</CardTitle>
+                      <span className="font-mono text-headline-md font-semibold tabular-nums text-primary">
+                        {plan.price}
+                      </span>
+                      <CardDescription>{plan.desc}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="flex flex-col gap-2.5">
+                        {plan.features.map((f) => (
+                          <li
+                            key={f}
+                            className="flex items-start gap-2 font-body text-body-sm"
+                          >
+                            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+                  <CardFooter>
+                    <Button
+                      asChild
+                      variant={
+                        plan.badge === "Recommandé" ? "default" : "outline"
+                      }
+                      size="lg"
+                      className="w-full"
+                    >
+                      <a
+                        href={buildWhatsAppUrl(
+                          `Bonjour l’équipe Seven Oak Prestige, je souhaite la formule ${plan.title} (${plan.price}).`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Commencer
+                        <ArrowRight strokeWidth={1.75} />
+                      </a>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 5. White — Compare three addresses */}
+        <Section surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <SectionHeader
+              eyebrow="Savoir quelle adresse choisir"
+              title="Siège social, adresse de dirigeant ou adresse commerciale ?"
+            />
+            <Card className="overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Adresse</TableHead>
+                    <TableHead>Objet</TableHead>
+                    <TableHead>Courrier traité</TableHead>
+                    <TableHead className="text-primary">Tarif</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-label text-label-md">
+                      Siège social
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      Adresse légale officielle (requise par la loi)
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      Companies House, HMRC & tribunaux
+                    </TableCell>
+                    <TableCell className="font-mono text-mono-sm text-primary">
+                      £59/an
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-label text-label-md">
+                      Adresse de service du dirigeant
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      Protège l’adresse personnelle du dirigeant
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      Courrier officiel du dirigeant
+                    </TableCell>
+                    <TableCell className="font-mono text-mono-sm text-primary">
+                      £35/an
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-label text-label-md">
+                      Adresse commerciale virtuelle
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      Adresse commerciale pour site web & factures
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      Courrier commercial illimité & petits colis
+                    </TableCell>
+                    <TableCell className="font-mono text-mono-sm text-primary">
+                      £150/an
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Card>
+          </div>
+        </Section>
+
+        {/* 6. Ivory — Location + Terms */}
+        <Section surface="ivory" divider>
+          <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-2">
+            <Card>
+              <CardHeader className="gap-gutter-xs">
+                <div className="flex items-center gap-gutter-sm">
+                  <BrandIcon icon={MapPin} framed size="sm" />
+                  <CardTitle>124 City Road, London EC1V 2NX</CardTitle>
+                </div>
+                <CardDescription>
+                  Fergusson House — à 1 minute de la station Old Street, là où
+                  Shoreditch rencontre la City de Londres.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-2 font-body text-body-sm">
+                <Text variant="body-sm" muted>
+                  Convient aux sociétés immatriculées en Angleterre et au Pays
+                  de Galles dont les dirigeants vivent partout dans le monde.
+                  Adresse de gestion de courrier uniquement (pas de bureau
+                  ouvert au public).
+                </Text>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="gap-gutter-xs">
+                <div className="flex items-center gap-gutter-sm">
+                  <BrandIcon icon={Mail} framed size="sm" />
+                  <CardTitle>Conditions claires. Sans surprise.</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="flex flex-col gap-2 font-body text-body-sm">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>
+                      Remboursement intégral si votre société ne réussit pas les
+                      vérifications de conformité.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>
+                      Valable 12 mois à compter de l’activation, et non du
+                      paiement.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>
+                      Aucun renouvellement automatique — renouvelez uniquement
+                      quand vous êtes prêt.
+                    </span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </Section>
+
+        {/* Client reviews (shared landing page carousel) */}
+        <ReviewsSection surface="white" divider />
+
+        {/* 7. White — Standard FAQ */}
+        <Section id="faq" surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <Heading as="h2" variant="headline-lg">
+                  Adresse de siège social : vos questions, nos réponses.
+                </Heading>
+                <Text variant="body-md" muted>
+                  Réponses claires sur la numérisation du courrier, les règles
+                  2024, les transferts AD01 et les renouvellements.
+                </Text>
               </div>
+              <Accordion type="single" collapsible defaultValue="faq-0">
+                {FAQS.map((faq, idx) => (
+                  <AccordionItem key={faq.q} value={`faq-${idx}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
-
-            <div className="border border-border bg-card/40 p-6 sm:p-7">
-              <h3 className="font-display text-xl font-semibold text-foreground">
-                Services associés et articles de blog
-              </h3>
-              <ul className="mt-5 space-y-3 text-sm">
-                <li>
-                  <Link
-                    href="/fr/services/virtual-business-address"
-                    className="inline-flex items-center gap-1.5 text-gold hover:underline"
-                  >
-                    <span>Adresse Commerciale Virtuelle UK (£150/an)</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/fr/services/director-service-address"
-                    className="inline-flex items-center gap-1.5 text-gold hover:underline"
-                  >
-                    <span>Adresse de Service du Dirigeant UK (£35/an)</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/fr/services/uk-company-formation-for-non-residents"
-                    className="inline-flex items-center gap-1.5 text-gold hover:underline"
-                  >
-                    <span>Création de Société UK pour Non-Résidents</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/fr/services/companies-house-identity-verification"
-                    className="inline-flex items-center gap-1.5 text-gold hover:underline"
-                  >
-                    <span>Vérification d’Identité Companies House</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li className="border-t border-border pt-3">
-                  <Link
-                    href="/blog/adresse-uk-ltd-france"
-                    className="inline-flex items-center gap-1.5 font-medium text-gold hover:underline"
-                  >
-                    <span>Blog : Adresse UK pour société anglaise depuis la France (Guide 2026)</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/blog/registered-office-vs-director-service-address-uk"
-                    className="inline-flex items-center gap-1.5 font-medium text-gold hover:underline"
-                  >
-                    <span>Blog : Registered Office vs Director Service Address UK (Guide 2026)</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/blog/uk-company-formation-without-uk-address"
-                    className="inline-flex items-center gap-1.5 font-medium text-gold hover:underline"
-                  >
-                    <span>Blog : Créer une UK Ltd sans adresse au Royaume-Uni (Guide 2026)</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-              </ul>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={WA_RO} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  Posez votre question
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
             </div>
           </div>
-        </section>
+        </Section>
 
-        {/* ── SECTION 10: ENQUIRY / ORDER CTA ── */}
-        <section
-          id="enquire"
-          className="section-dark scroll-mt-28 border-t border-border/30 px-4 py-14 sm:px-6 md:py-20"
-        >
-          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-            <div>
-              <p className="eyebrow">Confirmez l’adéquation avant de payer</p>
-              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground">
-                Mettez en place le bon siège social pour votre société
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Indiquez-nous si vous créez une nouvelle société britannique ou si vous mettez à
-                jour une société existante. Nous confirmerons l’adresse disponible, le courrier
-                couvert, les options de réexpédition et les vérifications requises avant toute
-                utilisation.
-              </p>
-            </div>
-            <div>
-              <ServiceOrderActionsFr />
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                N’envoyez pas de passeports ni de justificatifs de domicile par e-mail ou WhatsApp
-                avant que nous ayons confirmé la procédure sécurisée de vérification.
-              </p>
+        {/* 8. Forest Closing CTA */}
+        <Section surface="forest" divider className="py-16 md:py-24">
+          <div className="flex flex-col items-center gap-gutter-md text-center">
+            <span className="eyebrow">Commencer</span>
+            <Heading as="h2" variant="headline-lg" className="max-w-2xl">
+              L’adresse londonienne de votre société, prête dès aujourd’hui.
+            </Heading>
+            <Text variant="body-lg" muted className="max-w-xl">
+              £59 par an, sans TVA ajoutée. Courrier Companies House et HMRC
+              numérisé et envoyé par e-mail sous un jour ouvré.
+            </Text>
+            <div className="flex flex-wrap justify-center gap-gutter-sm pt-2">
+              <Button asChild size="lg">
+                <a href="#pricing">
+                  Obtenir mon siège social
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href={WA_RO} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  Écrire sur WhatsApp
+                </a>
+              </Button>
             </div>
           </div>
-        </section>
+        </Section>
       </main>
 
       <Footer />
     </div>
   );
 }
-

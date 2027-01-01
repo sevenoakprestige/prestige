@@ -1,7 +1,5 @@
 // English translation dictionary
 export type Locale = 'en' | 'fr';
-import { servicesEn } from './services/en';
-import { type ServicesTranslations } from './services/types';
 import { resourcesEn } from './resources/en';
 import { type ResourcesTranslation } from './resources/types';
 
@@ -390,7 +388,6 @@ export const en = {
       { title: "Non-Residents Package", body: "Complete company formation, address services and verification for international founders.", href: "/services/uk-company-formation-for-non-residents" }
     ],
   },
-  servicesPages: servicesEn,
   resourcesPages: resourcesEn,
   cta: {
     headline: 'Ready to Form Your UK Company?',
@@ -503,7 +500,6 @@ export type Translations = {
     eyebrow: string; headline: string;
     items: readonly { title: string; body: string; href: string }[];
   };
-  servicesPages: ServicesTranslations;
   resourcesPages: ResourcesTranslation;
   cta: { headline: string; body: string; cta1: string; cta2: string };
   langBanner: { message: string; switchTo: string; dismiss: string };

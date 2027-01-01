@@ -21,12 +21,16 @@ import Footer from "@/components/Footer";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import {
   BrandIcon,
+  BrandLogo,
   Heading,
   Section,
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { FilingStampAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import { PaymentLogos } from "@/components/home/PaymentLogos";
 import {
   buildWhatsAppUrl,
   CHECKOUT_WORKER_ENDPOINT,
@@ -432,13 +436,13 @@ export default function ConfirmationStatementClient() {
         />
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div className="space-y-6">
-            <Badge variant="gold">
+            <Badge variant="forest">
               Companies House confirmation statement (CS01)
             </Badge>
 
             <Heading as="h1" variant="display-md">
               Confirmation statement filing service.{" "}
-              <span className="text-gold">Filed for you. Just £100.</span>
+              <span className="text-primary">Filed for you. Just £100.</span>
             </Heading>
 
             <Text
@@ -463,7 +467,7 @@ export default function ConfirmationStatementClient() {
                 >
                   <CheckCircle2
                     className="mt-0.5 size-4 shrink-0 text-primary"
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <span>{benefit}</span>
@@ -487,7 +491,7 @@ export default function ConfirmationStatementClient() {
                     <Star
                       key={i}
                       className="size-3.5 fill-gold text-gold"
-                      strokeWidth={1.5}
+                      strokeWidth={1.75}
                     />
                   ))}
                 </span>
@@ -617,7 +621,7 @@ export default function ConfirmationStatementClient() {
                 )}
 
                 {dueState.kind === "active-due" && (
-                  <div className="rounded-lg border border-gold/60 bg-secondary/60 p-3.5">
+                  <div className="rounded-lg border border-primary/30 bg-secondary/60 p-3.5">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       {dueState.name}
                     </p>
@@ -706,7 +710,7 @@ export default function ConfirmationStatementClient() {
                 <Star
                   key={i}
                   className="size-4 fill-gold text-gold"
-                  strokeWidth={1.5}
+                  strokeWidth={1.75}
                 />
               ))}
             </span>
@@ -731,6 +735,8 @@ export default function ConfirmationStatementClient() {
           description="Both prices include the £50 Companies House fee. No VAT added, no hidden extras."
           className="mb-8"
         />
+
+        <FilingStampAnimation locale="en" variant="cs" className="mb-8" />
 
         {orderSuccess && (
           <Alert variant="forest" className="mb-6">
@@ -786,7 +792,7 @@ export default function ConfirmationStatementClient() {
           >
             <Badge
               variant="forest"
-              className="absolute -top-2.5 right-5 border border-gold/40"
+              className="absolute -top-2.5 right-5"
             >
               Due soon or overdue
             </Badge>
@@ -821,7 +827,7 @@ export default function ConfirmationStatementClient() {
           </CardHeader>
           <CardContent className="grid gap-6 md:grid-cols-2">
             <div className="flex items-start gap-3.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-sm font-semibold text-gold">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-sm font-semibold text-primary">
                 1
               </span>
               <div className="space-y-1">
@@ -837,7 +843,7 @@ export default function ConfirmationStatementClient() {
             </div>
 
             <div className="flex items-start gap-3.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-sm font-semibold text-gold">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-sm font-semibold text-primary">
                 2
               </span>
               <div className="space-y-1">
@@ -984,16 +990,7 @@ export default function ConfirmationStatementClient() {
           </Alert>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 font-medium text-foreground">
-            <Lock className="size-3.5 text-primary" strokeWidth={1.75} />
-            Secure checkout by Stripe
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 font-medium text-foreground">
-            <CreditCard className="size-3.5 text-primary" strokeWidth={1.75} />
-            Visa · Mastercard · Amex · Apple Pay · Google Pay
-          </span>
-        </div>
+        <PaymentLogos variant="light" locale="en" className="mt-5" />
 
         <p className="mt-4 text-center text-sm text-muted-foreground">
           After payment we email a short questionnaire. Nothing is filed until
@@ -1084,7 +1081,7 @@ export default function ConfirmationStatementClient() {
                   >
                     <Check
                       className="mt-0.5 size-4 shrink-0 text-primary"
-                      strokeWidth={2}
+                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -1130,7 +1127,7 @@ export default function ConfirmationStatementClient() {
           className="grid items-center gap-8 rounded-2xl bg-background p-8 text-foreground lg:grid-cols-2 lg:p-10"
         >
           <div className="space-y-4">
-            <Badge variant="gold">Complete annual compliance</Badge>
+            <Badge variant="forest">Complete annual compliance</Badge>
             <Heading as="h2" variant="headline-lg">
               Need your accounts done too?
             </Heading>
@@ -1149,7 +1146,7 @@ export default function ConfirmationStatementClient() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-gold/35 bg-foreground/5 p-6">
+          <div className="rounded-xl border border-primary/30/35 bg-foreground/5 p-6">
             <ul className="divide-y divide-foreground/15 text-sm">
               {CS_ACCOUNTING_ITEMS.map((item) => (
                 <li
@@ -1157,12 +1154,12 @@ export default function ConfirmationStatementClient() {
                   className="flex items-center justify-between gap-4 py-3 first:pt-0"
                 >
                   <span className="text-foreground/90">{item}</span>
-                  <Check className="size-4 shrink-0 text-primary" strokeWidth={2} />
+                  <Check className="size-4 shrink-0 text-primary" strokeWidth={1.75} />
                 </li>
               ))}
               <li className="flex items-center justify-between gap-4 pt-3 font-semibold">
-                <span className="text-gold">Essential plan</span>
-                <span className="font-mono text-base text-gold tabular-nums">
+                <span className="text-primary">Essential plan</span>
+                <span className="font-mono text-base text-primary tabular-nums">
                   from £699 a year
                 </span>
               </li>
@@ -1175,7 +1172,7 @@ export default function ConfirmationStatementClient() {
       <Section surface="white" className="py-10 md:py-12">
         <Card className="border-border border-l-4 border-l-gold bg-card">
           <CardContent className="flex flex-col items-start gap-6 p-6 md:flex-row md:items-center">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary text-gold">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <ShieldCheck className="size-7" strokeWidth={1.75} />
             </div>
             <div className="flex-1 space-y-1.5">
@@ -1201,76 +1198,7 @@ export default function ConfirmationStatementClient() {
       </Section>
 
       {/* 8. Reviews */}
-      <Section surface="ivory" id="reviews">
-        <SectionHeader
-          eyebrow="Client reviews · Verified on Google"
-          title="What clients think about Seven Oak Prestige."
-          className="mb-8"
-        />
-
-        <div className="mb-6 flex items-center gap-3.5">
-          <div className="flex size-11 items-center justify-center rounded-full border border-border bg-card shadow-sm">
-            <GoogleLogo className="size-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-primary">Excellent</span>
-              <span className="flex items-center gap-0.5" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="size-4 fill-gold text-gold"
-                    strokeWidth={1.5}
-                  />
-                ))}
-              </span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Verified client reviews on Google
-            </p>
-          </div>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {CS_REVIEWS.map((review) => (
-            <Card key={review.name} className="flex flex-col border-border bg-card">
-              <CardContent className="flex flex-1 flex-col gap-4 p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-0.5" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="size-3.5 fill-gold text-gold"
-                        strokeWidth={1.5}
-                      />
-                    ))}
-                  </span>
-                  <GoogleLogo className="size-4 shrink-0" />
-                </div>
-                <blockquote className="flex-1 text-sm leading-relaxed text-foreground">
-                  “{review.quote}”
-                </blockquote>
-                <div className="border-t border-border pt-3">
-                  <p className="font-semibold text-primary">{review.name}</p>
-                  <p className="text-xs text-muted-foreground">{review.role}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <p className="mt-6 text-sm">
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
-          >
-            Read every review on our Google Business Profile
-            <ArrowUpRight className="size-4" strokeWidth={1.75} />
-          </a>
-        </p>
-      </Section>
+      <ReviewsSection surface="ivory" divider />
 
       {/* 9. FAQ */}
       <Section id="faq" surface="white" divider>
@@ -1347,7 +1275,7 @@ export default function ConfirmationStatementClient() {
       {/* 11. Closing CTA */}
       <Section surface="forest">
         <div className="mx-auto flex max-w-2xl flex-col items-center space-y-6 text-center">
-          <BrandIcon icon={ShieldCheck} framed size="lg" />
+          <BrandLogo variant="gold-mark" size={48} wordmark="" />
           <Heading as="h2" variant="headline-lg">
             Get your confirmation statement filed, correctly and on time.
           </Heading>

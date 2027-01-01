@@ -29,6 +29,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { FilingStampAnimation } from "@/components/ds/TrustAnimations";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
 import {
   Accordion,
@@ -226,7 +227,7 @@ export default function IcoRegistrationClient() {
                       className="flex items-start gap-2.5 font-body text-body-sm text-ivory/90"
                     >
                       <Check
-                        strokeWidth={2}
+                        strokeWidth={1.75}
                         className="mt-0.5 size-4 shrink-0 text-white"
                       />
                       <span>{point}</span>
@@ -241,7 +242,7 @@ export default function IcoRegistrationClient() {
                       <ArrowRight strokeWidth={1.75} />
                     </a>
                   </Button>
-                  <Button asChild variant="gold-outline" size="lg">
+                  <Button asChild variant="outline" size="lg">
                     <a
                       href={ICO_WA_QUESTION}
                       target="_blank"
@@ -374,13 +375,7 @@ export default function IcoRegistrationClient() {
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant={
-                            row.tone === "yes"
-                              ? "default"
-                              : row.tone === "maybe"
-                                ? "secondary"
-                                : "outline"
-                          }
+                          variant={row.tone === "yes" ? "forest" : "ghost"}
                         >
                           {row.status}
                         </Badge>
@@ -447,6 +442,8 @@ export default function IcoRegistrationClient() {
               description="Order in a minute. We email your short questionnaire straight after payment."
             />
 
+            <FilingStampAnimation locale="en" variant="ico" />
+
             {orderSuccess && (
               <Alert variant="forest">
                 <ShieldCheck strokeWidth={1.75} />
@@ -482,7 +479,7 @@ export default function IcoRegistrationClient() {
                         className="flex items-start gap-2.5 font-body text-body-sm text-ivory/90"
                       >
                         <Check
-                          strokeWidth={2}
+                          strokeWidth={1.75}
                           className="mt-0.5 size-4 shrink-0 text-white"
                         />
                         <span>{item}</span>
@@ -681,7 +678,7 @@ export default function IcoRegistrationClient() {
                   <span className="font-mono text-label-sm uppercase tracking-wider text-muted-foreground">
                     ICO register of fee payers
                   </span>
-                  <Badge variant="secondary">Example</Badge>
+                  <Badge variant="ghost">Example</Badge>
                 </div>
 
                 <Heading
@@ -808,7 +805,7 @@ export default function IcoRegistrationClient() {
                       <TableCell>
                         <span className="inline-flex items-center gap-2 font-body text-body-sm text-foreground">
                           <Check
-                            strokeWidth={2}
+                            strokeWidth={1.75}
                             className="size-4 shrink-0 text-primary"
                           />
                           {row.ours}
@@ -818,12 +815,12 @@ export default function IcoRegistrationClient() {
                         <span className="inline-flex items-center gap-2 font-body text-body-sm text-muted-foreground">
                           {row.othersOk ? (
                             <Check
-                              strokeWidth={2}
+                              strokeWidth={1.75}
                               className="size-4 shrink-0 text-primary"
                             />
                           ) : (
                             <X
-                              strokeWidth={2}
+                              strokeWidth={1.75}
                               className="size-4 shrink-0 text-muted-foreground"
                             />
                           )}
@@ -967,7 +964,7 @@ export default function IcoRegistrationClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a
                   href={ICO_WA_QUESTION}
                   target="_blank"

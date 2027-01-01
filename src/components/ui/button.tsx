@@ -11,23 +11,16 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground hover:bg-primary-hover active:opacity-90",
-        outline:
-          "border border-primary bg-background text-primary hover:bg-primary-container hover:text-primary-container-foreground",
-        "gold-outline":
-          "border border-gold bg-transparent text-foreground hover:bg-white/10",
-        secondary:
-          "border border-border bg-secondary text-secondary-foreground hover:bg-muted",
+        outline: "btn-outline-surface",
         ghost:
-          "text-primary hover:bg-muted [[data-surface='forest']_&]:text-foreground",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "text-primary hover:bg-muted",
         link: "text-primary underline-offset-4 hover:underline !px-0 !py-0 min-h-0",
       },
       size: {
         default: "min-h-[42px] px-gutter-lg py-gutter-sm text-label-lg",
         sm: "min-h-[36px] px-gutter-md py-gutter-sm text-label-md",
         lg: "min-h-[48px] px-gutter-xl py-3 text-label-lg",
-        icon: "h-10 w-10 rounded-full border border-border bg-background p-0 text-foreground hover:border-gold hover:bg-secondary",
+        icon: "h-10 w-10 rounded-full border border-border bg-background p-0 text-foreground hover:border-primary hover:bg-secondary",
       },
     },
     defaultVariants: {

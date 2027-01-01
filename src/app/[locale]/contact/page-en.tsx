@@ -105,7 +105,7 @@ export default function Contact() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href="#message">Send a message</a>
               </Button>
             </div>

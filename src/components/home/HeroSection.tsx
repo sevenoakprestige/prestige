@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   Calculator,
   Check,
-  CheckCircle2,
   MessageCircle,
   Search,
   ShieldCheck,
@@ -33,6 +33,7 @@ import {
   type EntitySuffix,
   type PlanId,
 } from "./home-data";
+import { useTranslation } from "@/i18n/TranslationContext";
 
 export interface HeroSectionProps {
   companyName: string;
@@ -52,6 +53,8 @@ export function HeroSection({
   isFatfCountry,
   onSubmitNameSearch,
 }: HeroSectionProps) {
+  const { locale } = useTranslation();
+  const isFr = locale === "fr";
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmitNameSearch();
@@ -61,30 +64,31 @@ export function HeroSection({
     <Section
       id="home"
       surface="ivory"
-      className="border-b border-border pb-14 pt-10 md:pb-20 md:pt-16"
+      className="border-b border-border pb-10 pt-6 md:pb-20 md:pt-16"
     >
-      <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Ivory Editorial Hero */}
-        <div className="flex flex-col gap-gutter-lg lg:col-span-6">
-          <div className="flex flex-col gap-gutter-sm">
+        <div className="flex flex-col gap-4 md:gap-gutter-lg lg:col-span-6">
+          <div className="flex flex-col gap-2 md:gap-gutter-sm">
             <Heading as="h1" variant="display-lg" className="max-w-[18ch]">
-              Build your UK business from{" "}
+              {isFr ? "Créez votre société UK depuis " : "Build your UK business from "}
               <span className="relative inline-block whitespace-nowrap">
-                anywhere
+                {isFr ? "partout" : "anywhere"}
                 <HeroLottie className="absolute left-full top-1/2 -ml-[0.05em] -translate-y-1/2" />
               </span>
             </Heading>
             <Text variant="body-lg" muted className="max-w-prose">
-              Register your UK limited company or LLP from{" "}
+              {isFr ? "Immatriculez votre UK Ltd ou LLP dès " : "Register your UK Ltd or LLP from "}
               <strong className="font-mono font-medium tabular-nums text-primary">
-                £199
+                {isFr ? "199 £" : "£199"}
               </strong>
-              , including the{" "}
+              ,{" "}
               <span className="font-mono tabular-nums text-foreground">
-                £100
+                {isFr ? "100 £" : "£100"}
               </span>{" "}
-              Companies House fee. One London team supports your business
-              banking, accounting and ongoing compliance.
+              {isFr
+                ? "de frais inclus. Banque, comptabilité et conformité gérées à Londres."
+                : "fee included. Banking, accounting & compliance handled in London."}
             </Text>
           </div>
 
@@ -92,12 +96,12 @@ export function HeroSection({
           <form
             onSubmit={handleFormSubmit}
             role="search"
-            aria-label="Check your proposed UK company name"
+            aria-label={isFr ? "Vérifier le nom de votre future société UK" : "Check your proposed UK company name"}
             className="flex flex-col gap-gutter-sm sm:flex-row sm:items-center"
           >
             <div className="flex flex-1 items-center rounded border border-input bg-card transition-colors duration-state-change ease-state-change focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/15">
               <label htmlFor="hero-company-name" className="sr-only">
-                Your proposed company name
+                {isFr ? "Nom de société envisagé" : "Your proposed company name"}
               </label>
               <Input
                 id="hero-company-name"
@@ -106,7 +110,7 @@ export function HeroSection({
                 maxLength={65}
                 value={companyName}
                 onChange={(e) => onCompanyNameChange(e.target.value)}
-                placeholder="Enter your company name"
+                placeholder={isFr ? "Entrez le nom de votre société" : "Enter your company name"}
                 leadingIcon={<Search strokeWidth={1.75} />}
                 className="border-0 bg-transparent focus:border-0 focus:ring-0"
               />
@@ -119,7 +123,7 @@ export function HeroSection({
                   }
                 >
                   <SelectTrigger
-                    aria-label="Company entity type"
+                    aria-label={isFr ? "Type de société" : "Company entity type"}
                     className="border-0 bg-transparent font-mono text-mono-sm font-medium text-primary focus:border-0 focus:ring-0"
                   >
                     <SelectValue />
@@ -133,7 +137,7 @@ export function HeroSection({
               </div>
             </div>
             <Button type="submit" size="default" className="shrink-0">
-              <span>Get Started</span>
+              <span>{isFr ? "Commencer" : "Get Started"}</span>
               <ArrowRight strokeWidth={1.75} />
             </Button>
           </form>
@@ -150,13 +154,15 @@ export function HeroSection({
             <Button variant="outline" asChild>
               <a
                 href={buildWhatsAppUrl(
-                  "Hello Seven Oak Prestige team, I'd like advice on UK company formation. Ref: SOP-HOME-V38"
+                  isFr
+                    ? "Bonjour l’équipe Seven Oak Prestige, je souhaite des conseils pour créer ma société UK. Réf : SOP-HOME-V38"
+                    : "Hello Seven Oak Prestige team, I'd like advice on UK company formation. Ref: SOP-HOME-V38"
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <MessageCircle strokeWidth={1.75} />
-                <span>Message us</span>
+                <span>{isFr ? "Écrivez-nous" : "Message us"}</span>
               </a>
             </Button>
           </div>
@@ -165,94 +171,66 @@ export function HeroSection({
           <div className="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
             <div className="flex flex-wrap items-center gap-x-gutter-md gap-y-1.5 font-body text-body-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <Check strokeWidth={2} className="size-4 text-primary" />
-                <span>No UK travel required</span>
+                <Check strokeWidth={1.75} className="size-4 text-primary" />
+                <span>{isFr ? "Aucun déplacement au UK" : "No UK travel required"}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check strokeWidth={2} className="size-4 text-primary" />
-                <span>Human adviser review</span>
+                <Check strokeWidth={1.75} className="size-4 text-primary" />
+                <span>{isFr ? "Revue par un conseiller" : "Human adviser review"}</span>
               </span>
               <a
                 href="#guarantee"
                 className="inline-flex items-center gap-1.5 font-label text-primary underline-offset-4 hover:underline"
               >
-                <ShieldCheck strokeWidth={1.75} className="size-4 text-gold" />
-                <span>Money-back guarantee</span>
+                <ShieldCheck strokeWidth={1.75} className="size-4 text-primary" />
+                <span>{isFr ? "Garantie satisfait ou remboursé" : "Money-back guarantee"}</span>
               </a>
+              <span aria-hidden="true" className="text-border">
+                ·
+              </span>
+              <Link
+                href={isFr ? "/fr/refund" : "/refund"}
+                className="font-label text-muted-foreground underline underline-offset-4 transition-colors duration-state-change hover:text-primary"
+              >
+                {isFr ? "Conditions de remboursement" : "Refund terms apply"}
+              </Link>
             </div>
 
             <a
               href="#accounting"
               className="inline-flex items-center gap-1.5 self-start font-label text-label-md text-primary transition-colors duration-state-change hover:text-primary-hover"
             >
-              <Calculator strokeWidth={1.75} className="size-4 text-gold" />
+              <Calculator strokeWidth={1.75} className="size-4 text-primary" />
               <span>
-                Already have a UK company? Accounting from{" "}
-                <span className="font-mono tabular-nums">£699/yr</span>
+                {isFr ? "Vous avez déjà une société UK ? Comptabilité dès " : "Already have a UK company? Accounting from "}
+                <span className="font-mono tabular-nums">{isFr ? "699 £/an" : "£699/yr"}</span>
               </span>
               <ArrowRight strokeWidth={1.75} className="size-4" />
             </a>
           </div>
         </div>
 
-        {/* Right Column: Reference-style Overlapping Status Cards + Centered Google Review Below */}
+        {/* Right Column: V10 Founder Portrait + Registration Card + Google Reviews Badge */}
         <aside
-          aria-label="International founders collaborating in London with verification highlights"
-          className="flex flex-col items-center gap-gutter-lg lg:col-span-6"
+          aria-label="Founder portrait with UK company registration confirmation"
+          className="flex flex-col items-center gap-gutter-md lg:col-span-6"
         >
-          {/* Image Frame with Overlapping Edge Cards (Pushed Outside for Clear Faces) */}
-          <div className="relative w-full sm:px-8 sm:py-8">
-            <div className="relative overflow-hidden rounded-xl border border-border bg-card">
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src="/assets/advisory-team-1200.webp"
-                  alt="International founders and London corporate advisers reviewing UK company formation documents with St. Paul's Cathedral in the background"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
-
-            {/* Top-Right Overlapping Signatories Card */}
-            <Card
-              variant="elevated"
-              className="mt-gutter-sm bg-card shadow-md sm:absolute sm:-right-8 sm:-top-10 sm:mt-0 sm:w-[196px]"
-            >
-              <CardContent className="flex flex-col gap-2 p-3">
-                <div>
-                  <p className="font-title text-label-sm font-semibold text-foreground">
-                    Oliver Bennett
-                  </p>
-                  <p className="font-body text-[11px] leading-tight text-muted-foreground">
-                    Director + Shareholder
-                  </p>
-                  <p className="mt-0.5 inline-flex items-center gap-1 font-label text-[11px] text-primary">
-                    <CheckCircle2 strokeWidth={2} className="size-3" />
-                    <span>Signed</span>
-                  </p>
-                </div>
-                <Separator />
-                <div>
-                  <p className="font-title text-label-sm font-semibold text-foreground">
-                    Hannah Turner
-                  </p>
-                  <p className="font-body text-[11px] leading-tight text-muted-foreground">
-                    Director
-                  </p>
-                  <p className="mt-0.5 inline-flex items-center gap-1 font-label text-[11px] text-primary">
-                    <CheckCircle2 strokeWidth={2} className="size-3" />
-                    <span>Signed</span>
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+          {/* Transparent Cutout Portrait with Bottom-Left Registration Card */}
+          <div className="relative flex w-full max-w-[460px] flex-col items-center">
+            <Image
+              src="/assets/hero-founder-v10.webp"
+              alt="Founder in a navy blazer smiling after registering a UK company with Seven Oak Prestige"
+              width={747}
+              height={941}
+              priority
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 420px, 440px"
+              className="mx-auto h-auto w-full max-w-[340px] object-contain object-bottom sm:max-w-[400px] lg:max-w-[420px]"
+            />
 
             {/* Bottom-Left Overlapping Registration Card (Circle Logo) */}
             <Card
               variant="elevated"
-              className="mt-gutter-sm bg-card shadow-md sm:absolute sm:-bottom-6 sm:-left-8 sm:mt-0 sm:max-w-[272px]"
+              className="absolute bottom-3 left-2 max-w-[252px] bg-card shadow-md sm:bottom-6 sm:left-0 sm:max-w-[272px] lg:-left-6"
             >
               <CardContent className="flex items-center gap-gutter-sm p-3">
                 <BrandLogo variant="circle" size={40} wordmark="" />
@@ -261,20 +239,22 @@ export function HeroSection({
                     Seven Oak Prestige
                   </p>
                   <p className="mt-0.5 font-title text-label-sm font-semibold leading-snug text-primary">
-                    Your company has been successfully registered
+                    {isFr
+                      ? "Votre société a été immatriculée avec succès"
+                      : "Your company has been successfully registered"}
                   </p>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* Large Google Reviews Badge Aligned Right Under the Image */}
-          <div className="flex w-full justify-center pt-2 sm:justify-end sm:pr-8">
+          {/* Large Google Reviews Badge Aligned Below the Portrait */}
+          <div className="flex w-full justify-center pt-1">
             <a
               href="https://maps.app.goo.gl/fd2BkWa9PDvqbbW26"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Rated 5.0 on Google, read client reviews"
+              aria-label={isFr ? "Noté 5,0 sur Google, lire les avis clients" : "Rated 5.0 on Google, read client reviews"}
               className="inline-flex min-h-[54px] items-center gap-3.5 rounded-lg border border-border bg-background px-6 py-3 font-body text-body-md text-foreground transition-colors duration-state-change hover:border-primary/50"
             >
               <GoogleLogo className="size-6 shrink-0" />
@@ -290,9 +270,9 @@ export function HeroSection({
               </span>
               <Separator orientation="vertical" className="h-6" />
               <span className="font-label text-label-lg text-muted-foreground">
-                Google reviews
+                {isFr ? "Avis Google" : "Google reviews"}
               </span>
-              <ArrowUpRight strokeWidth={1.75} className="size-5 text-gold" />
+              <ArrowUpRight strokeWidth={1.75} className="size-5 text-primary" />
             </a>
           </div>
         </aside>

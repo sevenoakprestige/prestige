@@ -7,18 +7,43 @@ import {
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
-  Building2,
   Check,
   Code2,
   Cpu,
-  FileCheck2,
   Globe2,
-  Plus,
+  MessageCircle,
   ShoppingBag,
   Star,
   Users,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import CompanyChecker from "@/components/CompanyChecker";
+import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
+import {
+  NON_RESIDENT_GUIDES,
+  RelatedGuidesSection,
+} from "@/components/home/RelatedGuidesSection";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import { Heading as DsHeading, Section as DsSection, Text as DsText } from "@/components/ds";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 const PAGE_URL =
   "https://www.sevenoakprestige.com/fr/services/uk-company-formation-for-non-residents";
@@ -173,16 +198,25 @@ const ADDRESSES = [
     title: "Siège social UK (Registered Office)",
     href: "/fr/services/registered-office-service",
     body: "L’adresse officielle de correspondance de la société, affichée sur le registre public de Companies House.",
+    img: "/assets/address-registered-1280.webp",
+    imgSm: "/assets/address-registered-640.webp",
+    alt: "Courrier officiel scellé dans un bac de bureau en bois foncé représentant un siège social britannique",
   },
   {
     title: "Adresse de service du dirigeant",
     href: "/fr/services/director-service-address",
     body: "Une adresse publique de correspondance pour les dirigeants, distincte de leur adresse résidentielle personnelle.",
+    img: "/assets/address-director-1280.webp",
+    imgSm: "/assets/address-director-640.webp",
+    alt: "Dirigeant de société à son domicile avec ses clés et une enveloppe, gardant son adresse personnelle confidentielle",
   },
   {
     title: "Adresse commerciale virtuelle",
     href: "/fr/services/virtual-business-address",
     body: "Une adresse dédiée au courrier commercial éligible et à la correspondance d’affaires selon les conditions du service.",
+    img: "/assets/address-virtual-1280.webp",
+    imgSm: "/assets/address-virtual-640.webp",
+    alt: "Professionnelle ouvrant du courrier commercial à un bureau lumineux avec vue sur Londres",
   },
 ] as const;
 
@@ -313,17 +347,17 @@ function CompactReviewsSection() {
   };
 
   return (
-    <div aria-label="Avis Google de nos clients" className="min-w-0">
+    <div aria-label="Avis Google clients" className="min-w-0">
       <a
         href={GOOGLE_REVIEWS_URL}
         target="_blank"
         rel="noreferrer"
-        className="mb-4 inline-flex min-h-11 flex-wrap items-center gap-2 text-sm font-semibold text-foreground hover:text-gold transition-colors"
+        className="mb-4 inline-flex min-h-11 flex-wrap items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
       >
         <GoogleMark />
-        <span className="flex gap-0.5 text-gold" aria-label={`${OVERALL_RATING} sur 5`}>
+        <span className="flex gap-0.5 text-primary" aria-label={`${OVERALL_RATING} sur 5`}>
           {Array.from({ length: 5 }, (_, i) => (
-            <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            <Star key={i} className="size-3.5 fill-current" aria-hidden="true" />
           ))}
         </span>
         <span>{OVERALL_RATING}/5 sur Google</span>
@@ -350,7 +384,7 @@ function CompactReviewsSection() {
                 />
               ) : (
                 <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card text-xs font-semibold text-gold border border-gold/40"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card text-xs font-semibold text-primary border border-border"
                   aria-hidden="true"
                 >
                   {review.name.slice(0, 1)}
@@ -362,19 +396,19 @@ function CompactReviewsSection() {
                   href={GOOGLE_REVIEWS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs text-muted-foreground underline underline-offset-2 hover:text-gold"
+                  className="text-xs text-muted-foreground underline underline-offset-2 hover:text-primary"
                 >
                   Avis Google
                 </a>
               </div>
             </div>
-            <span className="mt-4 flex gap-0.5 text-gold" aria-label={`${review.rating} sur 5`}>
+            <span className="mt-4 flex gap-0.5 text-primary" aria-label={`${review.rating} sur 5`}>
               {Array.from({ length: review.rating }, (_, i) => (
-                <Star key={i} className="h-3 w-3 fill-current" aria-hidden="true" />
+                <Star key={i} className="size-3 fill-current" aria-hidden="true" />
               ))}
             </span>
-            <blockquote lang="en" className="mt-3 flex-1 text-sm leading-relaxed text-foreground/90">
-              “{review.text}”
+            <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-foreground/90">
+              « {review.text} »
             </blockquote>
           </li>
         ))}
@@ -385,7 +419,7 @@ function CompactReviewsSection() {
           href={GOOGLE_REVIEWS_URL}
           target="_blank"
           rel="noreferrer"
-          className="text-xs text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
+          className="text-xs text-foreground underline decoration-primary/50 underline-offset-4 hover:text-primary"
         >
           Voir les avis sur Google
         </a>
@@ -396,9 +430,9 @@ function CompactReviewsSection() {
             aria-label="Avis précédents"
             disabled={!canPrev}
             onClick={() => scrollByDir(-1)}
-            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="size-4" />
           </button>
           <span className="min-w-8 text-center text-xs text-muted-foreground" aria-live="polite">
             {selected + 1}/{totalSnaps}
@@ -409,9 +443,9 @@ function CompactReviewsSection() {
             aria-label="Avis suivants"
             disabled={!canNext}
             onClick={() => scrollByDir(1)}
-            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="size-4" />
           </button>
         </div>
       </div>
@@ -434,14 +468,13 @@ function OfficialNameSearch() {
         Nom de votre future société
       </label>
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <input
+        <Input
           id="official-company-name"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={120}
           placeholder="Nom de votre future société"
           autoComplete="organization"
-          className="min-h-12 w-full border border-border bg-background px-4 text-sm text-foreground outline-none focus:border-gold"
         />
         <a
           href={href}
@@ -450,12 +483,12 @@ function OfficialNameSearch() {
           className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
         >
           <span>Rechercher sur Companies House</span>
-          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
         </a>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Ouvre le registre officiel dans un nouvel onglet. Les résultats de recherche ne réservent pas
-        un nom et ne confirment pas son approbation ; la décision finale appartient au Registrar.
+        Ouvre le registre officiel dans un nouvel onglet. Les résultats de recherche ne réservent
+        pas un nom et ne confirment pas son approbation ; la décision finale appartient au Registrar.
       </p>
     </div>
   );
@@ -545,48 +578,59 @@ export default function NonResidentsFormationPageFr() {
       />
 
       <main id="main-content">
-        {/* ── HERO SECTION ── */}
-        <section className="section-dark relative isolate overflow-hidden border-b border-border px-5 pt-32 pb-12 sm:px-6 sm:pt-36 sm:pb-16 lg:pt-40">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
-            <div className="min-w-0 max-w-[42rem]">
-              <p className="eyebrow">Pour les fondateurs internationaux</p>
-              <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.12] text-foreground sm:text-5xl lg:text-[3.25rem]">
+        {/* ── HERO SECTION (Forest Green anchor band) ── */}
+        <DsSection surface="forest" className="py-12 md:py-16">
+          <PageBreadcrumb
+            surface="forest"
+            includeSchema={false}
+            className="mb-gutter-lg"
+            items={[
+              { label: "Accueil", href: "/fr" },
+              { label: "Services", href: "/fr#services" },
+              { label: "Création de société UK pour non-résidents" },
+            ]}
+          />
+          <div className="grid items-center gap-gutter-xl lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <div className="flex min-w-0 flex-col gap-gutter-md">
+              <span className="eyebrow">Pour les fondateurs internationaux</span>
+              <DsHeading as="h1" variant="display-md">
                 Création de Société UK pour Non-Résidents
-              </h1>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/90">
-                Constituez votre société Limited (Ltd) au Royaume-Uni depuis l’étranger, avec des
-                options d’adresses britanniques et un accompagnement humain tout au long de votre
-                onboarding.
-              </p>
-              <p className="mt-6 text-sm font-semibold text-foreground">
-                Création de société UK{" "}
-                <span className="font-display text-2xl text-gold">dès 199 £</span>
-                <span className="mt-1 block text-xs font-normal text-muted-foreground">
+              </DsHeading>
+              <DsText variant="body-lg" muted prose>
+                Constituez votre société Limited (Ltd) au Royaume-Uni depuis
+                l’étranger, avec des options d’adresses britanniques et un
+                accompagnement humain tout au long de votre onboarding.
+              </DsText>
+              <div className="flex flex-col gap-1 pt-1">
+                <p className="font-label text-label-lg text-foreground">
+                  Création de société UK{" "}
+                  <span className="font-mono text-headline-sm font-semibold tabular-nums text-foreground">
+                    dès £199
+                  </span>
+                </p>
+                <DsText as="p" variant="body-sm" muted>
                   Frais d’immatriculation Companies House inclus
-                </span>
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#pricing"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
-                >
-                  <span>Comparer les Forfaits</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
-                >
-                  <span>Parler à un Conseiller</span>
-                </a>
+                </DsText>
               </div>
-              <p className="mt-5 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                Les services d’adresse varient selon le forfait choisi. Toutes les immatriculations
-                sont soumises aux contrôles d’identité et KYC, à un dossier complet et à
-                l’approbation de Companies House.
-              </p>
+              <div className="flex flex-wrap gap-gutter-sm pt-2">
+                <Button asChild size="lg">
+                  <a href="#pricing">
+                    <span>Comparer les Forfaits</span>
+                    <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+                    <span>Parler à un Conseiller</span>
+                  </a>
+                </Button>
+              </div>
+              <DsText variant="body-sm" muted prose>
+                Les services d’adresse varient selon le forfait choisi. Toutes
+                les immatriculations sont soumises aux contrôles d’identité et
+                KYC, à un dossier complet et à l’approbation de Companies House.
+              </DsText>
             </div>
 
             <picture className="block min-w-0">
@@ -604,112 +648,174 @@ export default function NonResidentsFormationPageFr() {
                 fetchPriority="high"
                 decoding="async"
                 alt="Tower Bridge sur la Tamise avec la skyline de la City de Londres et la Tour de Londres en fin d'après-midi"
-                className="aspect-[4/3] w-full border border-border object-cover object-[35%_50%]"
+                className="aspect-[4/3] w-full rounded-lg border border-border object-cover object-[35%_50%]"
               />
             </picture>
           </div>
-        </section>
+        </DsSection>
 
-        {/* ── TRUST STRIP ── */}
-        <div className="section-parchment border-b border-border px-5 py-4 sm:px-6">
-          <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-foreground">
-            <li className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-gold" aria-hidden="true" />
+        {/* ── KEY FACTS STRIP (matching Identity Verification page) ── */}
+        <DsSection surface="ivory" divider className="py-8 md:py-10">
+          <div className="grid grid-cols-2 gap-gutter-lg lg:grid-cols-4">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-title-lg font-bold tabular-nums text-primary sm:text-[26px]">
+                £199
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                dès, frais Companies House inclus
+              </span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title text-title-lg text-primary sm:text-[24px]">
+                N° 16903092
+              </span>
               <a
                 href="https://find-and-update.company-information.service.gov.uk/company/16903092"
                 target="_blank"
                 rel="noreferrer"
-                className="underline decoration-border underline-offset-4 hover:text-gold transition-colors"
+                className="font-body text-body-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
               >
-                Société enregistrée au Royaume-Uni · 16903092
+                Société enregistrée au Royaume-Uni
               </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Accompagnement des Fondateurs Internationaux</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <FileCheck2 className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Forfaits de Création Transparents</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* ── REVIEWS ── */}
-        <Section id="reviews" className="!py-8 sm:!py-10">
-          <Heading label="Expérience client">Ce Que Disent Nos Clients</Heading>
-          <CompactReviewsSection />
-        </Section>
-
-        {/* ── PRICING PACKAGES ── */}
-        <Section id="pricing">
-          <Heading
-            label="Forfaits de création"
-            intro="Tarifs uniques de constitution. Choisissez uniquement les adresses et l’accompagnement dont vous avez besoin."
-          >
-            Choisissez Votre Forfait de Création.
-          </Heading>
-
-          <div className="grid items-stretch gap-4 lg:grid-cols-3">
-            {NONRESIDENT_PACKAGES.map((pkg) => (
-              <article
-                key={pkg.name}
-                className={`flex min-w-0 flex-col border border-border p-6 ${
-                  pkg.featured ? "section-dark" : "section-parchment"
-                }`}
-              >
-                <p className="min-h-5 text-xs font-semibold text-gold">{pkg.tag}</p>
-                <h3 className="mt-3 font-display text-2xl font-bold text-foreground">{pkg.name}</h3>
-                <p className="mt-3 font-display text-4xl font-bold text-foreground">£{pkg.price}</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Paiement unique · Frais Companies House inclus
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{pkg.intro}</p>
-
-                <ul className="mb-6 mt-5 flex-1 space-y-3 border-t border-border pt-5">
-                  {pkg.features.map((feature) => (
-                    <li key={feature} className="flex gap-2 text-sm leading-relaxed">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span>{feature}</span>
-                    </li>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="font-title text-title-lg text-primary sm:text-[24px]">
+                Monde entier
+              </span>
+              <span className="font-body text-body-sm text-muted-foreground">
+                fondateurs internationaux accompagnés
+              </span>
+            </div>
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-1"
+            >
+              <span className="inline-flex items-center gap-2">
+                <GoogleLogo className="size-5" />
+                <span className="inline-flex items-center gap-0.5 text-primary">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      strokeWidth={1.75}
+                      className="size-4 fill-gold text-gold"
+                    />
                   ))}
-                </ul>
-
-                <a
-                  href={pkg.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${
-                    pkg.featured ? "inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" : "inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10"
-                  } inline-flex w-full items-center justify-center gap-2`}
-                >
-                  <span>{pkg.cta}</span>
-                  {pkg.featured && <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                </a>
-
-                <a
-                  href={`https://wa.me/447447488755?text=${encodeURIComponent(
-                    `Bonjour Seven Oak Prestige, j'ai une question concernant le forfait ${pkg.name} (£${pkg.price}).`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center justify-center text-xs text-muted-foreground underline underline-offset-4 hover:text-gold transition-colors"
-                >
-                  Poser une question sur {pkg.name.split(" ")[0]}
-                </a>
-              </article>
-            ))}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 font-body text-body-sm text-primary underline-offset-4 group-hover:underline">
+                <span>Excellent sur Google</span>
+                <ArrowUpRight strokeWidth={1.75} className="size-4 text-primary" />
+              </span>
+            </a>
           </div>
+        </DsSection>
 
-          <div className="mt-6 grid gap-5 border-y border-border py-5 lg:grid-cols-2">
+        {/* ── REVIEWS (shared landing page carousel) ── */}
+        <ReviewsSection surface="white" divider />
+
+        {/* ── PRICING PACKAGES (Seven Oak 2027 Design System) ── */}
+        <DsSection id="pricing" surface="ivory" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="flex max-w-prose flex-col gap-gutter-sm">
+              <span className="eyebrow">Forfaits de création</span>
+              <DsHeading as="h2" variant="headline-lg">
+                Choisissez Votre Forfait de Création.
+              </DsHeading>
+              <p className="font-body text-body-md text-muted-foreground">
+                Tarifs uniques de constitution. Choisissez uniquement les
+                adresses et l’accompagnement dont vous avez besoin.
+              </p>
+            </div>
+
+            <div className="grid items-stretch gap-gutter-lg lg:grid-cols-3">
+              {NONRESIDENT_PACKAGES.map((pkg) => (
+                <Card
+                  key={pkg.name}
+                  variant={pkg.featured ? "selected" : "elevated"}
+                  className="flex h-full flex-col justify-between"
+                >
+                  <div>
+                    <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
+                      {pkg.tag ? (
+                        <Badge variant="forest" className="w-fit">
+                          {pkg.tag}
+                        </Badge>
+                      ) : (
+                        <div className="h-6" aria-hidden="true" />
+                      )}
+                      <CardTitle>{pkg.name}</CardTitle>
+                      <p className="font-mono text-headline-md font-semibold tabular-nums text-primary">
+                        £{pkg.price}
+                      </p>
+                      <CardDescription>
+                        Paiement unique · Frais Companies House inclus
+                      </CardDescription>
+                      <p className="pt-2 font-body text-body-sm text-muted-foreground">
+                        {pkg.intro}
+                      </p>
+                    </CardHeader>
+
+                    <CardContent>
+                      <ul className="flex flex-col gap-3">
+                        {pkg.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
+                          >
+                            <Check
+                              strokeWidth={1.75}
+                              className="mt-0.5 size-4 shrink-0 text-primary"
+                              aria-hidden="true"
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+
+                  <CardFooter className="flex-col items-stretch gap-gutter-sm">
+                    <Button
+                      asChild
+                      variant={pkg.featured ? "default" : "outline"}
+                      className="w-full"
+                    >
+                      <a
+                        href={pkg.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{pkg.cta}</span>
+                        <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                      </a>
+                    </Button>
+                    <Button asChild variant="ghost" size="sm" className="w-full">
+                      <a
+                        href={`https://wa.me/447447488755?text=${encodeURIComponent(
+                          `Bonjour Seven Oak Prestige, j’ai une question concernant le forfait ${pkg.name} (£${pkg.price}).`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Poser une question sur {pkg.name.split(" ")[0]}
+                      </a>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+
+            <Separator />
+
+            <div className="grid gap-gutter-lg lg:grid-cols-2">
             <div>
-              <h3 className="font-sans text-sm font-semibold text-foreground">
-                Périmètre des forfaits
-              </h3>
+              <h3 className="font-sans text-sm font-semibold text-foreground">Périmètre des forfaits</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Les services de courrier suivent le périmètre convenu. L’assistance administrative à
-                la vérification d’identité du forfait Elite inclut un dirigeant ; les dirigeants ou
-                personnes concernées supplémentaires font l’objet d’une prestation distincte.
+                Les services de courrier suivent le périmètre convenu. L’assistance administrative
+                à la vérification d’identité du forfait Elite inclut un dirigeant ; les dirigeants
+                ou personnes concernées supplémentaires font l’objet d’une prestation distincte.
                 L’accompagnement à la préparation bancaire Elite est inclus dans le périmètre
                 indiqué ; tout accompagnement bancaire complémentaire est défini séparément. Les
                 services optionnels et récurrents sont facturés séparément.
@@ -717,14 +823,14 @@ export default function NonResidentsFormationPageFr() {
               <p className="mt-3 text-xs">
                 <Link
                   href="/fr/terms"
-                  className="underline underline-offset-4 hover:text-gold transition-colors"
+                  className="underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   Conditions Générales
                 </Link>
                 <span className="mx-3 text-muted-foreground">·</span>
                 <Link
                   href="/fr/refund"
-                  className="underline underline-offset-4 hover:text-gold transition-colors"
+                  className="underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   Politique de Remboursement et d’Annulation
                 </Link>
@@ -736,9 +842,9 @@ export default function NonResidentsFormationPageFr() {
               </h3>
               <dl className="mt-2 space-y-2 text-xs text-muted-foreground">
                 {[
-                  ["Siège social (Registered Office)", "59 £ / an"],
-                  ["Adresse de service du dirigeant", "35 £ / an"],
-                  ["Adresse commerciale virtuelle", "150 £ / an"],
+                  ["Siège social (Registered Office)", "£59 / an"],
+                  ["Adresse de service du dirigeant", "£35 / an"],
+                  ["Adresse commerciale virtuelle", "£150 / an"],
                 ].map(([name, price]) => (
                   <div key={name} className="flex justify-between gap-3">
                     <dt>{name}</dt>
@@ -748,32 +854,20 @@ export default function NonResidentsFormationPageFr() {
               </dl>
             </div>
           </div>
-        </Section>
-
-        {/* ── COMPANY NAME CHECK ── */}
-        <Section id="name-check" className="section-parchment">
-          <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div>
-              <p className="eyebrow">Avant de commencer</p>
-              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground">
-                Rechercher Votre Nom de Société
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Vérifiez le registre officiel avant de choisir le nom de votre société.
-              </p>
-            </div>
-            <div className="min-w-0">
-              <OfficialNameSearch />
-            </div>
           </div>
-        </Section>
+        </DsSection>
+
+        {/* ── COMPANY NAME CHECK (built-in live Companies House checker) ── */}
+        <DsSection id="name-check" surface="white" divider>
+          <CompanyChecker />
+        </DsSection>
 
         {/* ── ELIGIBILITY & REQUIREMENTS ── */}
-        <Section id="eligibility" className="section-parchment">
+        <Section id="eligibility" className="bg-secondary">
           <Heading label="Éligibilité et prérequis">
             Créez Depuis l’Étranger. Sachez Ce Qu’il Vous Faut.
           </Heading>
-          <p className="mb-6 max-w-3xl border-l-2 border-gold pl-4 text-base leading-relaxed text-foreground">
+          <p className="mb-6 max-w-3xl border-l-2 border-primary pl-4 text-base leading-relaxed text-foreground">
             Oui — les non-résidents éligibles peuvent généralement détenir et diriger une société
             britannique sans dirigeant résident au Royaume-Uni ni déplacement sur place.
           </p>
@@ -781,7 +875,7 @@ export default function NonResidentsFormationPageFr() {
             {REQUIREMENTS.map(([title, body]) => (
               <div key={title} className="border-t border-border py-4">
                 <dt className="flex gap-2 text-sm font-semibold text-foreground">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{title}</span>
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</dd>
@@ -799,7 +893,7 @@ export default function NonResidentsFormationPageFr() {
                   key={title}
                   className="flex min-w-0 items-start gap-2 text-xs text-muted-foreground"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{title}</span>
                 </li>
               ))}
@@ -807,12 +901,12 @@ export default function NonResidentsFormationPageFr() {
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Des justificatifs complémentaires peuvent être demandés selon le pays, l’activité ou la
-            structure de détention. La création d’une société n’accorde ni visa ni résidence au
+            Des justificatifs complémentaires peuvent être demandés selon le pays, l’activité ou
+            la structure de détention. La création d’une société n’accorde ni visa ni résidence au
             Royaume-Uni. Basé au Royaume-Uni ? Consultez nos services de{" "}
             <Link
               href="/fr"
-              className="underline underline-offset-4 hover:text-gold transition-colors"
+              className="underline underline-offset-4 hover:text-primary transition-colors"
             >
               création et d’immatriculation de société au Royaume-Uni
             </Link>
@@ -821,12 +915,12 @@ export default function NonResidentsFormationPageFr() {
         </Section>
 
         {/* ── PROCESS ── */}
-        <Section id="process" className="section-parchment">
+        <Section id="process" className="bg-secondary">
           <Heading label="Comment ça marche">Quatre Étapes Vers l’Immatriculation</Heading>
           <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([title, body], i) => (
               <li key={title} className="relative flex gap-4 pb-6">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-gold/40 bg-background font-display text-lg font-bold text-gold">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-primary/25 bg-background font-mono text-mono-sm font-semibold text-primary">
                   {i + 1}
                 </span>
                 <div>
@@ -837,14 +931,16 @@ export default function NonResidentsFormationPageFr() {
             ))}
           </ol>
           <p className="mb-5 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            L’immatriculation prend généralement 1 à 2 jours ouvrables après la finalisation du KYC,
-            sous réserve d’un dossier complet et du délai de traitement de Companies House. Ce délai
-            n’est pas garanti.
+            L’immatriculation prend généralement 1 à 2 jours ouvrables après la finalisation du
+            KYC, sous réserve d’un dossier complet et du délai de traitement de Companies House.
+            Ce délai n’est pas garanti.
           </p>
-          <a href="#pricing" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2">
-            <span>Démarrer l’Immatriculation de Votre Société UK</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
+          <Button asChild size="lg" className="mt-4">
+            <a href="#pricing">
+              <span>Démarrer l’Immatriculation de Votre Société UK</span>
+              <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          </Button>
         </Section>
 
         {/* ── UK ADDRESS SERVICES ── */}
@@ -857,14 +953,27 @@ export default function NonResidentsFormationPageFr() {
           </Heading>
           <div className="grid gap-4 md:grid-cols-3">
             {ADDRESSES.map((item, i) => (
-              <article key={item.title} className="border border-border p-5">
-                <p className="text-xs font-semibold text-gold">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-foreground">
-                  <Link href={item.href} className="hover:text-gold transition-colors">
-                    {item.title}
-                  </Link>
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              <article key={item.title} className="overflow-hidden rounded-lg border border-border bg-card">
+                <img
+                  src={item.img}
+                  srcSet={`${item.imgSm} 640w, ${item.img} 1280w`}
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  alt={item.alt}
+                  width={1280}
+                  height={730}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full border-b border-border object-cover"
+                />
+                <div className="p-5">
+                  <p className="text-xs font-semibold text-primary">0{i + 1}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground">
+                    <Link href={item.href} className="hover:text-primary transition-colors">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -874,17 +983,18 @@ export default function NonResidentsFormationPageFr() {
             périodes d’inclusion et tarifs de renouvellement sont détaillés avec les forfaits
             ci-dessus.
           </p>
-          <a
-            href="#pricing"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
-          >
-            <span>Comparer les options d’adresses dans nos forfaits</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="mt-6">
+            <Button asChild variant="outline">
+              <a href="#pricing">
+                <span>Comparer les options d’adresses dans nos forfaits</span>
+                <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
         </Section>
 
         {/* ── BANKING ASSISTANCE ── */}
-        <Section id="banking" className="section-parchment">
+        <Section id="banking" className="bg-secondary">
           <div className="grid gap-7 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
             <div>
               <Heading label="Assistance bancaire">
@@ -899,8 +1009,8 @@ export default function NonResidentsFormationPageFr() {
                 droit à un compte bancaire professionnel britannique. Les banques et établissements
                 de paiement évaluent notamment la structure de détention, les activités, les pays
                 d’opération et les pièces justificatives. Chez Seven Oak Prestige, nous aidons les
-                fondateurs internationaux à préparer un dossier clair et cohérent avant de solliciter
-                des établissements adaptés.
+                fondateurs internationaux à préparer un dossier clair et cohérent avant de
+                solliciter des établissements adaptés.
               </p>
             </div>
             <img
@@ -919,7 +1029,7 @@ export default function NonResidentsFormationPageFr() {
           <dl className="mt-6 grid gap-4 md:grid-cols-3">
             {BANKING.map(([title, body], i) => (
               <div key={title} className="border border-border bg-background p-5">
-                <p className="text-xs font-semibold text-gold">0{i + 1}</p>
+                <p className="text-xs font-semibold text-primary">0{i + 1}</p>
                 <dt className="mt-2 text-sm font-semibold text-foreground">{title}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</dd>
               </div>
@@ -928,17 +1038,19 @@ export default function NonResidentsFormationPageFr() {
 
           <p className="my-5 max-w-4xl text-xs leading-relaxed text-muted-foreground">
             Important : l’approbation par une banque ou un prestataire de paiement n’est jamais
-            garantie. Chaque établissement applique ses propres critères d’éligibilité, de conformité
-            et de risque.
+            garantie. Chaque établissement applique ses propres critères d’éligibilité, de
+            conformité et de risque.
           </p>
-          <a
-            href={WHATSAPP_BANKING}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
-          >
-            <span>Demander des Informations sur l’Assistance Bancaire</span>
-          </a>
+          <Button asChild variant="outline">
+            <a
+              href={WHATSAPP_BANKING}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+              <span>Demander des Informations sur l’Assistance Bancaire</span>
+            </a>
+          </Button>
         </Section>
 
         {/* ── IDENTITY VERIFICATION ── */}
@@ -960,38 +1072,50 @@ export default function NonResidentsFormationPageFr() {
                   href={GOVUK_VERIFY}
                   target="_blank"
                   rel="noreferrer"
-                  className="underline underline-offset-4 hover:text-gold transition-colors"
+                  className="underline underline-offset-4 hover:text-primary transition-colors"
                 >
                   Guide officiel GOV.UK
                 </a>
                 .
               </p>
             </div>
-            <div className="min-w-0 border-l-2 border-gold pl-5">
+            <div className="min-w-0 border-l-2 border-primary pl-5">
               <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
                 Le forfait Elite inclut l’assistance administrative pour un dirigeant. L’assistance
-                individuelle est proposée à 74 £ ; les personnes supplémentaires font l’objet d’un
+                individuelle est proposée à £74 ; les personnes supplémentaires font l’objet d’un
                 devis séparé.
               </p>
-              <Link
-                href="/fr/services/companies-house-identity-verification"
-                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex w-full items-center justify-center gap-2"
-              >
-                <span>Assistance Code Personnel — 74 £</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
+              <Button asChild variant="outline" className="w-full">
+                <Link href="/fr/services/companies-house-identity-verification">
+                  <span>Assistance Code Personnel — £74</span>
+                  <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
           </div>
         </Section>
 
         {/* ── ONGOING SUPPORT ── */}
-        <Section id="ongoing-support" className="section-parchment">
-          <Heading
-            label="Après l’immatriculation"
-            intro="La comptabilité, la fiscalité et la gestion courante sont définies et tarifées séparément — elles ne sont pas automatiquement incluses dans la création."
-          >
-            Maintenez Votre Société en Parfaite Conformité.
-          </Heading>
+        <Section id="ongoing-support" className="bg-secondary">
+          <div className="grid gap-7 lg:grid-cols-[1.3fr_0.7fr] lg:items-center mb-6">
+            <Heading
+              label="Après l’immatriculation"
+              intro="La comptabilité, la fiscalité et la gestion courante sont définies et tarifées séparément — elles ne sont pas automatiquement incluses dans la création."
+            >
+              Maintenez Votre Société en Parfaite Conformité.
+            </Heading>
+            <img
+              src="/assets/accounting-founders-1280.webp"
+              srcSet="/assets/accounting-founders-640.webp 640w, /assets/accounting-founders-1280.webp 1280w"
+              sizes="(max-width: 1023px) 100vw, 32vw"
+              alt="Intérieur de bureau londonien lumineux et minimaliste avec vue sur The Shard"
+              width={1280}
+              height={853}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] max-h-64 w-full rounded-lg border border-border object-cover"
+            />
+          </div>
           <dl className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {ONGOING.map(([title, body]) => (
               <div key={title} className="border-t border-border py-4">
@@ -1005,65 +1129,87 @@ export default function NonResidentsFormationPageFr() {
             compris lorsqu’elles sont inactives (dormant). Les fondateurs résidant à l’étranger
             doivent également vérifier leurs obligations fiscales hors du Royaume-Uni.
           </p>
-          <Link
-            href="/fr/services/uk-accounting-non-residents"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:underline"
-          >
-            <span>Découvrir la Comptabilité et la Conformité</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Section>
-
-        {/* ── FAQs ── */}
-        <Section id="faq">
-          <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
-            <Heading label="Questions fréquentes">Vos Questions, Nos Réponses</Heading>
-            <div className="min-w-0 border-t border-border">
-              {FAQS.map((faq, i) => (
-                <details key={faq.q} open={i === 0} className="group border-b border-border">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-left text-sm font-semibold leading-relaxed text-foreground hover:text-gold transition-colors">
-                    <span>{faq.q}</span>
-                    <Plus
-                      aria-hidden="true"
-                      className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45"
-                    />
-                  </summary>
-                  <p className="pb-5 text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
-                </details>
-              ))}
-            </div>
+          <div className="mt-6">
+            <Button asChild variant="outline">
+              <Link href="/fr/services/uk-accounting-non-residents">
+                <span>Découvrir la Comptabilité et la Conformité</span>
+                <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </Section>
 
-        {/* ── FINAL CTA ── */}
-        <Section id="final-cta" className="section-dark">
-          <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <p className="eyebrow">Votre prochaine étape</p>
-              <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+        {/* ── FAQs (matching landing page FaqSection) ── */}
+        <DsSection id="faq" surface="white" divider>
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-[0.75fr_1.25fr]">
+              <div className="flex flex-col gap-gutter-sm">
+                <span className="eyebrow">FAQ</span>
+                <DsHeading as="h2" variant="headline-lg">
+                  Vos Questions, Nos Réponses
+                </DsHeading>
+              </div>
+              <Accordion type="single" collapsible defaultValue="faq-0">
+                {FAQS.map((faq, i) => (
+                  <AccordionItem key={faq.q} value={`faq-${i}`}>
+                    <AccordionTrigger>{faq.q}</AccordionTrigger>
+                    <AccordionContent>{faq.a}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+            <div className="flex justify-center">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle strokeWidth={1.75} />
+                  <span>Poser votre question</span>
+                  <ArrowRight strokeWidth={1.75} />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </DsSection>
+
+        {/* ── RELATED GUIDES (carousel matching ReviewsSection) ── */}
+        <RelatedGuidesSection
+          surface="ivory"
+          divider
+          guides={NON_RESIDENT_GUIDES}
+        />
+
+        {/* ── FINAL CTA (Forest Green anchor band) ── */}
+        <DsSection id="final-cta" surface="forest" divider className="py-16 md:py-24">
+          <div className="grid gap-gutter-lg lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="flex flex-col gap-gutter-sm">
+              <span className="eyebrow">Votre prochaine étape</span>
+              <DsHeading as="h2" variant="headline-lg" className="max-w-2xl">
                 Prêt à Créer Votre Société au Royaume-Uni ?
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Choisissez votre forfait ou échangez avec notre équipe sur la formule la plus adaptée
-                à votre projet.
-              </p>
+              </DsHeading>
+              <DsText variant="body-md" muted prose>
+                Choisissez votre forfait ou échangez avec notre équipe sur la
+                formule la plus adaptée à votre projet.
+              </DsText>
             </div>
-            <div className="flex flex-col gap-3">
-              <a href="#pricing" className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-primary-foreground transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2">
-                <span>Comparer les Forfaits</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-              <a
-                href={WHATSAPP_CONTACT}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-gutter-sm rounded border border-primary bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-surface='forest']_&]:border-gold [[data-surface='forest']_&]:text-foreground [[data-surface='forest']_&]:hover:bg-white/10 inline-flex items-center justify-center gap-2"
-              >
-                <span>Parler à un Conseiller</span>
-              </a>
+            <div className="flex flex-col gap-gutter-sm sm:flex-row lg:flex-col">
+              <Button asChild size="lg">
+                <a href="#pricing">
+                  <span>Comparer les Forfaits</span>
+                  <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a
+                  href={WHATSAPP_CONTACT}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle strokeWidth={1.75} aria-hidden="true" />
+                  <span>Parler à un Conseiller</span>
+                </a>
+              </Button>
             </div>
           </div>
-        </Section>
+        </DsSection>
       </main>
 
       <Footer />

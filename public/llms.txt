@@ -1,69 +1,58 @@
 # Seven Oak Prestige
 
-> Seven Oak Prestige helps international entrepreneurs and non-residents register and run a UK limited company remotely. Services include UK company formation, registered office and director service addresses, nominee director service, VAT and EORI registration, Companies House identity verification support, UK accounting for non-residents, and guidance on opening UK business and fintech accounts. The site is available in English and French.
+> Seven Oak Prestige Ltd (Companies House No. 16903092, ICO ZC181349) helps UK and international entrepreneurs register and run a UK limited company (Ltd) or LLP remotely. Services include company formation (from £199, £100 statutory fee included, no VAT), London EC1V registered addresses, identity verification assistance, accounting, VAT/EORI registration, and banking application readiness. Available in English (`/`) and French (`/fr`).
 
-Seven Oak Prestige is a company formation and corporate services provider. It is not a bank, law firm or tax adviser; banking outcomes are decided by the banks and providers themselves.
+Seven Oak Prestige is a company formation and corporate services provider registered at 124 City Road, London EC1V 2NX, United Kingdom. It is not a bank, law firm, or government body; Companies House identity verification is completed via an authorised route, and banking approvals are decided independently by each provider.
 
-## Core services
+For the full structured pricing, FAQ, and EN/FR URL index, see [llms-full.txt](https://www.sevenoakprestige.com/llms-full.txt).
 
-- [UK Company Formation for Non-Residents](https://www.sevenoakprestige.com/services/uk-company-formation-for-non-residents): Register a UK limited company remotely, with compliance support.
-- [UK Subsidiary Company Formation](https://www.sevenoakprestige.com/services/uk-subsidiary-formation): Wholly-owned UK subsidiary of an overseas company for £599, including bespoke articles, ID verification and 12 months of London addresses.
-- [UK LLP Formation](https://www.sevenoakprestige.com/services/llp-formation): Register a UK Limited Liability Partnership from £199, Companies House fee included.
-- [Buy a UK Shelf Company](https://www.sevenoakprestige.com/services/buy-shelf-company-uk): Ready-made UK companies for faster setup.
-- [UK Nominee Director Service](https://www.sevenoakprestige.com/services/uk-nominee-director-service): Nominee director arrangements for UK companies.
+## Formation & Structure
 
-## Compliance, customs and filings
+- [UK Company Formation for Non-Residents](https://www.sevenoakprestige.com/services/uk-company-formation-for-non-residents): Starter £199, Prestige £299, Elite £399 — £100 Companies House fee included, no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/uk-company-formation-for-non-residents))
+- [UK Subsidiary Company Formation](https://www.sevenoakprestige.com/services/uk-subsidiary-formation): Wholly-owned UK subsidiary of an overseas company for £599 all-in (bespoke articles, 3 IDVs, 12-month London addresses). ([FR](https://www.sevenoakprestige.com/fr/services/uk-subsidiary-formation))
+- [UK LLP Formation](https://www.sevenoakprestige.com/services/llp-formation): Register a UK Limited Liability Partnership from £199, £100 Companies House fee included. ([FR](https://www.sevenoakprestige.com/fr/services/llp-formation))
+- [Buy a UK Shelf Company](https://www.sevenoakprestige.com/services/buy-shelf-company-uk): Ready-made aged UK companies (quote based on age and readiness). ([FR](https://www.sevenoakprestige.com/fr/services/buy-shelf-company-uk))
+- [UK Nominee Director Service](https://www.sevenoakprestige.com/services/uk-nominee-director-service): Compliant nominee director/shareholder arrangements following assessment. ([FR](https://www.sevenoakprestige.com/fr/services/uk-nominee-director-service))
 
-- [UK VAT Registration](https://www.sevenoakprestige.com/services/vat-registration-uk): Help registering for UK VAT.
-- [UK EORI Registration](https://www.sevenoakprestige.com/services/eori-registration-uk): Help obtaining an EORI number for importing and exporting.
-- [UK VAT & EORI for Overseas Companies](https://www.sevenoakprestige.com/services/uk-vat-eori-overseas-companies): NETP UK VAT (£499) and GB EORI (£149) registration, or £599 bundle, for non-UK companies with no UK company needed.
-- [Commodity Code Classification](https://www.sevenoakprestige.com/services/commodity-code-classification): UK customs tariff and HS/commodity code classification from £79 per product with written legal reasoning, duty and VAT report.
-- [Company Name Change](https://www.sevenoakprestige.com/services/company-name-change): Change a UK limited company name (NM01) for £100 all-in, including Companies House fee, resolution and certificate.
-- [ICO Registration](https://www.sevenoakprestige.com/services/ico-registration): Register a UK company with the ICO (tier 1 data protection fee) for £94 all-in, ICO fee included, no VAT.
-- [Confirmation Statement (CS01)](https://www.sevenoakprestige.com/services/confirmation-statement): Annual Companies House confirmation statement filing for £100, £50 fee included.
-- [Company Dissolution (DS01)](https://www.sevenoakprestige.com/services/company-dissolution): Voluntary strike-off of a UK company or LLP for £199 all-in, including £13 Companies House fee.
-- [Companies House Identity Verification](https://www.sevenoakprestige.com/services/companies-house-identity-verification): Assistance with identity verification and Companies House personal codes.
+## Addresses & Governance
 
-## Address and office services
+- [Registered Office Service](https://www.sevenoakprestige.com/services/registered-office-service): 124 City Road, London EC1V 2NX — £59/year, no VAT. Official mail scanned within 1 working day. ([FR](https://www.sevenoakprestige.com/fr/services/registered-office-service))
+- [Director Service Address](https://www.sevenoakprestige.com/services/director-service-address): Keep director home address off the public register — £35/year per director, no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/director-service-address))
+- [Virtual Business Address](https://www.sevenoakprestige.com/services/virtual-business-address): Trading/commercial London address with mail handling — £150/year, no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/virtual-business-address))
 
-- [Registered Office Service](https://www.sevenoakprestige.com/services/registered-office-service): A UK registered office address for your company.
-- [Director Service Address](https://www.sevenoakprestige.com/services/director-service-address): A UK service address for company directors.
-- [Virtual Business Address](https://www.sevenoakprestige.com/services/virtual-business-address): A UK business address and mail handling.
+## Tax, VAT, Customs & Accounting
 
-## Banking, fintech and accounting
+- [UK Accounting for Non-Residents](https://www.sevenoakprestige.com/services/uk-accounting-non-residents): Fixed-fee annual accounts, CT600 & filings from £699/year (Essential), no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/uk-accounting-non-residents))
+- [UK VAT Registration](https://www.sevenoakprestige.com/services/vat-registration-uk): £144 fixed fee (£100 with accounting), no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/vat-registration-uk))
+- [UK EORI Registration](https://www.sevenoakprestige.com/services/eori-registration-uk): GB EORI number registration for £60 all-in, no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/eori-registration-uk))
+- [UK VAT & EORI for Overseas Companies](https://www.sevenoakprestige.com/services/uk-vat-eori-registration-overseas-companies): NETP UK VAT (£499), GB EORI (£149), or £599 bundle (no UK company required). ([FR](https://www.sevenoakprestige.com/fr/services/uk-vat-eori-registration-overseas-companies))
+- [Commodity Code Classification](https://www.sevenoakprestige.com/services/commodity-code-classification): UK trade tariff HS/commodity code classification from £79 per product. ([FR](https://www.sevenoakprestige.com/fr/services/commodity-code-classification))
 
-- [Fintech and Banking Guidance](https://www.sevenoakprestige.com/services/fintech-banking-guidance): Guidance on opening UK business and fintech accounts.
-- [UK Accounting for Non-Residents](https://www.sevenoakprestige.com/services/uk-accounting-non-residents): Accounting and filing support for non-resident company owners.
+## Filings & Compliance
 
-## Resources
+- [Companies House Identity Verification](https://www.sevenoakprestige.com/services/companies-house-identity-verification): Administrative assistance to obtain your personal code — £74 per person. ([FR](https://www.sevenoakprestige.com/fr/services/companies-house-identity-verification))
+- [Confirmation Statement (CS01)](https://www.sevenoakprestige.com/services/confirmation-statement): Annual filing for £100 (£50 statutory fee included); Express £140. ([FR](https://www.sevenoakprestige.com/fr/services/confirmation-statement))
+- [Company Name Change (NM01)](https://www.sevenoakprestige.com/services/change-company-name): £100 all-in, including Companies House fee and certificate. ([FR](https://www.sevenoakprestige.com/fr/services/change-company-name))
+- [ICO Registration](https://www.sevenoakprestige.com/services/ico-registration): UK data protection registration (tier 1 fee included) for £94 all-in, no VAT. ([FR](https://www.sevenoakprestige.com/fr/services/ico-registration))
+- [Company Dissolution (DS01)](https://www.sevenoakprestige.com/services/company-dissolution): Voluntary strike-off for £199 all-in, including £13 Companies House fee. ([FR](https://www.sevenoakprestige.com/fr/services/company-dissolution))
 
-- [Blog](https://www.sevenoakprestige.com/blog): Articles on UK company formation, banking setup and international business.
-- [UK Company Formation for Non-Residents (guide)](https://www.sevenoakprestige.com/blog/uk-company-formation-for-non-residents): Up-to-date guide for non-resident founders.
-- [UK Business Banking Readiness Assessment](https://www.sevenoakprestige.com/resources/uk-business-banking-readiness-assessment): Interactive self-assessment for banking readiness.
-- [Guides](https://www.sevenoakprestige.com/resources/guides): Practical guides for international founders.
+## Resources & Guides
 
-## Country pages
+- [Blog](https://www.sevenoakprestige.com/blog): Articles on UK company formation, banking setup, VAT/EORI, and compliance (English).
+- [Guides Hub](https://www.sevenoakprestige.com/resources/guides): Practical guides for international founders.
+- [UK Business Banking Readiness Assessment](https://www.sevenoakprestige.com/resources/uk-business-banking-readiness-assessment): Interactive self-assessment before applying to a UK bank or EMI.
 
-- [India](https://www.sevenoakprestige.com/countries/india/uk-company-formation): UK company formation for founders based in India (English).
-- [France](https://www.sevenoakprestige.com/countries/france/uk-company-formation): Création de société au Royaume-Uni (French).
-- [Germany](https://www.sevenoakprestige.com/countries/germany/uk-company-formation): UK-Firmengründung (German).
-- [Iraq](https://www.sevenoakprestige.com/countries/iraq/uk-company-formation): UK company formation for founders in Iraq (Arabic).
-- [All countries](https://www.sevenoakprestige.com/countries)
+## Country Pages
 
-## Company
+- [France (French)](https://www.sevenoakprestige.com/countries/france/uk-company-formation)
+- [Germany (German)](https://www.sevenoakprestige.com/countries/germany/uk-company-formation)
+- [India (English)](https://www.sevenoakprestige.com/countries/india/uk-company-formation)
+- [Iraq (Arabic)](https://www.sevenoakprestige.com/countries/iraq/uk-company-formation)
+- [All Countries](https://www.sevenoakprestige.com/countries)
 
-- [About](https://www.sevenoakprestige.com/about)
-- [Partners](https://www.sevenoakprestige.com/partners)
-- [Contact](https://www.sevenoakprestige.com/contact): Email contact@sevenoakprestige.com or WhatsApp +44 7447 488755.
-- [Book a consultation](https://www.sevenoakprestige.com/consultation)
-- [Security](https://www.sevenoakprestige.com/security)
+## Company & Policies
 
-## Optional
-
-- [French site](https://www.sevenoakprestige.com/fr): French-language version of the website.
-- [Sitemap](https://www.sevenoakprestige.com/sitemap.xml)
-- [HTML site map](https://www.sevenoakprestige.com/site-map)
-- [Privacy policy](https://www.sevenoakprestige.com/privacy)
-- [Terms](https://www.sevenoakprestige.com/terms)
-- [Refund policy](https://www.sevenoakprestige.com/refund)
-
+- [About](https://www.sevenoakprestige.com/about) | [Partners](https://www.sevenoakprestige.com/partners) | [Contact](https://www.sevenoakprestige.com/contact) (contact@sevenoakprestige.com · WhatsApp +44 7447 488755)
+- [Book a Consultation](https://www.sevenoakprestige.com/consultation) | [Security](https://www.sevenoakprestige.com/security)
+- [Privacy Policy](https://www.sevenoakprestige.com/privacy) | [Terms](https://www.sevenoakprestige.com/terms) | [Refund Policy](https://www.sevenoakprestige.com/refund)
+- [XML Sitemap](https://www.sevenoakprestige.com/sitemap.xml) | [HTML Sitemap](https://www.sevenoakprestige.com/site-map) | [Full LLM Context](https://www.sevenoakprestige.com/llms-full.txt)

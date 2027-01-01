@@ -1,13 +1,34 @@
 import * as React from "react";
 import { Lock } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export function PaymentLogos() {
+export function PaymentLogos({
+  variant = "forest",
+  locale = "en",
+  className,
+}: {
+  variant?: "forest" | "light";
+  locale?: "en" | "fr";
+  className?: string;
+} = {}) {
+  const isLight = variant === "light";
+  const isFr = locale === "fr";
+
   return (
     <div
-      aria-label="Accepted payment methods: Visa, Mastercard, American Express, Apple Pay, Google Pay. Secure checkout by Stripe."
-      className="flex flex-col items-center gap-3 pt-2"
+      aria-label={
+        isFr
+          ? "Moyens de paiement acceptés : Visa, Mastercard, American Express, Apple Pay, Google Pay. Paiement sécurisé par Stripe."
+          : "Accepted payment methods: Visa, Mastercard, American Express, Apple Pay, Google Pay. Secure checkout by Stripe."
+      }
+      className={cn("flex flex-col items-center gap-2.5 pt-2", className)}
     >
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-white/90">
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5",
+          isLight ? "text-foreground/85" : "text-white/90"
+        )}
+      >
         {/* Visa */}
         <svg
           viewBox="0 0 48 16"
@@ -99,19 +120,27 @@ export function PaymentLogos() {
       </div>
 
       {/* Secure checkout by Stripe */}
-      <div className="inline-flex items-center gap-1.5 font-body text-label-sm text-ivory/80">
+      <div
+        className={cn(
+          "inline-flex items-center gap-1.5 font-body text-label-sm",
+          isLight ? "text-muted-foreground" : "text-ivory/80"
+        )}
+      >
         <Lock
           strokeWidth={1.75}
-          className="size-3.5 text-white"
+          className={cn("size-3.5", isLight ? "text-primary" : "text-white")}
           aria-hidden="true"
         />
-        <span>Secure checkout by</span>
+        <span>{isFr ? "Paiement sécurisé par" : "Secure checkout by"}</span>
         <img
           src="/assets/stripe.svg"
           alt="Stripe"
           width={44}
           height={18}
-          className="h-4 w-auto object-contain brightness-0 invert"
+          className={cn(
+            "h-4 w-auto object-contain",
+            isLight ? "opacity-85" : "brightness-0 invert"
+          )}
         />
       </div>
     </div>

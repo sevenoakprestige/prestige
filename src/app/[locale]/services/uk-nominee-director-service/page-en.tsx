@@ -272,7 +272,7 @@ export default function NomineeDirectorPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -285,7 +285,7 @@ export default function NomineeDirectorPageEn() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Ask us on WhatsApp</span>
@@ -434,7 +434,7 @@ export default function NomineeDirectorPageEn() {
               ].map((item) => (
                 <Card key={item.title} variant="ivory">
                   <CardHeader className="gap-gutter-xs">
-                    <Badge variant="gold" className="w-fit">
+                    <Badge variant="forest" className="w-fit">
                       {item.badge}
                     </Badge>
                     <CardTitle className="text-title-md">{item.title}</CardTitle>
@@ -495,11 +495,19 @@ export default function NomineeDirectorPageEn() {
               title="Nominee director and nominee shareholder services."
               description="Every company is different, so we confirm one fixed annual fee in writing after consultation."
             />
+            <img
+              src="/assets/director-hero-1280.webp"
+              srcSet="/assets/director-hero-640.webp 640w, /assets/director-hero-1280.webp 1280w"
+              sizes="100vw"
+              alt="UK-resident corporate director reviewing company governance documents in London"
+              className="aspect-[21/9] max-h-[300px] w-full rounded-xl border border-border object-cover"
+              loading="lazy"
+            />
             <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
               <Card variant="selected" className="flex flex-col justify-between">
                 <div>
                   <CardHeader>
-                    <Badge variant="gold" className="w-fit">
+                    <Badge variant="forest" className="w-fit">
                       Most requested
                     </Badge>
                     <CardTitle>Nominee director</CardTitle>
@@ -672,7 +680,7 @@ export default function NomineeDirectorPageEn() {
                     </CardContent>
                   </div>
                   <CardFooter>
-                    <Badge variant="mono">{item.price}</Badge>
+                    <Badge variant="ghost" className="font-mono tabular-nums">{item.price}</Badge>
                     <Button asChild variant="outline" size="sm">
                       <Link href={item.href}>
                         Explore
@@ -741,7 +749,7 @@ export default function NomineeDirectorPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_BASE} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Ask us on WhatsApp

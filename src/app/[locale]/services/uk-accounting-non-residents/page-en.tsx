@@ -67,7 +67,9 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import Footer from "@/components/Footer";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
+import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
 import {
   buildWhatsAppUrl,
   CHECKOUT_WORKER_ENDPOINT,
@@ -550,15 +552,24 @@ export default function AccountingPageEn() {
       <main>
         {/* 1. HERO (Forest Surface) */}
         <Section surface="forest" className="relative overflow-hidden pt-12 pb-16 md:py-20">
+          <PageBreadcrumb
+            surface="forest"
+            className="mb-gutter-lg"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/#services" },
+              { label: "UK Accounting for Non-Residents" },
+            ]}
+          />
           <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-[1.22fr_0.82fr]">
             <div className="flex flex-col gap-gutter-md">
-              <span className="eyebrow text-gold">
+              <span className="eyebrow">
                 Built for directors outside the UK · UK residents welcome
               </span>
               <Heading as="h1" variant="display-lg" className="text-foreground">
                 UK Limited Company Accounting for Non-Residents
               </Heading>
-              <p className="font-headline text-title-lg leading-snug text-gold md:text-headline-sm">
+              <p className="font-headline text-title-lg leading-snug text-primary md:text-headline-sm">
                 You run your business. We prepare and file your UK accounts and
                 tax returns.
               </p>
@@ -584,13 +595,13 @@ export default function AccountingPageEn() {
                 .
               </Text>
 
-              <div className="flex flex-col gap-1 border-l-2 border-gold pl-4">
-                <p className="font-label text-label-md tracking-wide text-gold">
+              <div className="flex flex-col gap-1 border-l-2 border-primary pl-4">
+                <p className="font-label text-label-md tracking-wide text-primary">
                   ACCA-qualified accounting expertise · FCCA · ACMA · CGMA · ATT
                 </p>
                 <a
                   href="#professional-standards"
-                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-foreground underline underline-offset-4 transition-colors hover:text-gold"
+                  className="inline-flex items-center gap-1.5 font-body text-body-sm text-foreground underline underline-offset-4 transition-colors hover:text-white"
                 >
                   <span>Qualifications &amp; insurance explained</span>
                   <ArrowRight strokeWidth={1.75} className="size-3.5" />
@@ -598,20 +609,14 @@ export default function AccountingPageEn() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <Badge
-                  variant="outline"
-                  className="border-gold/50 bg-background/40 px-3 py-1.5 font-body text-body-sm font-medium text-foreground"
-                >
-                  <Globe strokeWidth={1.75} className="mr-1.5 size-3.5 text-gold" />
+                <Badge variant="ghost">
+                  <Globe strokeWidth={1.75} className="size-3.5 text-white" />
                   Remote onboarding · worldwide
                 </Badge>
-                <Badge
-                  variant="outline"
-                  className="border-gold/50 bg-background/40 px-3 py-1.5 font-body text-body-sm font-medium text-foreground"
-                >
+                <Badge variant="ghost">
                   <Building2
                     strokeWidth={1.75}
-                    className="mr-1.5 size-3.5 text-gold"
+                    className="size-3.5 text-white"
                   />
                   New and existing UK companies
                 </Badge>
@@ -628,7 +633,7 @@ export default function AccountingPageEn() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-foreground/35 bg-transparent text-foreground hover:border-foreground hover:bg-foreground/10 hover:text-foreground"
+                  
                 >
                   <a
                     href={buildWhatsAppUrl(
@@ -652,7 +657,7 @@ export default function AccountingPageEn() {
                     )}&body=${encodeURIComponent(
                       "Hello Seven Oak Prestige team,\n\nCountry I live in:\nCompany name (if incorporated):\nMy question:\n"
                     )}`}
-                    className="font-medium text-gold underline underline-offset-4 hover:text-foreground"
+                    className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
                   >
                     Write to our accounting team
                   </a>
@@ -661,7 +666,7 @@ export default function AccountingPageEn() {
                   Switching accountant?{" "}
                   <a
                     href="#switching"
-                    className="font-medium text-gold underline underline-offset-4 hover:text-foreground"
+                    className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
                   >
                     We handle the handover
                   </a>
@@ -674,7 +679,7 @@ export default function AccountingPageEn() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-gold underline underline-offset-4 hover:text-foreground"
+                    className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
                   >
                     Message us now
                   </a>{" "}
@@ -695,7 +700,7 @@ export default function AccountingPageEn() {
                   <span className="font-body text-body-sm font-semibold text-primary">
                     Excellent
                   </span>
-                  <span className="inline-flex items-center gap-0.5 text-gold">
+                  <span className="inline-flex items-center gap-0.5 text-primary">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
@@ -723,7 +728,7 @@ export default function AccountingPageEn() {
             <div data-surface="white" className="w-full">
               <Card
                 variant="elevated"
-                className="overflow-hidden border-t-4 border-t-gold bg-card text-foreground shadow-elevated"
+                className="overflow-hidden border border-border bg-card text-foreground shadow-elevated"
               >
                 <CardHeader className="border-b border-border pb-4">
                   <span className="eyebrow">
@@ -774,7 +779,7 @@ export default function AccountingPageEn() {
                         >
                           {!item.optional && (
                             <Check
-                              strokeWidth={2.25}
+                              strokeWidth={1.75}
                               className="size-3.5 text-primary"
                             />
                           )}
@@ -821,15 +826,15 @@ export default function AccountingPageEn() {
         <Section
           surface="forest"
           divider
-          className="border-gold/25 py-6 md:py-7"
+          className="border-white/20 py-6 md:py-7"
         >
           <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
             {TRUST_STRIP.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col gap-0.5 text-center lg:border-r lg:border-gold/25 lg:px-3 lg:last:border-r-0"
+                className="flex flex-col gap-0.5 text-center lg:border-r lg:border-white/20 lg:px-3 lg:last:border-r-0"
               >
-                <span className="font-headline text-title-md text-gold">
+                <span className="font-headline text-title-md text-primary">
                   {item.title}
                 </span>
                 <span className="font-body text-label-sm text-foreground/80">
@@ -881,7 +886,7 @@ export default function AccountingPageEn() {
                 >
                   {pkg.featured && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                      <Badge className="bg-primary px-3.5 py-1 font-label text-label-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-sm">
+                      <Badge variant="forest" className="px-3.5 py-1 font-label text-label-sm font-semibold uppercase tracking-wider shadow-sm">
                         Recommended for active companies
                       </Badge>
                     </div>
@@ -889,9 +894,8 @@ export default function AccountingPageEn() {
                   <CardHeader className="gap-2 pb-4">
                     <div className="flex items-center justify-between gap-2">
                       <Badge
-                        variant="secondary"
-                        className="font-label text-label-sm uppercase tracking-wider text-primary"
-                      >
+                        variant="ghost"
+                        className="font-label text-label-sm uppercase tracking-wider">
                         {pkg.stage}
                       </Badge>
                       <span className="font-body text-label-sm text-muted-foreground">
@@ -930,7 +934,7 @@ export default function AccountingPageEn() {
                           className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                         >
                           <Check
-                            strokeWidth={2}
+                            strokeWidth={1.75}
                             className="mt-0.5 size-4 shrink-0 text-primary"
                           />
                           <span>{feat}</span>
@@ -999,7 +1003,7 @@ export default function AccountingPageEn() {
                         <TableCell className="text-center font-body text-body-sm text-muted-foreground">
                           {row.essential === "Included" ? (
                             <span className="inline-flex items-center gap-1 font-medium text-primary">
-                              <Check strokeWidth={2.25} className="size-4" />
+                              <Check strokeWidth={1.75} className="size-4" />
                               Included
                             </span>
                           ) : (
@@ -1009,7 +1013,7 @@ export default function AccountingPageEn() {
                         <TableCell className="text-center font-body text-body-sm text-muted-foreground">
                           {row.managed === "Included" ? (
                             <span className="inline-flex items-center gap-1 font-medium text-primary">
-                              <Check strokeWidth={2.25} className="size-4" />
+                              <Check strokeWidth={1.75} className="size-4" />
                               Included
                             </span>
                           ) : (
@@ -1019,7 +1023,7 @@ export default function AccountingPageEn() {
                         <TableCell className="text-center font-body text-body-sm text-muted-foreground">
                           {row.plus === "Included" ? (
                             <span className="inline-flex items-center gap-1 font-medium text-primary">
-                              <Check strokeWidth={2.25} className="size-4" />
+                              <Check strokeWidth={1.75} className="size-4" />
                               Included
                             </span>
                           ) : (
@@ -1116,7 +1120,7 @@ export default function AccountingPageEn() {
                           key={idx}
                           className={cn(
                             "h-1.5 rounded-full transition-colors",
-                            idx <= step ? "bg-gold" : "bg-border"
+                            idx <= step ? "bg-primary" : "bg-border"
                           )}
                         />
                       ))}
@@ -1145,16 +1149,15 @@ export default function AccountingPageEn() {
                     <div className="flex flex-col gap-6">
                       <div>
                         <Badge
-                          variant="secondary"
-                          className="mb-2 font-label text-label-sm text-primary"
-                        >
+                          variant="ghost"
+                          className="mb-2 font-label text-label-sm">
                           Step 1 of 4
                         </Badge>
                         <Heading as="h3" variant="headline-sm">
                           Tell us about your UK company
                         </Heading>
                         {prefPlan && (
-                          <Alert className="mt-3 border-gold/50 bg-secondary/50">
+                          <Alert className="mt-3 border-primary/30 bg-secondary/50">
                             <Info strokeWidth={1.75} className="size-4 text-primary" />
                             <AlertDescription className="text-body-sm text-foreground">
                               You picked{" "}
@@ -1431,9 +1434,8 @@ export default function AccountingPageEn() {
                     <div className="flex flex-col gap-5">
                       <div>
                         <Badge
-                          variant="secondary"
-                          className="mb-2 font-label text-label-sm text-primary"
-                        >
+                          variant="ghost"
+                          className="mb-2 font-label text-label-sm">
                           Step 2 of 4
                         </Badge>
                         <Heading as="h3" variant="headline-sm">
@@ -1446,7 +1448,7 @@ export default function AccountingPageEn() {
                       </div>
 
                       {status === "dormant" && (
-                        <Alert className="border-gold bg-secondary/50">
+                        <Alert className="border-primary/30 bg-secondary/50">
                           <AlertTriangle
                             strokeWidth={1.75}
                             className="size-4 text-primary"
@@ -1477,7 +1479,7 @@ export default function AccountingPageEn() {
                       )}
 
                       {status !== "dormant" && answers.over && (
-                        <Alert className="border-gold bg-secondary/50">
+                        <Alert className="border-primary/30 bg-secondary/50">
                           <AlertTriangle
                             strokeWidth={1.75}
                             className="size-4 text-primary"
@@ -1560,16 +1562,16 @@ export default function AccountingPageEn() {
                                   selected
                                     ? "border-2 border-primary shadow-sm"
                                     : isBest
-                                      ? "border-2 border-gold"
+                                      ? "border-2 border-primary"
                                       : "border-border hover:border-primary/40"
                                 )}
                               >
                                 {isBest && (
                                   <div>
-                                    <Badge className="bg-primary font-label text-label-sm uppercase tracking-wider text-primary-foreground">
+                                    <Badge variant="forest" className="font-label text-label-sm uppercase tracking-wider">
                                       <Sparkles
                                         strokeWidth={1.75}
-                                        className="mr-1 size-3 text-gold"
+                                        className="mr-1 size-3 text-primary"
                                       />
                                       Best value for you
                                     </Badge>
@@ -1633,11 +1635,10 @@ export default function AccountingPageEn() {
                                       {routeWhy(r.code, answers)}
                                     </p>
                                     <Badge
-                                      variant="secondary"
-                                      className="font-body text-label-sm font-semibold text-primary"
-                                    >
+                                      variant="ghost"
+                                      className="font-body text-label-sm font-semibold">
                                       <Check
-                                        strokeWidth={2.25}
+                                        strokeWidth={1.75}
                                         className="mr-1 size-3.5"
                                       />
                                       {r.code !== "E" && saveVsSep > 0
@@ -1690,9 +1691,8 @@ export default function AccountingPageEn() {
                     <div className="flex flex-col gap-5">
                       <div>
                         <Badge
-                          variant="secondary"
-                          className="mb-2 font-label text-label-sm text-primary"
-                        >
+                          variant="ghost"
+                          className="mb-2 font-label text-label-sm">
                           Step 3 of 4
                         </Badge>
                         <Heading as="h3" variant="headline-sm">
@@ -1755,7 +1755,7 @@ export default function AccountingPageEn() {
                                 >
                                   <SelectTrigger
                                     id="af-emp"
-                                    className="h-9 w-48 bg-card"
+                                    className="w-48"
                                   >
                                     <SelectValue />
                                   </SelectTrigger>
@@ -1842,7 +1842,7 @@ export default function AccountingPageEn() {
                                 >
                                   <SelectTrigger
                                     id="af-divq"
-                                    className="h-9 w-40 bg-card"
+                                    className="w-40"
                                   >
                                     <SelectValue />
                                   </SelectTrigger>
@@ -1884,7 +1884,7 @@ export default function AccountingPageEn() {
                                     VAT registration
                                   </Label>
                                   {vatAsk === "unsure" && (
-                                    <Badge className="bg-primary font-label text-[10px] uppercase text-primary-foreground">
+                                    <Badge variant="forest" className="font-label text-[10px] uppercase">
                                       Recommended for you
                                     </Badge>
                                   )}
@@ -1895,9 +1895,8 @@ export default function AccountingPageEn() {
                                   </s>
                                   <span>£100 with your accounting plan</span>
                                   <Badge
-                                    variant="secondary"
-                                    className="font-label text-[10px] text-primary"
-                                  >
+                                    variant="ghost"
+                                    className="font-label text-[10px]">
                                     Save £44
                                   </Badge>
                                 </p>
@@ -1917,7 +1916,7 @@ export default function AccountingPageEn() {
                             "rounded-lg border bg-card p-4 transition-colors",
                             freeagent
                               ? "border-2 border-primary"
-                              : "border-gold/70"
+                              : "border-primary/40"
                           )}
                         >
                           <div className="flex items-start gap-3">
@@ -1936,7 +1935,7 @@ export default function AccountingPageEn() {
                                   FreeAgent accounting software
                                 </Label>
                                 {answers.b > 0 && (
-                                  <Badge className="bg-primary font-label text-[10px] uppercase text-primary-foreground">
+                                  <Badge variant="forest" className="font-label text-[10px] uppercase">
                                     Recommended for you
                                   </Badge>
                                 )}
@@ -1990,7 +1989,7 @@ export default function AccountingPageEn() {
                                   </span>
                                   {extra.id === "catch-up" &&
                                     history !== "no" && (
-                                      <Badge className="bg-primary font-label text-[10px] uppercase text-primary-foreground">
+                                      <Badge variant="forest" className="font-label text-[10px] uppercase">
                                         Recommended for you
                                       </Badge>
                                     )}
@@ -2032,9 +2031,8 @@ export default function AccountingPageEn() {
                     <div className="flex flex-col gap-5">
                       <div>
                         <Badge
-                          variant="secondary"
-                          className="mb-2 font-label text-label-sm text-primary"
-                        >
+                          variant="ghost"
+                          className="mb-2 font-label text-label-sm">
                           Step 4 of 4
                         </Badge>
                         <Heading as="h3" variant="headline-sm">
@@ -2152,7 +2150,7 @@ export default function AccountingPageEn() {
                       </p>
 
                       {payStatus && (
-                        <Alert className="border-gold/60 bg-secondary/40">
+                        <Alert className="border-primary/30 bg-secondary/40">
                           <AlertDescription className="text-center text-body-sm font-medium text-primary">
                             {payStatus}
                           </AlertDescription>
@@ -2304,10 +2302,10 @@ export default function AccountingPageEn() {
                     {payMetaText}
                   </p>
 
-                  <div className="flex items-start gap-3 rounded-lg border border-gold/40 bg-secondary/40 p-3.5">
+                  <div className="flex items-start gap-3 rounded-lg border border-border bg-secondary/40 p-3.5">
                     <ShieldCheck
                       strokeWidth={1.75}
-                      className="mt-0.5 size-5 shrink-0 text-gold"
+                      className="mt-0.5 size-5 shrink-0 text-primary"
                     />
                     <div className="font-body text-label-sm">
                       <p className="font-semibold text-primary">
@@ -2344,7 +2342,7 @@ export default function AccountingPageEn() {
         <Section id="professional-standards" surface="forest" divider>
           <div className="flex flex-col gap-gutter-xl">
             <div className="flex max-w-3xl flex-col gap-gutter-sm">
-              <span className="eyebrow text-gold">
+              <span className="eyebrow">
                 Professional qualifications &amp; accountability
               </span>
               <Heading as="h2" variant="headline-lg" className="text-foreground">
@@ -2363,19 +2361,19 @@ export default function AccountingPageEn() {
               {CREDENTIALS.map((cred) => (
                 <div
                   key={cred.code}
-                  className="flex flex-col gap-3 rounded-xl border border-gold/30 bg-background p-6"
+                  className="flex flex-col gap-3 rounded-xl border border-white/25 bg-background p-6"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-headline-sm font-semibold tabular-nums text-gold">
+                    <span className="font-mono text-headline-sm font-semibold tabular-nums text-primary">
                       {cred.code}
                     </span>
-                    <Award strokeWidth={1.75} className="size-5 text-gold" />
+                    <Award strokeWidth={1.75} className="size-5 text-primary" />
                   </div>
                   <div>
                     <h3 className="font-headline text-title-lg text-foreground">
                       {cred.title}
                     </h3>
-                    <p className="mt-0.5 font-label text-label-sm text-gold/90">
+                    <p className="mt-0.5 font-label text-label-sm text-white/85">
                       {cred.body}
                     </p>
                   </div>
@@ -2386,7 +2384,7 @@ export default function AccountingPageEn() {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-gutter-md border-t border-gold/25 pt-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-gutter-md border-t border-white/20 pt-6 md:grid-cols-2">
               <div className="space-y-1.5">
                 <p className="font-headline text-title-lg text-foreground">
                   ACCA and FCCA: what is the difference?
@@ -2400,7 +2398,7 @@ export default function AccountingPageEn() {
               <div className="flex items-start gap-3">
                 <ShieldCheck
                   strokeWidth={1.75}
-                  className="mt-0.5 size-6 shrink-0 text-gold"
+                  className="mt-0.5 size-6 shrink-0 text-primary"
                 />
                 <div className="space-y-1">
                   <p className="font-headline text-title-lg text-foreground">
@@ -2420,7 +2418,7 @@ export default function AccountingPageEn() {
               {TRUST_PILLARS.map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="rounded-lg border border-gold/25 bg-background/70 p-5"
+                  className="rounded-lg border border-white/20 bg-background/70 p-5"
                 >
                   <h3 className="font-headline text-title-md text-foreground">
                     {pillar.title}
@@ -2432,7 +2430,7 @@ export default function AccountingPageEn() {
               ))}
             </div>
 
-            <div className="flex flex-col items-start justify-between gap-4 border-t border-gold/25 pt-6 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center">
               <p className="max-w-xl font-body text-body-md text-foreground/90">
                 Seven Oak Prestige remains your dedicated point of contact,
                 coordinating your accounting engagement wherever you live.
@@ -2453,14 +2451,14 @@ export default function AccountingPageEn() {
             <SectionHeader
               eyebrow="How it works"
               title="You review and approve. We file for you."
-              description="You don’t need to learn HMRC or Companies House systems. Our accounting partner becomes your authorised HMRC agent, then prepares and submits the returns in your plan, in your company’s name, on time."
+              description="Our partner becomes your authorised HMRC agent, prepares your returns, and files on time in your company’s name."
             />
 
             <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
               {HOW_IT_WORKS_STEPS.map((item) => (
                 <Card key={item.step} variant="elevated" className="bg-card">
                   <CardContent className="flex flex-col gap-3 p-6">
-                    <span className="font-mono text-title-lg font-semibold tabular-nums text-gold">
+                    <span className="font-mono text-title-lg font-semibold tabular-nums text-primary">
                       {item.step}
                     </span>
                     <Heading as="h3" variant="headline-sm">
@@ -2570,12 +2568,12 @@ export default function AccountingPageEn() {
               {/* Recommended Plan (Forest card) */}
               <div
                 data-surface="forest"
-                className="flex flex-col gap-4 rounded-xl border border-gold/30 bg-background p-6 text-foreground shadow-elevated"
+                className="flex flex-col gap-4 rounded-xl border border-white/25 bg-background p-6 text-foreground shadow-elevated"
               >
-                <span className="eyebrow text-gold">
+                <span className="eyebrow">
                   The plan we would recommend
                 </span>
-                <div className="space-y-3 border-b border-gold/25 pb-4">
+                <div className="space-y-3 border-b border-white/20 pb-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-body text-body-sm font-semibold text-foreground">
@@ -2613,7 +2611,7 @@ export default function AccountingPageEn() {
                       No VAT added
                     </p>
                   </div>
-                  <span className="font-mono text-headline-md font-semibold tabular-nums text-gold">
+                  <span className="font-mono text-headline-md font-semibold tabular-nums text-primary">
                     £1,939
                   </span>
                 </div>
@@ -2632,10 +2630,10 @@ export default function AccountingPageEn() {
                   <span className="eyebrow">What happens, and when</span>
                 </CardHeader>
                 <CardContent className="pt-0">
-                  <ol className="relative space-y-4 border-l-2 border-gold/50 pl-5">
+                  <ol className="relative space-y-4 border-l-2 border-primary/30 pl-5">
                     {WORKED_EXAMPLE_TIMELINE.map((item) => (
                       <li key={item.when} className="relative">
-                        <span className="absolute -left-[25px] top-1 size-2.5 rounded-full bg-gold" />
+                        <span className="absolute -left-[25px] top-1 size-2.5 rounded-full bg-primary" />
                         <p className="font-body text-body-sm font-semibold text-primary">
                           {item.when}
                         </p>
@@ -2830,7 +2828,7 @@ export default function AccountingPageEn() {
                           {row.note}
                         </p>
                       </div>
-                      <span className="font-mono text-title-lg font-semibold tabular-nums text-gold">
+                      <span className="font-mono text-title-lg font-semibold tabular-nums text-primary">
                         {row.price}
                       </span>
                     </div>
@@ -2861,7 +2859,7 @@ export default function AccountingPageEn() {
                   )
                 )}
 
-                <div className="mt-1 rounded-lg border border-dashed border-gold bg-secondary/50 p-3.5 text-center">
+                <div className="mt-1 rounded-lg border border-dashed border-primary/40 bg-secondary/50 p-3.5 text-center">
                   <p className="font-headline text-title-md text-primary">
                     Potential saving of £420 a year
                   </p>
@@ -2926,7 +2924,7 @@ export default function AccountingPageEn() {
               className="grid grid-cols-1 gap-gutter-lg rounded-2xl bg-background p-6 text-foreground md:p-8 lg:grid-cols-[0.85fr_1.35fr]"
             >
               <div className="flex flex-col gap-3">
-                <span className="eyebrow text-gold">Deadlines at a glance</span>
+                <span className="eyebrow">Deadlines at a glance</span>
                 <Heading as="h3" variant="headline-sm" className="text-foreground">
                   The four dates every UK limited company must meet
                 </Heading>
@@ -2937,7 +2935,7 @@ export default function AccountingPageEn() {
                 <p className="font-body text-body-sm text-foreground/85">
                   <strong>Late accounts are costly:</strong> Companies House
                   penalties for a private company run from{" "}
-                  <span className="font-mono font-semibold tabular-nums text-gold">
+                  <span className="font-mono font-semibold tabular-nums text-primary">
                     £150 to £1,500
                   </span>
                   , and double if accounts are late two years in a row.{" "}
@@ -2945,7 +2943,7 @@ export default function AccountingPageEn() {
                     href="https://www.gov.uk/annual-accounts/penalties-for-late-filing"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-gold underline underline-offset-4"
+                    className="inline-flex items-center gap-1 text-primary underline underline-offset-4"
                   >
                     Source: GOV.UK
                     <ExternalLink strokeWidth={1.75} className="size-3" />
@@ -2965,9 +2963,9 @@ export default function AccountingPageEn() {
                 {DEADLINES_AT_GLANCE.map((item) => (
                   <li
                     key={item.num}
-                    className="flex flex-col gap-2 rounded-xl border border-gold/25 bg-background/70 p-5"
+                    className="flex flex-col gap-2 rounded-xl border border-white/20 bg-background/70 p-5"
                   >
-                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-gold font-mono text-label-md font-semibold tabular-nums text-primary-foreground">
+                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-primary font-mono text-label-md font-semibold tabular-nums text-primary-foreground">
                       {item.num}
                     </span>
                     <p className="font-headline text-title-md text-foreground">
@@ -3071,7 +3069,7 @@ export default function AccountingPageEn() {
                       ))}
                     </ul>
                     {deadlineResult.longFirstPeriod && (
-                      <Alert className="border-gold/50 bg-secondary/40">
+                      <Alert className="border-primary/30 bg-secondary/40">
                         <Info
                           strokeWidth={1.75}
                           className="size-4 text-primary"
@@ -3171,108 +3169,8 @@ export default function AccountingPageEn() {
           </div>
         </Section>
 
-        {/* 13. GOOGLE REVIEWS */}
-        <Section id="reviews" surface="ivory" divider>
-          <div className="flex flex-col gap-gutter-lg">
-            <SectionHeader
-              eyebrow="Client reviews"
-              title="What clients think about Seven Oak Prestige."
-              description="Google reviews from founders in the UK and abroad, in their own words."
-              actions={
-                <div className="flex items-center gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    aria-label="Scroll reviews left"
-                    onClick={() => scrollReviews("prev")}
-                    className="shrink-0 bg-card"
-                  >
-                    <ChevronLeft strokeWidth={1.75} className="size-4" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    aria-label="Scroll reviews right"
-                    onClick={() => scrollReviews("next")}
-                    className="shrink-0 bg-card"
-                  >
-                    <ChevronRight strokeWidth={1.75} className="size-4" />
-                  </Button>
-                </div>
-              }
-            />
-
-            <div
-              ref={reviewsScrollRef}
-              aria-label="Google client reviews"
-              tabIndex={0}
-              className="flex snap-x snap-mandatory gap-gutter-md overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              {ACCOUNTING_REVIEWS.map((review) => (
-                <Card
-                  key={review.name}
-                  variant="elevated"
-                  className="flex w-[86%] shrink-0 snap-start flex-col bg-card sm:w-[64%] md:w-[46%] lg:w-[34%]"
-                >
-                  <CardContent className="flex flex-1 flex-col gap-4 p-6">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-0.5 text-gold">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={i}
-                            strokeWidth={1.75}
-                            className="size-4 fill-gold text-gold"
-                          />
-                        ))}
-                      </div>
-                      <GoogleLogo className="size-4" />
-                    </div>
-                    <blockquote className="flex-1 font-body text-body-sm text-foreground">
-                      “{review.quote}”
-                    </blockquote>
-                    <div className="flex items-center gap-3 border-t border-border pt-3">
-                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-label text-label-sm font-semibold text-primary">
-                        {review.initials}
-                      </span>
-                      <div>
-                        <p className="font-body text-body-sm font-semibold text-foreground">
-                          {review.name}
-                        </p>
-                        <p className="font-body text-label-sm text-muted-foreground">
-                          {review.role}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-              <div className="flex items-center gap-3">
-                <GoogleLogo className="size-5" />
-                <span className="font-mono text-title-md font-semibold tabular-nums text-primary">
-                  5.0/5
-                </span>
-                <span className="font-body text-body-sm text-muted-foreground">
-                  Excerpts from verified Google reviews
-                </span>
-              </div>
-              <Button asChild variant="outline" size="sm" className="bg-card">
-                <a
-                  href={GOOGLE_REVIEWS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Read every review on Google</span>
-                  <ExternalLink strokeWidth={1.75} className="size-3.5" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </Section>
+        {/* 13. GOOGLE REVIEWS (standard ReviewsSection) */}
+        <ReviewsSection surface="ivory" divider />
 
         {/* 14. FAQ — MANDATORY STANDARD (AGENTS.md #8) */}
         <Section id="faq" surface="white" divider>
@@ -3391,7 +3289,7 @@ export default function AccountingPageEn() {
                       key={item}
                       className="flex items-center gap-2.5 font-body text-body-sm font-medium text-primary"
                     >
-                      <BadgeCheck strokeWidth={1.75} className="size-4 text-gold" />
+                      <BadgeCheck strokeWidth={1.75} className="size-4 text-primary" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -3512,7 +3410,7 @@ export default function AccountingPageEn() {
         <Section surface="forest" divider className="text-center">
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-gutter-md">
             <BrandLogo variant="gold-mark" size={52} wordmark="" />
-            <span className="eyebrow text-gold">Ready when you are</span>
+            <span className="eyebrow">Ready when you are</span>
             <Heading as="h2" variant="headline-lg" className="text-foreground">
               You run the business. We’ll help keep the UK accounting organised.
             </Heading>
@@ -3532,7 +3430,7 @@ export default function AccountingPageEn() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-foreground/35 bg-transparent text-foreground hover:border-foreground hover:bg-foreground/10 hover:text-foreground"
+                
               >
                 <a href="#start">
                   <span>Ask a Question</span>

@@ -27,6 +27,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { MailScanAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
@@ -185,7 +186,7 @@ export default function VirtualBusinessAddressPageEn() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -198,7 +199,7 @@ export default function VirtualBusinessAddressPageEn() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_VBA} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Ask us on WhatsApp</span>
@@ -358,7 +359,7 @@ export default function VirtualBusinessAddressPageEn() {
               <Card variant="selected" className="flex flex-col justify-between">
                 <div>
                   <CardHeader className="gap-gutter-xs border-b border-border pb-gutter-md">
-                    <Badge variant="gold" className="w-fit">
+                    <Badge variant="forest" className="w-fit">
                       Best value · Save £25
                     </Badge>
                     <CardTitle>Complete London Address Bundle</CardTitle>
@@ -415,6 +416,21 @@ export default function VirtualBusinessAddressPageEn() {
               eyebrow="Clear rules, no surprises"
               title="What your London business address is for."
             />
+            <div className="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-12">
+              <div className="overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
+                <img
+                  src="/assets/address-virtual-1280.webp"
+                  srcSet="/assets/address-virtual-640.webp 640w, /assets/address-virtual-1280.webp 1280w"
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  alt="Modern London business address interior at 124 City Road, EC1V 2NX"
+                  className="h-full min-h-[260px] w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="lg:col-span-5">
+                <MailScanAnimation locale="en" mode="business" />
+              </div>
+            </div>
             <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
               <Card>
                 <CardHeader className="border-b border-border pb-gutter-md">
@@ -562,7 +578,7 @@ export default function VirtualBusinessAddressPageEn() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_VBA} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Ask us on WhatsApp

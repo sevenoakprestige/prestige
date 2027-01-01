@@ -27,6 +27,7 @@ import {
   SectionHeader,
   Text,
 } from "@/components/ds";
+import { FilingStampAnimation } from "@/components/ds/TrustAnimations";
 import { GoogleLogo } from "@/components/home/GoogleLogo";
 import { ReviewsSection } from "@/components/home/ReviewsAndFactsSection";
 import { buildWhatsAppUrl } from "@/components/home/home-data";
@@ -158,7 +159,7 @@ export default function CompanyNameChangeClient() {
                 </span>
                 <Heading as="h1" variant="display-md">
                   Change your UK company name.{" "}
-                  <span className="text-gold">£100, all included.</span>
+                  <span className="text-primary">£100, all included.</span>
                 </Heading>
                 <Text variant="body-lg" muted prose>
                   A new name, the same company. We check availability, draft the{" "}
@@ -178,7 +179,7 @@ export default function CompanyNameChangeClient() {
                     key={item}
                     className="flex items-start gap-2.5 font-body text-body-sm text-foreground"
                   >
-                    <Check strokeWidth={2} className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <Check strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -191,7 +192,7 @@ export default function CompanyNameChangeClient() {
                     <ArrowRight strokeWidth={1.75} />
                   </a>
                 </Button>
-                <Button asChild variant="gold-outline" size="lg">
+                <Button asChild variant="outline" size="lg">
                   <a href={WA_CHANGE} target="_blank" rel="noopener noreferrer">
                     <MessageCircle strokeWidth={1.75} />
                     <span>Message us on WhatsApp</span>
@@ -205,7 +206,7 @@ export default function CompanyNameChangeClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rated Excellent on Google, read our reviews"
-                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-gold/60"
+                  className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-foreground transition-colors duration-state-change hover:border-primary/30"
                 >
                   <GoogleLogo className="size-5" />
                   <span className="font-label text-label-md font-semibold">
@@ -213,7 +214,7 @@ export default function CompanyNameChangeClient() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center gap-0.5 text-gold"
+                    className="inline-flex items-center gap-0.5 text-primary"
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
@@ -228,7 +229,7 @@ export default function CompanyNameChangeClient() {
                   </span>
                   <ArrowUpRight
                     strokeWidth={1.75}
-                    className="size-4 text-gold"
+                    className="size-4 text-primary"
                   />
                 </a>
               </div>
@@ -253,7 +254,7 @@ export default function CompanyNameChangeClient() {
                     </span>
                     <ArrowRight
                       strokeWidth={1.75}
-                      className="size-4 text-gold"
+                      className="size-4 text-primary"
                     />
                     <span className="font-semibold text-primary">
                       NEW NAME LTD
@@ -330,6 +331,7 @@ export default function CompanyNameChangeClient() {
               title="The name should fit the business."
               description="Whatever sparked the change, the statutory process is straightforward when handled properly."
             />
+            <FilingStampAnimation locale="en" variant="name" />
             <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
               {WHY_CHANGE_REASONS.map((reason, idx) => {
                 const Icon = [RefreshCw, FileSignature, Building2, Landmark][
@@ -406,7 +408,7 @@ export default function CompanyNameChangeClient() {
                       </TableCell>
                       <TableCell className="font-label text-label-md text-primary">
                         <span className="inline-flex items-center gap-2">
-                          <Check strokeWidth={2} className="size-4 text-primary" />
+                          <Check strokeWidth={1.75} className="size-4 text-primary" />
                           {row.sevenOak}
                         </span>
                       </TableCell>
@@ -432,7 +434,7 @@ export default function CompanyNameChangeClient() {
               {HOW_IT_WORKS_STEPS.map((item) => (
                 <Card key={item.step} className="h-full">
                   <CardHeader className="gap-gutter-sm">
-                    <Badge variant="mono" className="w-fit">
+                    <Badge variant="ghost" className="w-fit font-mono tabular-nums">
                       {item.step}
                     </Badge>
                     <CardTitle className="text-title-md">{item.title}</CardTitle>
@@ -607,7 +609,7 @@ export default function CompanyNameChangeClient() {
                   <ArrowRight strokeWidth={1.75} />
                 </a>
               </Button>
-              <Button asChild variant="gold-outline" size="lg">
+              <Button asChild variant="outline" size="lg">
                 <a href={WA_CHANGE} target="_blank" rel="noopener noreferrer">
                   <MessageCircle strokeWidth={1.75} />
                   Message us on WhatsApp
